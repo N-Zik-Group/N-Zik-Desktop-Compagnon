@@ -1,5 +1,7 @@
 # Code Quality Rules — N-Zik Desktop Compagnon
 
+**Version:** 1.0.1 | **Last updated:** 2026-12-03
+
 ## Naming Conventions
 
 - **Classes/PascalCase**: `BridgeSession`, `RemotePlayerRepository`, `AlbumScreen`
@@ -294,7 +296,7 @@ Menu sheets follow the phone's `CustomModalBottomSheet` semantics, ported at `Me
 
 ## Testing Conventions
 
-- **Framework: JUnit 5 (Jupiter) only** — no vintage engine, no Robolectric, no Compose UI test harness in this repo (tests target models, reducers, repositories, network clients, pure UI math)
+- **Framework: JUnit Jupiter on the JUnit Platform only** (version from `libs.junit.bom`; the current catalog pins 6.1.3) — no vintage engine, no Robolectric, no Compose UI test harness in this repo (tests target models, reducers, repositories, network clients, pure UI math)
 - Test method names are backtick descriptive sentences (`` fun `snapshot always applies even when lower`() ``) — match this style
 - **Coroutines:** `runTest` (kotlinx-coroutines-test) with virtual time for timing logic (backoff, debounces, the 3 s delta wait) — the dominant style
 - **HTTP:** Ktor `MockEngine` for `BridgeClient`/repository route tests (assert routes, bodies, parameters, id encoding, error mapping); a **real CIO server on loopback** only where a real socket is the subject (the pairing listener)

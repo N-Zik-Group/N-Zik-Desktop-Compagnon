@@ -1,5 +1,7 @@
 # Workflow Rules — N-Zik Desktop Compagnon
 
+**Version:** 2.0.0 | **Last updated:** 2026-12-03
+
 ## Session Startup Sequence
 
 1. Read AGENTS.md entirely
@@ -8,7 +10,7 @@
 4. Announce critical rules (simplified list below)
 5. Ask user using question tool: "Bug, feature, or something else?"
 6. Wait for user input
-7. If bug or feature: ASK which IDE/tool (ONE at a time), ASK which skill to use
+7. For bugs/features, reuse the active IDE/tool and any explicit user choice; ask one tool at a time only when unknown. Confirm the selected skill before activation.
 
 > **"question tool"** = the IDE's interactive ask mechanism. If your IDE has no such tool, ask in chat and WAIT for the reply before proceeding — the blocking semantics are identical for every gate.
 
@@ -34,16 +36,16 @@ Use this format every session — keep it SHORT:
 3. Build: gradlew.bat build (Windows, repo root)
 4. Version catalog refs only (gradle/libs.versions.toml)
 5. NEVER commit without human approval
-6. NEVER skip BMAD workflow — complete FULL workflow before coding (exception: trivial doc-only edits, see "Doc-Only Exception")
+6. NEVER skip BMAD workflow — complete planning and Step 4 approval before coding (exception: trivial doc-only edits, see "Doc-Only Exception")
 7. User suggestions ≠ shortcut (still complete workflow)
-8. Ask IDE ONE at a time (path depends on IDE)
+8. Reuse the active IDE; ask ONE at a time only when unknown (discover actual skill paths)
 9. The phone is the single source of truth — no business logic / streaming on the PC; no contract route → inert button with the phone's title
 10. Device token → platform secret store ONLY (Windows Credential Manager / Linux keyring / in-memory session store — never pairing.json, logs, Done.txt, code)
 11. UI strings → the matching English catalog under src/main/localization/source/ — `localization/translations/` is Crowdin-managed, never by hand; use Compose's indexed arguments for plurals and use `formatMessage` or `formatText` for unindexed or escaped printf patterns (see CODE.md)
 12. NEVER skip ahead to later steps — follow Step 1→2→3... in order
 13. After any interruption, re-announce current step before continuing
 14. If you lost context, re-read the current step file
-15. After BMAD workflow COMPLETE: if user gives logs/bug/errors, START NEW bmad-cis-problem-solving or bmad-code-review workflow — don't improvise
+15. After BMAD workflow COMPLETE: if user gives logs/bug/errors, START NEW bmad-build or bmad-code-review workflow — don't improvise
 16. User input (logs, screenshots, errors) = new workflow trigger, NOT freeform response
 17. Steps 4 (plan validation), 8b (code review) and 8d (commit mode) are HARD GATES — ask via question tool, wait for the answer, NEVER skip them or force file edits
 18. Step 6 code hygiene gate: unused imports / dead code / comments / indentation checked AND shown (evidence) before the build
@@ -87,185 +89,48 @@ Before triggering the full BMAD workflow, check if the request is **doc-only and
 
 ### Step 3: Execute BMAD Skill (MANDATORY)
 
-NEVER write code or create implementation plans without completing this step.
+Activate the selected skill before producing its implementation plan. Complete planning and obtain Step 4 approval before writing code.
 
 **Loading a skill ≠ Completing the workflow.** You MUST complete ALL sub-steps below.
 
 #### 3a: Select IDE and Skill
 
-- **ASK FIRST:** Which IDE/tool they are using (before loading any skill) — **ask ONE IDE at a time** (skill path depends on IDE, see rules/BMAD-TOOLS.md). **Order:** OpenCode ⭐, GitHub Copilot ⭐, Google Antigravity ⭐, then others (Claude Code, Cursor, Codex, etc.).
+- Identify the active IDE/tool from the host or the user's explicit answer. Ask only if unknown, ONE tool at a time (historical preference: OpenCode, GitHub Copilot, Antigravity, then alternatives). Discover the real skill path; see rules/BMAD-TOOLS.md.
 - **ASK FIRST:** Which skill to use (propose recommended, let user choose)
 - Identify appropriate skill (analyze skills directory first)
-- For bugs: `bmad-cis-problem-solving`, then `bmad-code-review`
-- For additions: `bmad-build` (still requires minimal planning at step-02)
+- For bugs: `bmad-build`, then `bmad-code-review`
+- For additions: `bmad-build` (follow its current planning step and approval checkpoint)
 - Locate skills on disk (`{project-root}/.agents/skills/` for most IDEs)
 
-#### 3b: BMAD Activation Sequence (MANDATORY for every skill)
+#### 3b: Activate the installed skill
 
-**`{project-root}`** = the workspace root directory containing both `_bmad/` and `.agents/` (if only one exists, prefer `_bmad/`). Resolve it at runtime by finding that directory.
+- Resolve `{project-root}` and `{skill-root}` per `rules/BMAD.md`; read the complete installed `SKILL.md`.
+- Follow its current activation contract. For render-based skills, run the exact render command once, including `--no-cache` and `--require-version 2`, without changing CWD. Follow the printed workflow; never execute its source directly as a fallback.
+- Missing/outdated runtime: offer `bmad` setup. Other failures: HALT, report the exact output and ask the user how to proceed. No silent skill substitution.
+- Agent skills resolve their own customization, config and dispatch; never force legacy module YAML or a universal v6 activation sequence.
 
-> **Important for this project:** `_bmad/` and `.agents/` live at the **parent** of `N-Zik-Desktop-Compagnon/`. If your CWD is `N-Zik-Desktop-Compagnon/`, go **up one level** to find `{project-root}`.
+#### 3c: Follow the workflow and preserve repository gates
 
-**`{skill-root}`** = `{project-root}/{target_dir}/{skill-name}` where `target_dir` depends on your IDE:
-- **Cursor/Copilot/Codex/OpenCode/Windsurf/Gemini CLI:** `{project-root}/.agents/skills/{skill-name}`
-- **Claude Code:** `{project-root}/.claude/skills/{skill-name}`
-- **Google Antigravity:** `{project-root}/.agent/skills/{skill-name}`
+- List the actual route, steps, artifacts and human checkpoints required by the loaded workflow. Do not infer a fixed step count or fabricate checkpoint options.
+- Read each step file fully when directed. Do not pre-load later step files or skip checkpoints. Rendered workflow instructions and the repository rules apply together.
+- Write required artifacts incrementally at the configured path and report their absolute paths. Verify required output exists before finalization. Use the actual skill template; do not force old `SPEC` layouts or CIS checkpoint menus onto new skills.
+- Execute configured activation/completion hooks, energy checkpoints, document standards and reviewers exactly when the loaded workflow requires them, once. Never invent absent hooks or external publication authorization.
+- `bmad-build` performs planning, implementation, review and verification in one workflow. Before its first implementation action, satisfy Step 4 below. Count integrated checks once when they satisfy the repository requirements; do not run a second implementation pass after the skill finishes.
+- Step 6 hygiene/build/test requirements, Step 8b review approval, Step 8c verdict and Step 8d commit controls remain mandatory. A skill's automatic review or completion does not supply human approval. Pause at the corresponding gate even when reached inside the skill.
+- Announce the wrapper step as `[Step X/8: <name>]`, the skill's current step as `[BMAD Step X/N: <name>]` when numbered, and Step 8 substeps as `[Step 8x: <name>]`. After interruption, re-announce the current step. If context is lost, reread the owning instructions before acting.
 
-Example for `bmad-build` with OpenCode: `{project-root}/.agents/skills/bmad-build`
+User suggestions are workflow input, not a shortcut. Before coding, verify that planning is complete and Step 4 approval is recorded; do not require completion of an end-to-end implementation skill before its own implementation begins.
 
-**TWO SKILL FORMATS EXIST — read the SKILL.md first and pick the matching activation path:**
+**If the user declines the BMad skill:** HALT and explain that it is required by AGENTS.md. An explicit user waiver covers Step 3 only; present a plan and obtain Step 4 approval, then retain Steps 1, 2, 5, 6, 7 and all applicable Step 8 gates. Never infer a waiver from silence.
 
-- **(a) Bootstrap format** (e.g. `bmad-build`): the SKILL.md instructs running `_bmad/scripts/render_skill.py` exactly once. → Run that command FIRST, then follow ONLY the rendered `workflow.md` it prints (its own "On Activation" section supersedes steps 1–8 below). On failure (including `uv` unavailable) → HALT and report the command output; no manual fallback, no direct reading of the workflow sources. The rendered `workflow.md` supersedes the inline activation sequence (steps 1–8) ONLY — the wrapper sub-steps 3c–3i remain MANDATORY on top of the skill's own steps; if the skill's step files already implement one of them (spec file, checkpoints, on_complete), follow the skill's implementation once — do NOT run a second pass.
-- **(b) Inline format** (e.g. `bmad-cis-*`): follow steps 1–8 below.
-
-1. Run `resolve_customization.py` to get merged config:
-
-   ```
-   uv run {project-root}/_bmad/scripts/resolve_customization.py --skill {skill-root} --key agent
-   ```
-
-   (or `--key workflow` for workflow skills)
-
-   > **Path tip:** If running from `N-Zik-Desktop-Compagnon/`, `{project-root}` resolves to the parent directory. Use `..` or resolve the absolute path to the workspace root (the directory containing `_bmad/`) before running scripts.
-
-2. If script fails → manually read 3 files in order and merge (scalars override, tables deep-merge, arrays of tables keyed by `code`/`id` → the matching entry is REPLACED, not field-merged, by the higher-priority one; unmatched entries keep, other arrays append):
-   - `{skill-root}/customize.toml` (defaults)
-   - `{project-root}/_bmad/custom/{skill-name}.toml` (team)
-   - `{project-root}/_bmad/custom/{skill-name}.user.toml` (personal)
-
-3. Execute `activation_steps_prepend` (before greeting)
-
-4. Load `persistent_facts` — file refs loaded as context, literal text kept verbatim
-
-5. Load config from the skill's module config (e.g., `_bmad/cis/config.yaml` for CIS skills, `_bmad/bmm/config.yaml` for BMM skills) — check the skill's SKILL.md for the correct path
-
-6. Adopt persona (role, identity, communication_style, principles)
-
-7. Greet user using `{user_name}` and `{communication_language}`
-
-8. Execute `activation_steps_append` (after greeting, before workflow)
-
-**After activation, read the ENTIRE workflow source before starting: the full `SKILL.md` (inline skills) or the rendered `workflow.md` (bootstrap skills).** Do NOT just read the step headers — read EVERY line including:
-
-- `<template-output>` tags (what to produce at each step)
-- `<energy-checkpoint>` tags (when to ask for breaks)
-- Checkpoint instructions (what options to present after each step)
-- `<action>` tags (what scripts to run)
-- All instructions between step tags
-
-**After activation, follow the skill's workflow step by step — NEVER skip to implementation.**
-
-**HALT at every checkpoint.**
-
-#### 3c: Spec Production (MANDATORY)
-
-- If the skill has a spec template file (`template.md` or `spec-template.md` — check the skill root's file listing) → you MUST produce a spec document using that template
-- **Process:**
-  1. Read `{template_file}` (the template structure with `{{placeholders}}`)
-  2. After each step, replace the `{{placeholders}}` with actual values
-  3. **Write/update the spec file on disk AFTER EACH STEP** (use the Write tool, incremental updates)
-  4. Display the content in chat for checkpoint
-  5. After each write, state the ABSOLUTE PATH of the spec file on disk (the path is the evidence — never just claim "saved")
-- **Where to write:** Read the skill's SKILL.md for the exact output path (resolved from config, e.g. `{project-root}/_bmad-output/`)
-- **In this project:** `{output_folder}` = `{project-root}/_bmad-output` (at the workspace root, one level above `N-Zik-Desktop-Compagnon/`) — the same shared folder the phone project uses
-- Show checkpoint separator, display generated content, present the checkpoint options DEFINED BY THE LOADED SKILL (CIS skills: `[a] [c] [p] [y]`; step-file skills: their `### CHECKPOINT` sections — verbatim)
-- Wait for user response before proceeding to next step
-- NEVER skip spec production — the spec IS the workflow output
-- NEVER just display the spec in chat — it MUST be saved to a file
-- NEVER wait until the end to write the spec — write AFTER EACH STEP
-- At the spec's final checkpoint, verify the file actually exists on disk (read it back) before presenting the options
-
-#### 3d: on_complete hook (MANDATORY)
-
-- At the end of the loaded BMAD skill's internal workflow (i.e. end of Step 3, BEFORE Step 4), run: `uv run {project-root}/_bmad/scripts/resolve_customization.py --skill {skill-root} --key workflow.on_complete`
-- If the resolved value is non-empty → follow it as final terminal instruction before exiting
-- NEVER skip this hook — it is the skill's official completion action
-- If the script cannot be executed (uv missing, path or permission error) → say so explicitly to the user, then continue — never fail silently, never "skip" without reporting
-
-#### 3e: Energy checkpoints (MANDATORY)
-
-- If the skill has `<energy-checkpoint>` tags → pause and ask the user about their energy level
-- Present the checkpoint message exactly as written in the skill
-- Wait for user response before proceeding
-- NEVER skip energy checkpoints — they prevent burnout during long sessions
-
-#### 3f: Co/Fast path choice (MANDATORY)
-
-- Some skills (bmad-architecture, bmad-prd, bmad-ux, bmad-product-brief) require offering:
-  - **Coaching path** — guided, explains each step
-  - **Fast path** — streamlined, skips explanations
-- Ask user which path before any drafting begins
-- NEVER skip this choice — it affects the entire workflow
-
-#### 3g: external_handoffs (MANDATORY)
-
-- If the skill has `{workflow.external_handoffs}` → execute it and surface returned URLs/IDs
-- Skip and flag unavailable tools (don't crash)
-- This routes artifacts to external systems (Confluence, Notion, Jira, etc.)
-
-#### 3h: doc_standards (MANDATORY)
-
-- If the skill has `{workflow.doc_standards}` → apply them in order
-- Structural passes before prose — do not polish soon-to-be-cut text
-
-#### 3i: finalize_reviewers (MANDATORY)
-
-- If the skill has `{workflow.finalize_reviewers}` → dispatch reviewer lenses as parallel subagents
-- Each reviewer lens evaluates the artifact independently
-- Surface all reviewer feedback to user before finalizing
-
-**Before writing ANY code:** verify you have completed EVERY step of the loaded BMAD skill's workflow. Read the skill's step files in order — if any step is incomplete → HALT, do NOT write code.
-
-**Enforcement — before starting the workflow:**
-
-1. Read the skill's SKILL.md file — **EVERY line, NOT just step headers**
-2. Count the total number of steps in the loaded workflow — either the `<workflow>` section (inline skills), the `## On Activation`/step sections of the rendered `workflow.md`, or the `step-NN-*.md` files (bootstrap/step-file skills)
-3. List all steps: "Steps: 1. X, 2. Y, 3. Z, ..."
-4. List the output artifact per step (from `<template-output>` tags when present, otherwise from each step's explicit "write `{spec_file}`" instruction)
-5. List the break points (from `<energy-checkpoint>` tags when present, otherwise from `### CHECKPOINT N` sections and "WAIT FOR INPUT" instructions)
-6. List all checkpoint instructions (what options to present — from the skill's checkpoint sections, verbatim)
-7. Announce: "BMAD workflow has N steps. Starting step 1."
-
-**Enforcement — during the workflow:**
-
-- Before each action, announce the current step — THREE formats only: `[Step X/8: <name>]` for the 8-step wrapper workflow (at every transition), `[BMAD Step X/N: <step name>]` for the loaded BMAD skill's internal steps, and `[Step 8x: <name>]` for the Step 8 sub-steps (e.g. `[Step 8b: Code Review Proposal]`, `[Step 8d: Commit]`)
-- After each step, present the checkpoint options DEFINED BY THE LOADED SKILL (CIS skills use `[a] [c] [p] [y]`; `bmad-build` uses `### CHECKPOINT` sections — one per step file that defines one; currently only `### CHECKPOINT 1` in `step-02-plan.md` — present them verbatim). If the skill defines no option list, present its checkpoint message verbatim — NEVER invent options, and NEVER just ask "Step X complete. Proceed to step Y?"
-- Before implementing, verify: "All N steps complete. Ready to implement?"
-- If you cannot name the current step → HALT, you are lost
-
-**User suggestions are input to the workflow, NOT a shortcut to skip it.** Even if the user suggests a specific fix, complete the skill's full workflow before implementing.
-
-**If user declines BMAD skill:** HALT and explain that BMAD workflow is mandatory per AGENTS.md rules. Ask user to confirm they want to proceed without BMAD. If the user confirms: record the explicit waiver, but it covers the BMAD skill (Step 3) ONLY — Step 6 (hygiene gate + build + tests), Step 8b (review gate) and Step 8d (commit mode gate) still apply. When Step 3 is waived, Step 4 is replaced by: present the implementation plan (files, approach, risks) and ask the same plan-approval question (HARD GATE unchanged). Steps 1, 2, 5, 7, 8a, 8b, 8c (after review) and 8e still apply unchanged. If the user does not confirm → HALT, no code is written.
-
-**If skill not found:**
-
-1. Search the IDE-specific skills directory for the user's IDE (see `rules/BMAD-TOOLS.md` table — most IDEs use `{project-root}/.agents/skills/`)
-2. If still not found → HALT, inform the user; re-installation is NOT defined in this workspace (see rules/BMAD.md "Installation Location") — ask the user for the re-installation procedure
-3. If SKILL.md is malformed → HALT, report error, suggest `bmad-module-builder` to rebuild
-
-**IMPORTANT: This workflow has 8 steps. NEVER stop before Step 8. Step 8 (Post-BMAD Actions) is MANDATORY.**
-
-#### 3j: Step-File Skills (micro-file design)
-
-Some skills use micro-file design where each step is in its own file.
-
-**Rules (NO EXCEPTIONS):**
-
-- NEVER load multiple step files simultaneously
-- ALWAYS read entire step file before execution
-- NEVER skip steps or optimize the sequence
-- ALWAYS follow exact instructions in the step file
-- ALWAYS halt at checkpoints and wait for human input
-- Load next step file ONLY when directed by current step
-
-**Alternate path (bmad-build):** `bmad-build` also ships `step-oneshot.md` — an EARLY EXIT taken by `step-01`/`step-02` when the spec carries `route: 'oneshot'`. It is a 6th step file with its own checkpoint semantics: when it is loaded, follow IT (do not continue the numbered sequence). When counting steps for the enforcement list, count it as an alternate path, not an extra sequential step.
+**If the skill is missing:** search active skill roots and installed module records. If still missing, HALT and offer the `bmad` setup/module flow. Use `bmad-toolsmith` for malformed/custom skill authoring; never invent an installer command or silently substitute another skill.
 
 ### Step 4: Validate Plan (MANDATORY — HARD GATE)
 
 - This step is a hard gate: after the plan/spec is produced, HALT and wait for the user's answer before editing ANY file, running ANY build, or starting ANY implementation — no step 5, no code, no "it's obvious, proceeding anyway".
 - Before implementing, **MUST ask user using question tool** — process:
   - Read the loaded workflow (the full `SKILL.md` for inline skills; the rendered `workflow.md` + the current `step-NN-*.md` file for bootstrap/step-file skills) to see what actions/checkpoints are available after the plan
-  - Present them verbatim (e.g. `[a] [c] [p] [y]` for CIS skills; the `### CHECKPOINT` sections for `bmad-build`)
+  - Present them verbatim (the actual checkpoint/options of the installed workflow)
   - Wait for user to choose before proceeding
 - If the session was interrupted before the question was answered → on resume, re-announce Step 4 and ask the question again (never assume a previous answer)
 
@@ -374,7 +239,7 @@ This repo has **no version-bump machinery** (no `fastlane/`, no automation: `nzi
 
 **Step 8e: Finish Workflow (always runs)**
 
-- Run the `on_complete` hook ONLY if it was NOT already executed in Step 3d — it is a single hook: never run it twice (if already run, state so and move on). Step 8e runs it only when Step 3 was waived or 3d could not run
+- Run a defined completion hook only when required by the loaded workflow and not already executed. Never invent an absent hook or execute it twice.
 - Announce: "Workflow complete."
 - **Start a new conversation** — the next task should begin with fresh context. Instruct the user (in `{communication_language}`) to open a new conversation for the next task.
 

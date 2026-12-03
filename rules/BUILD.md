@@ -1,6 +1,6 @@
 # Build & Test Rules — N-Zik Desktop Compagnon
 
-**Version:** 1.0.1 | **Last updated:** 2026-11-25
+**Version:** 1.0.3 | **Last updated:** 2026-12-03
 
 ## Gradle Version Catalog
 
@@ -57,7 +57,7 @@ A **channel** is a build-time Gradle property: `-Pchannel=debug|stable|beta|dev|
 - **Cross-channel upgrades:** stable and beta of the same base share the jpackage version — an in-channel upgrade works (the base bumps), a cross-channel switch is a manual reinstall (accepted: the product is transitional).
 - **Release chore:** see the "Release chore — channels" note under "Linux packaging" — the tag, the release body's raw changelog link, the per-channel assets and the `Updater/changelogs/{code}.txt`.
 
-> **Windows:** `gradlew.bat`, run from the repo root `N-Zik-Desktop-Compagnon/`. **Linux:** `./gradlew` (or `build.sh`) — local playback uses the **system libvlc** (VLC must be installed, e.g. `sudo apt install vlc`; the app shows the right package command per distro via `/etc/os-release`). The workspace root (the parent of `N-Zik-Desktop-Compagnon/`, where `_bmad/` lives) is **not** a git/gradle project.
+> **Windows:** `gradlew.bat`, run from the repo root `N-Zik-Desktop-Compagnon/`. **Linux:** `./gradlew` (or `build.sh`) — local playback uses the **system libvlc** (VLC must be installed, e.g. `sudo apt install vlc`; the app shows the right package command per distro via `/etc/os-release`). The workspace root tracks shared configuration. Run Desktop Git and Gradle commands from the owning checkout.
 >
 > **JDK 21** toolchain (set in `ComposeN-Zik/build.gradle.kts`). **First build (Windows host)** downloads the embedded VLC zip (about 83 MB, once — see "Embedded VLC runtime" below); on a Linux host the download/extract tasks are disabled.
 
@@ -154,7 +154,7 @@ sudo apt install -y fakeroot rpm
 
 `dpkg-deb` ships with `dpkg` (already present). A user-prefix install of `rpm`/`fakeroot` does **not** work — `rpmbuild` has a compiled-in `/usr/lib/rpm/rpmrc` path and the Debian `fakeroot` wrapper hardcodes a `/usr/lib` LD_PRELOAD path, so both need the system location.
 
-**WSL build environment:** the host's distros are `Ubuntu` (26.04), `FedoraLinux-44` and `archlinux` (`wsl -d <name>`; `-u root` works passwordless). The repo lives on the Windows D: drive → `/mnt/d/Autres/Projet Android/NZik-Folder/N-Zik-Desktop-Compagnon` (a 9P mount — slower than ext4, and real-time timing tests flake more readily on it). Non-root Gradle runs use the default user `nevar`, whose JDK 21 is at `/home/nevar/jdk21`: non-interactive bash does **not** source `~/.bashrc`, so export `JAVA_HOME` / `PATH` explicitly; and Windows PowerShell → WSL strips inner double quotes from inline commands, so for anything beyond a one-liner write a script file (e.g. under `C:\Users\Danie\AppData\Local\Temp\opencode\`, reachable as `/mnt/c/...`) and run `wsl -d Ubuntu -u nevar -- bash <that path>`. **Cross-OS builds share `ComposeN-Zik/build/`:** the Kotlin incremental compile cache is NOT cross-OS readable — a Windows-written cache (its `C:\…` paths) fails the Linux `compileKotlin` with `Expected absolute path but found relative path`, and vice versa (a Linux-written cache's `\mnt\…` paths fail the Windows build). After switching OSes, run a clean build (`./gradlew clean build` on WSL — `scripts/wsl-verify.sh` does it; `gradlew.bat clean build` on Windows).
+**WSL build environment:** the host's distros are `Ubuntu` (26.04), `FedoraLinux-44` and `archlinux` (`wsl -d <name>`; `-u root` works passwordless). The reference WSL test used a checkout on the Windows D: drive → `/mnt/d/Autres/Projet Android/NZik-Folder/N-Zik-Desktop-Compagnon` (a 9P mount — slower than ext4, and real-time timing tests flake more readily on it). Non-root Gradle runs use the default user `nevar`, whose JDK 21 is at `/home/nevar/jdk21`: non-interactive bash does **not** source `~/.bashrc`, so export `JAVA_HOME` / `PATH` explicitly; and Windows PowerShell → WSL strips inner double quotes from inline commands, so for anything beyond a one-liner write a script file (e.g. under `C:\Users\Danie\AppData\Local\Temp\opencode\`, reachable as `/mnt/c/...`) and run `wsl -d Ubuntu -u nevar -- bash <that path>`. **Cross-OS builds share `ComposeN-Zik/build/`:** the Kotlin incremental compile cache is NOT cross-OS readable — a Windows-written cache (its `C:\…` paths) fails the Linux `compileKotlin` with `Expected absolute path but found relative path`, and vice versa (a Linux-written cache's `\mnt\…` paths fail the Windows build). After switching OSes, run a clean build (`./gradlew clean build` on WSL — `scripts/wsl-verify.sh` does it; `gradlew.bat clean build` on Windows).
 
 ### AUR entries (Arch / Manjaro / CachyOS)
 
@@ -260,9 +260,9 @@ When a new task starts while the main checkout holds in-progress work (uncommitt
 - **Removal (Windows, validated 2026-10-26):** verify clean first (`git -C <wt> status --porcelain` empty — never `--force` on a worktree with uncommitted work), then `git worktree remove <wt>`. It can fail on the physical dir with "Filename too long" (Windows MAX_PATH, deep `build/` paths) while still removing the git metadata: delete the leftover tree with robocopy — mirror an empty temp dir onto it (`robocopy <empty> <wt> /MIR /R:1 /W:1 /NFL /NDL /NJH /NJS`, exit 1-3 = success), then `cmd /c rmdir <wt>` + remove the empty parent dirs
 - **End of task (push + cleanup):** when the worktree task is complete and verified, propose the push to `origin/main`; after the user's approval: `git push origin HEAD:main`, then remove the worktree per the procedure above (ask the user before removing)
 
-## Testing — JUnit 5 (Jupiter) + kotlinx-coroutines-test + Ktor test tools
+## Testing — JUnit Jupiter + kotlinx-coroutines-test + Ktor test tools
 
-Single framework: **JUnit 5 (Jupiter)** on the JUnit Platform (`useJUnitPlatform()`). There is no vintage engine, no Robolectric, no Compose UI test harness, and no mock framework in the catalog — fakes are the Ktor `MockEngine` (HTTP clients), a real CIO server on loopback (where a real socket is the subject), and `runTest` virtual time (timings). For a new test, mirror the framework of the test files it belongs to (check neighboring imports).
+Single framework: **JUnit Jupiter** on the JUnit Platform (`useJUnitPlatform()`), using the catalog-managed JUnit BOM (currently 6.1.3). There is no vintage engine, no Robolectric, no Compose UI test harness, and no mock framework in the catalog — fakes are the Ktor `MockEngine` (HTTP clients), a real CIO server on loopback (where a real socket is the subject), and `runTest` virtual time (timings). For a new test, mirror the framework of the test files it belongs to (check neighboring imports).
 
 ```kotlin
 import kotlinx.coroutines.test.runTest

@@ -1,5 +1,7 @@
 # AGENTS.md — N-Zik Desktop Compagnon
 
+**Version:** 2.0.1 | **Last updated:** 2026-12-03
+
 **MANDATORY: Read this file + rules/*.md before any task.**
 
 > **Project identity:** desktop companion for [N-Zik](https://github.com/N-Zik-Group/N-Zik) on **Windows and Linux**. The **phone is the single source of truth** — it runs a local server on the Wi-Fi network and this app only talks to it (pairing, REST + WebSocket, artwork, streamed audio). **No business logic and no streaming stack live on the PC.** **Transitional product** — it will be replaced by a standalone N-Zik desktop app (see README.md). The wire contract with the phone is versioned (contract 1.x — current: **1.12.0**; the spec is shared at `{project-root}/_bmad-output/specs/spec-n-zik-pc-bridge/contract/CONTRACT-v1.md`).
@@ -10,7 +12,7 @@
 2. Read ALL `rules/*.md` files
 3. Match the user's language and announce the critical rules (see rules/WORKFLOW.md "Session Startup Sequence" + "Announcement Template")
 4. Ask user via question tool: "Bug, feature, or something else?"
-5. If bug or feature → ASK which IDE/tool (ONE at a time) AND which skill to use before loading anything (see rules/WORKFLOW.md Step 3a)
+5. For a bug or feature, identify the active IDE/tool and ask only if unknown; confirm the skill choice before activation (see rules/WORKFLOW.md Step 3a). Reuse decisions already supplied by the user.
 
 ---
 
@@ -40,14 +42,14 @@
 - Any change to the embedded VLC runtime config in `ComposeN-Zik/build.gradle.kts` (`vlcVersion`, `vlcZipUrl`, `vlcZipSha256`, `vlcRuntimeFiles`)
 - Committing code (NEVER without human testing + approval)
 - Commit mode at end of workflow: (1) Done+commit = `assets/notes/Done.txt` only, (2) Wait = nothing — ASK before editing ANY file (see rules/WORKFLOW.md Step 8d). There is NO version-bump / fastlane machinery — `nzikVersionName`/`nzikVersionCode` (catalog) and `Updater/changelogs/` exist but are touched ONLY in the manual release chore (rules/BUILD.md "Release chore — channels"), never by the commit flow — do not invent a bump-in-commit mode
-- Which IDE/tool to use (ask ONE at a time — see rules/BMAD-TOOLS.md for preferred list)
+- Which IDE/tool to use when the active host is unknown (ask ONE at a time — see rules/BMAD-TOOLS.md); reuse the active host and any explicit answer already provided
 
 ## 🚫 Never Do
 
 - Put business logic or a streaming stack on the PC (the phone stays the source of truth — see the project identity above)
 - Write the device token anywhere except the platform secret store — the Windows Credential Manager, the Linux keyring, or the in-memory session store on a keyring-less Linux machine (never in `pairing.json`, logs, `Done.txt`, README, or code — see rules/SECURITY.md)
 - Edit the `localization/translations/` locale strings files translation values — Crowdin takes care of them: edit the matching English catalog under `ComposeN-Zik/src/main/localization/source/strings_*.xml`. The localized catalogs are Crowdin-managed. A scoped structural migration may move values intact, and removing a source key also requires removing it from the corresponding localized catalogs (a dead key in a locale degrades translator context) — see rules/CODE.md "Translations"
-- Write code before completing full BMAD workflow
+- Write code before completing the loaded skill's planning requirements and obtaining Step 4 plan approval; follow its integrated implementation workflow afterward
 - Skip BMAD workflow steps
 - Skip the Step 8b code-review gate, or edit `assets/notes/Done.txt` before the user chose a commit mode (Step 8d) — exception: doc-only edits (rules/WORKFLOW.md "Doc-Only Exception") follow their own commit-approval flow and are NOT subject to the Step 8d mode question
 - Commit without human approval
@@ -62,35 +64,22 @@
 
 ## Skill Discovery
 
-**`{project-root}`** = the directory containing both `_bmad/` and `.agents/` folders (if only one exists, prefer `_bmad/`). This is the **workspace root** — the directory containing `_bmad/` — NOT the `N-Zik-Desktop-Compagnon/` subdirectory where this AGENTS.md lives. Go **up one level** from `N-Zik-Desktop-Compagnon/` to find it.
+**`{project-root}`** is the nearest ancestor containing `_bmad/`. In this workspace it is normally the parent `N-Zik-Workspace/`, shared with Mobile, Theme Store and Website. Before setup creates `_bmad/`, locate the installed `bmad/SKILL.md` under the workspace's active skill roots. In linked worktrees, follow the installed skill's Git common-directory fallback; an explicit `git config bmad.workspace` link is also supported by the resolver. Never assume that going up exactly one level works in every checkout.
 
-> **OpenCode path resolution:** Scripts are at `{project-root}/_bmad/scripts/`. If you're running from `N-Zik-Desktop-Compagnon/`, use `../_bmad/scripts/` or resolve to workspace root first.
+Read the active host's exposed skills first; otherwise discover the installed `SKILL.md` files. `{skill-root}` is the actual absolute directory of the selected skill. Do not invent IDE-specific copies or command aliases: see `rules/BMAD-TOOLS.md`.
 
-**Skills location** (depends on your IDE):
+| Situation | Installed skill | Repository gates |
+| --- | --- | --- |
+| Bug fix or feature | `bmad-build` | Plan approval, verification, review proposal and commit approval |
+| Architecture | `bmad-agent-architect` | Follow the agent's current dispatch and templates |
+| PRD / requirements | `bmad-agent-pm` | Follow the agent's current dispatch and templates |
+| UX design | `bmad-agent-ux-designer` | Follow the agent's current dispatch and templates |
+| Tickets / slicing / board | `bmad-agent-po` | Follow the current ticket tree |
+| Code review | `bmad-code-review` | Step 8b approval and Step 8c verdict |
+| Setup / updates / IDE profile | `bmad` | Confirm unanswered setup questions |
+| Skill / module authoring | `bmad-toolsmith` | Follow the installed skill |
 
-> This table lists only the 3 preferred tools plus common alternatives. It is NOT the authoritative full list — if the user's IDE isn't shown here, **rules/BMAD-TOOLS.md is the source of truth** for all 45 supported tools and their skills/global/commands directories (shared BMAD install — the count is the phone's). Never assume a tool is unsupported just because it's absent from this shorter table.
-
-| IDE                  | Skills Path                                            | How to Load                     |
-| -------------------- | ------------------------------------------------------ | ------------------------------- |
-| OpenCode ⭐           | `{project-root}/.agents/skills/{skill-name}/SKILL.md`  | `@skills/{skill-name}`          |
-| GitHub Copilot ⭐     | `{project-root}/.agents/skills/{skill-name}/SKILL.md`  | `LOAD the FULL {path}/SKILL.md` |
-| Google Antigravity ⭐ | `{project-root}/.agent/skills/{skill-name}/SKILL.md`   | Direct read                     |
-| Claude Code          | `{project-root}/.claude/skills/{skill-name}/SKILL.md`  | Direct read                     |
-| Cursor               | `{project-root}/.agents/skills/{skill-name}/SKILL.md`  | Direct read                     |
-| Codex                | `{project-root}/.agents/skills/{skill-name}/SKILL.md`  | Direct read                     |
-| Other tools (42 total) | See `rules/BMAD-TOOLS.md`                        | See `rules/BMAD-TOOLS.md`       |
-
-**When to use which skill:**
-
-| Situation        | Skill                      | Then                 |
-| ---------------- | -------------------------- | -------------------- |
-| Bug fix          | `bmad-cis-problem-solving` | → `bmad-code-review` |
-| New feature      | `bmad-build`               | → `bmad-code-review` |
-| Architecture     | `bmad-architecture`        |                      |
-| PRD/Requirements | `bmad-prd`                 |                      |
-| UX Design        | `bmad-ux`                  |                      |
-| Code Review      | `bmad-code-review`         |                      |
-| Sprint Planning  | `bmad-sprint-planning`     |                      |
+These names reflect the installed BMad generation; discover again after an update. Module records (`bmod-*`) are metadata, never invocable skills.
 
 ---
 
@@ -135,7 +124,7 @@ N-Zik-Desktop-Compagnon/   ← git repo root (run gradlew.bat/git from here)
 ├── assets/stats/                    chart.svg, download-card.svg, history.json (the `metrics.yml` bot targets)
 ├── .devin/wiki.json                 Tracked agent-tooling config (not app code — same convention as the phone repo)
 └── (WORKSPACE ROOT, one level above N-Zik-Desktop-Compagnon/: `_bmad/` + `_bmad-output/` BMAD installation + specs ·
-    `.agents/` `.agent/` `.claude/` skills · `docs/` reference projects READ-ONLY · `N-Zik/` the phone app (separate repo, NOT part of this one) ·
+    `.agents/skills/` shared skills · `docs/` reference projects READ-ONLY · `N-Zik/` the phone app (separate repo, NOT part of this one) ·
     `N-Zik-Website/` separate project, NOT part of this one)
 ```
 

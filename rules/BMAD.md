@@ -1,174 +1,64 @@
-# BMAD Technical Reference — N-Zik Desktop Compagnon
+# BMad Technical Reference — N-Zik Desktop Compagnon
 
-**MANDATORY: Read this file before executing any BMAD skill.**
+**Version:** 2.0.1 | **Last updated:** 2026-12-03
 
----
+Read this file before executing a BMad skill. Repository code, security, verification and human approval rules remain mandatory, subject to higher-priority instructions.
 
-## Installation Location
+## Workspace and installation
 
-**`{project-root}`** = the workspace root directory containing both `_bmad/` and `.agents/` (if only one exists, prefer `_bmad/`). This is a literal placeholder — the agent must resolve it at runtime by finding that directory.
+`{project-root}` is the nearest ancestor containing `_bmad/`, normally `N-Zik-Workspace/`, the common parent of Mobile, Desktop, Theme Store and Website. Git and Gradle commands still run from this repository or its task worktree. In a linked worktree, use the installed skill's fallback through `git rev-parse --path-format=absolute --git-common-dir`; the resolver also supports `git config bmad.workspace <absolute-workspace-path>`. Do not create a duplicate BMad installation merely because a repository is opened directly.
 
-> **Important for this project:** `_bmad/` and `.agents/` live at the **parent** of `N-Zik-Desktop-Compagnon/`. If your CWD is `N-Zik-Desktop-Compagnon/`, go **up one level** to find `{project-root}`. The actual path is `../` relative to `N-Zik-Desktop-Compagnon/`. The installation is **shared with the sibling projects** (`N-Zik/`, `N-Zik-Website/`) — the same skills and config serve all of them.
+Before `_bmad/` exists, discover the installed `bmad/SKILL.md` in the active skill roots and run its setup flow. Installed skills alone do not prove that the workspace runtime/configuration is initialized. Do not create `_bmad/` manually.
 
-> **Re-installation is NOT defined in this workspace** — no installer command is documented in these rules. If a re-install is needed (see rules/RECOVERY.md), HALT and ask the user for the re-installation procedure; the upstream documentation is the reference (https://docs.bmad-method.org/).
+The installed module records (`bmod.toml`) and `bmad` setup status are the authority for versions and scope. The 2026-12-03 audit found Core Tools, Creative, Founder, Method and Toolsmith 7.1.0, Test Architect 4.10.1 and Loop 0.13.2. These are independently versioned modules, not a single v6 manifest. Recheck after updates; do not require a fixed skill count, legacy YAML module config, `_config/manifest.yaml`, or old `bmm`/`cis`/`bmb` directories.
 
-**Installed version** (per `_bmad/_config/manifest.yaml`): BMAD **6.12.4** (installed 2026-09-11, last updated 2026-10-16) — modules: `core` 6.12.4, `bmm` 6.12.4, `bmb` v2.2.2, `cis` v0.3.2, `tea` v1.27.2, `bmad-loop` v0.13.2; IDEs installed: `claude-code`, `antigravity`, `opencode`. **57 skills** are installed in each IDE directory (`.agents/skills/`, `.agent/skills/`, `.claude/skills/`). Stray non-BMAD files at the `_bmad/` root (e.g. `lt-1.png`) are NOT part of the installation — do not treat them as config.
+Skills are discovered from the active host and installed roots, including this workspace's `.agents/skills/`. `_bmad/` holds runtime scripts and configuration, not the canonical installed skills. `bmod-*` skills are metadata and must never be invoked.
 
-**Skills are NOT in `_bmad/`** — they are in IDE-specific directories at `{project-root}`:
+## Setup and multiple tools
 
-| IDE                                                    | Skills Directory                 |
-| ------------------------------------------------------ | -------------------------------- |
-| Cursor, Copilot, Codex, OpenCode, Windsurf, Gemini CLI | `{project-root}/.agents/skills/` |
-| Claude Code                                            | `{project-root}/.claude/skills/` |
-| Google Antigravity                                     | `{project-root}/.agent/skills/`  |
+Use `bmad` for setup, status, repair, updates, modules and environment profiles; follow its current `references/setup.md`. `uv` is required. An explicit setup/update request authorizes that maintenance, but unanswered setup questions still require the user's answers. Never delete or migrate an installation without approval.
 
-**`_bmad/` contains:** config, scripts, modules, rendered outputs — NOT skills.
+Initialize the shared workspace once. When switching to another coding tool, run `bmad setup` there to detect or refresh that tool's models and capabilities; reuse shared configuration instead of reinstalling every repository. Saved profiles are scoped by harness: `[core.models.<harness>]` and `[core.capabilities.<harness>]`. Never impose Codex model identifiers on OpenCode or Antigravity. Use real available model names; a configured tier does not make an unavailable model available.
 
-> **`_bmad-output/`** (workspace root, sibling of `_bmad/` — NOT part of the installation) is BMAD's output directory, **shared by all workspace projects**: `planning-artifacts/`, `implementation-artifacts/`, `test-artifacts/`, `specs/` (incl. the `spec-n-zik-pc-bridge/` contract this repo builds against) and `DONTREAD/` (archive of older outputs — respect it, do not delete or reorganize). An empty artifact dir means nothing — do NOT infer "never produced" (older outputs may be archived in `DONTREAD/`). It is separate from the protected `_bmad/` installation.
+## Configuration and customization
 
----
+Use the installed `resolve_config.py` / `resolve_customization.py` through the selected skill's own commands. The resolver handles workspace inheritance, optional repository overrides and personal layers; do not replace it with a fixed four-file merge recipe.
 
-## Installation Structure
+- `_bmad/config.toml` is setup-owned; do not hand-edit it.
+- `_bmad/custom/config.toml` holds shared settings; `_bmad/custom/config.user.toml` holds personal preferences.
+- Per-skill overrides live in `_bmad/custom/<skill>.toml` or `<skill>.user.toml`.
+- Cross-skill overrides live in `_bmad/custom/rules.toml` or `rules.user.toml`.
+- Keep overrides sparse and use only fields exposed by the current skill/module. Use `bmad-customize` for customization, `bmad-toolsmith` for authoring skills.
+- Never edit installed `SKILL.md`, `customize.toml` or setup-owned runtime scripts to customize behavior.
+- Keep personal files out of commits. The shared workspace is outside this repository; never copy or stage it into this repo to satisfy a commit.
+- Resolve communication language from current config while respecting the user's language. Follow persona/icon rules only when the loaded skill requires them.
 
-```
-_bmad/
-├── _config/                    # Installer metadata (manifest.yaml, CSVs)
-├── config.toml                 # Central config — installer-managed (team overrides live in custom/config.toml)
-├── config.user.toml            # Central config — USER layer
-├── custom/                     # Human-authored overrides
-│   ├── config.toml             # Team overrides (committed; currently comment-only)
-│   ├── config.user.toml        # User overrides (gitignored via custom/.gitignore)
-│   └── .gitignore              # Ignores *.user.toml
-├── scripts/                    # resolve_config.py, resolve_customization.py, render_skill.py, memlog.py, config_utils.py
-├── core/config.yaml            # Core module config
-├── <module>/config.yaml        # Per-module config (bmm, cis, bmb, tea, bmad-loop; module dirs carry module-help.csv — v6-shims/ exists ONLY in core/ and bmm/, README-only, shims disabled globally via installShims: false)
-└── render/                     # Rendered skill outputs (runtime)
-```
+## Skill activation
 
-## Config Resolution (4-Layer TOML Merge)
+Read the complete installed `SKILL.md` and follow its activation contract. For render-based skills such as `bmad-build` and `bmad-code-review`, run exactly the command it specifies, including `--no-cache` and `--require-version 2`, once per activation without changing CWD. Follow the rendered workflow and load subsequent step files only when directed. Missing/outdated runtime: offer the `bmad` setup flow; other failures: report output and stop. Never run workflow sources directly as a fallback.
 
-| Priority    | Path                            | Owner     | Committed?         |
-| ----------- | ------------------------------- | --------- | ------------------ |
-| 1 (lowest)  | `_bmad/config.toml`             | Installer | Yes                |
-| 2           | `_bmad/config.user.toml`        | Installer | Yes                |
-| 3           | `_bmad/custom/config.toml`      | Human     | Yes                |
-| 4 (highest) | `_bmad/custom/config.user.toml` | Human     | No (\*.gitignored) |
+Agent skills have their own activation and dispatch. Do not impose a universal v6 activation sequence, legacy module YAML, invented hooks or a fixed step count. Execute defined checkpoints, artifact writes and completion hooks once. Preserve all repository hard gates in `rules/WORKFLOW.md`; the build skill's integrated implementation/review cannot silently approve them for the user.
 
-> In this project, `_bmad/` lives at the workspace root, OUTSIDE every git repo (`N-Zik/`, `N-Zik-Desktop-Compagnon/`, `N-Zik-Website/`). The "Committed?" column describes the upstream BMAD layout — never `git add` anything from `_bmad/` into any repo.
+## Artifacts and external services
 
-**Merge rules:** Scalars override, tables deep-merge, keyed arrays merge by key, other arrays append.
+Resolve `core.output_folder`; the proposed shared default is `{project-root}/_bmad-output`. Existing specs remain authoritative, including `specs/spec-n-zik-pc-bridge/contract/CONTRACT-v1.md`. Respect `DONTREAD/` archives; do not delete, reorganize or infer missing history from an empty current folder. New ticket trees and active initiatives follow the installed Method skills; do not migrate existing artifacts without approval.
 
-## Skill Customization (3-Layer TOML Merge)
+Knowledge sources are read-in; artifact destinations are write-out. Configure only observed/confirmed tools and scopes. Local workspace output remains canonical; external publication defaults to asking. A configured connector does not authorize sending messages or publishing data.
 
-| Priority    | Path                                  | Owner | Committed?         |
-| ----------- | ------------------------------------- | ----- | ------------------ |
-| 1 (lowest)  | Skill's `customize.toml`              | Skill | Yes (read-only)    |
-| 2           | `_bmad/custom/{skill-name}.toml`      | Team  | Yes                |
-| 3 (highest) | `_bmad/custom/{skill-name}.user.toml` | User  | No (\*.gitignored) |
+Session-memory scripts and formats are skill-specific: use only the script and commands required by the loaded skill, never invent a `memlog.py` requirement or write its private runtime files manually.
 
-**Invocation:**
+## Desktop-specific setup inputs
 
-```
-uv run {project-root}/_bmad/scripts/resolve_customization.py --skill {skill-root} --key agent
-uv run {project-root}/_bmad/scripts/resolve_customization.py --skill {skill-root} --key workflow
-```
+Use actual project sources when proposing environment settings:
 
-(`--project-root {project-root}` is an optional accepted flag — the CIS skills pass it in their activation sequence.)
+- `settings.gradle.kts` defines the single JVM `:ComposeN-Zik` module; `ComposeN-Zik/build.gradle.kts` owns JDK 21, Compose Desktop, packaging and JUnit Platform tasks. `gradle/libs.versions.toml` owns dependency versions.
+- Tests use Jupiter, coroutine virtual time and Ktor MockEngine/test host; inspect `ComposeN-Zik/src/test/kotlin/` before choosing coverage. Browser automation and Pact are not substitutes for these native/JVM tests.
+- UI references are Mobile's corresponding screens and this repo's `components/theme/` and `components/styling/`, under `ComposeN-Zik/src/main/kotlin/app/n_zik/compagnon/`. `assets/design/` contains packaging artwork, not a universal design specification.
+- Read-in candidates are this repo's README/rules/build files, the approved phone contract, and phone UI counterparts for scoped ports. Verify shared contract paths exist before configuring them; a documented historical path alone is insufficient.
+- Keep Linux/Flatpak and Windows verification distinct per `rules/BUILD.md` and `rules/LINUX-FLATPAK.md`. Never apply Android build commands to this repository.
 
-> **Path tip:** If running from `N-Zik-Desktop-Compagnon/`, `{project-root}` resolves to the parent directory. Use `..` or resolve the absolute path to the workspace root (the directory containing `_bmad/`) before running scripts.
+These are setup inputs and constraints, not confirmed configuration answers. Configure shared or personal sources only after the setup flow's required confirmation.
 
-**`{skill-root}`** = `{project-root}/{target_dir}/{skill-name}` where `target_dir` depends on your IDE:
-- **Cursor/Copilot/Codex/OpenCode/Windsurf/Gemini CLI:** `{project-root}/.agents/skills/{skill-name}`
-- **Claude Code:** `{project-root}/.claude/skills/{skill-name}`
-- **Google Antigravity:** `{project-root}/.agent/skills/{skill-name}`
+## Recovery and references
 
-**If script fails** → manually read 3 files in order and merge:
-
-1. `{skill-root}/customize.toml` (defaults)
-2. `{project-root}/_bmad/custom/{skill-name}.toml` (team)
-3. `{project-root}/_bmad/custom/{skill-name}.user.toml` (personal)
-
-**Merge rules:** Scalars override, tables deep-merge, arrays of tables keyed by `code` or `id` → the matching entry is REPLACED (not field-merged) by the higher-priority one, unmatched entries keep; other arrays append. **No removal mechanism** — to suppress a default, override by `code` with no-op.
-
-**Key files:**
-
-- `persistent_facts` — Rules that travel with the agent into every workflow (file refs loaded, literal text kept verbatim)
-- `activation_steps_prepend` — Runs BEFORE greeting
-- `activation_steps_append` — Runs AFTER greeting, BEFORE menu
-
-**Critical rules:**
-
-- NEVER edit `customize.toml` — it is overwritten on every update. All customization goes in `_bmad/custom/`.
-- Override files must be sparse — only include fields being changed.
-- `agent.name` and `agent.title` are read-only — overrides have no effect.
-- File references use `{project-root}` prefix.
-- Present output in `{communication_language}` from resolved config.
-- Prefix all messages with `{agent.icon}` throughout session.
-
-**Full IDE skill directories table:** See `rules/BMAD-TOOLS.md`
-
-## memlog.py — Session Memory System
-
-Some skills use `memlog.py` for append-only session memory.
-
-**Invocation:**
-
-```
-uv run {project-root}/_bmad/scripts/memlog.py init --workspace {doc_workspace} --field topic="<topic>"
-uv run {project-root}/_bmad/scripts/memlog.py append --workspace {doc_workspace} --type <type> --text "<text>"
-uv run {project-root}/_bmad/scripts/memlog.py set --workspace {doc_workspace} --key status --value complete
-```
-
-**Types:** free-form (`--type` is not validated by the script) — use the vocabulary of the skill that calls memlog (common values: decision, direction, assumption, question, note, event)
-
-**Rules:**
-
-- NEVER write memlog files by hand — use the script only
-- All writes are atomic and append-only
-- The `.memlog.md` file is the run's canonical memory and audit trail
-
-## Agent Icon Prefix
-
-For agent skills, prefix ALL messages with `{agent.icon}` throughout the ENTIRE session — not just the greeting.
-
-**Example:** If icon is "🎯", every message starts with "🎯 ..."
-
-## resolve_config.py — Central Config Resolution
-
-Some skills (bmad-help, bmad-advanced-elicitation) use `resolve_config.py` for project-wide configuration.
-
-**Invocation:**
-
-```
-uv run {project-root}/_bmad/scripts/resolve_config.py --project-root {project-root}
-```
-
-**This is different from `resolve_customization.py`:**
-
-- `resolve_customization.py` → per-skill config (3-layer merge)
-- `resolve_config.py` → central project config (4-layer merge)
-
-## Command Pointer Files
-
-OpenCode: `.opencode/commands/` with `@skills/{canonicalId}` format.
-Copilot: no command pointer files are currently installed in this workspace (the upstream `.github/agents/` convention does not exist here) — load a skill by reading its `SKILL.md` directly (instruction format: `LOAD the FULL {path}/SKILL.md`).
-
-### OpenCode — Direct Skill Loading
-
-To load a skill directly in OpenCode (bypassing command files), use the `@` prefix with the skill path:
-```
-@skills/bmad-build
-```
-This triggers the agent to read and follow the SKILL.md from `.agents/skills/bmad-build/`.
-
-## Skill Naming
-
-- Installed layout: each skill is a directory `{ide-dir}/skills/{skill-name}/` with a `SKILL.md` (+ step/template files)
-- Upstream naming (reference only, NOT the installed layout): agents `bmad-agent-{name}.md`, workflows `bmad-{module}-{name}.md`
-
----
-
-## Documentation
-
-- https://docs.bmad-method.org/
-- https://github.com/bmad-code-org/BMAD-METHOD
+See `rules/RECOVERY.md`. Read installed help before suggesting installation commands or modules. Documentation: <https://docs.bmad-method.org/> and <https://github.com/bmad-code-org/BMAD-METHOD>.

@@ -1,66 +1,28 @@
-# BMAD IDE Skill Directories
+# BMad Tools and Model Profiles
 
-Reference only — read only when configuring IDE tooling. Skim for your tool, skip the rest. Full reference: upstream BMAD-METHOD repo, `tools/installer/ide/platform-codes.yaml` (NOT present in this workspace).
+**Version:** 2.0.0 | **Last updated:** 2026-12-03
 
-## Preferred Tools
+## Discover the active tool
 
-⭐ = preferred (asked first). **Preferred ≠ installed:** the IDEs in the installer manifest (`_bmad/_config/manifest.yaml`) are `claude-code`, `antigravity`, `opencode` — Copilot is preferred but NOT in the manifest (it still loads the shared `.agents/skills/` dir); Claude Code is installed but listed under "All Other Tools".
+Use the active host's exposed skills and installed `SKILL.md` paths as the source of truth. This workspace has shared skills under `.agents/skills/`; the installer report names Antigravity, OpenCode and Codex. The report does not prove that every host currently exposes the same tools. Inspect rather than requiring a fixed number of IDEs, skills or global directories.
 
-| Tool                     | Skills dir        | Global dir                      | Commands dir          |
-| ------------------------ | ----------------- | ------------------------------- | --------------------- |
-| **OpenCode** ⭐           | `.agents/skills/` | `~/.agents/skills/`             | `.opencode/commands/` |
-| **GitHub Copilot** ⭐     | `.agents/skills/` | `~/.agents/skills/`             | `.github/agents/` (upstream convention — none installed here) |
-| **Google Antigravity** ⭐ | `.agent/skills/`  | `~/.gemini/antigravity/skills/` | —                     |
+| Tool | Discovery |
+| --- | --- |
+| Codex | Active skill catalog; workspace `.agents/skills/` when exposed |
+| OpenCode | Its active skill catalog and workspace `.agents/skills/`; inspect `opencode.json` for configured paths |
+| Antigravity | Its active skill catalog and actual installed directories; do not assume `.agent/skills/` exists |
+| Another tool | Inspect its configured/exposed skill roots; ask only when the active host or path is unknown |
 
-> **This machine:** only the **project-local** dirs above are actually installed (57 skills each). The `Global dir` column documents the upstream conventions — they are **NOT present here** (no `~/.agents/skills`, no `~/.gemini/antigravity/skills`; `~/.claude/skills` exists but holds only non-BMAD `synced/` skills; a global `~/.bmad/cache` — BMAD's own cache — does exist).
+An IDE need not appear in this short table to be supported. Do not invent `@skills` aliases or command-pointer files; use a documented native command only when actually available, otherwise read the full installed `SKILL.md`.
 
-## All Other Tools
+## Shared setup, separate environment profiles
 
-| Tool             | Skills dir            | Global dir                          | Commands dir |
-| ---------------- | --------------------- | ----------------------------------- | ------------ |
-| Claude Code      | `.claude/skills/`     | `~/.claude/skills/`                 | —            |
-| Cursor           | `.agents/skills/`     | `~/.agents/skills/`                 | —            |
-| Codex            | `.agents/skills/`     | `~/.codex/skills/`                  | —            |
-| Antigravity CLI  | `.agents/skills/`     | `~/.gemini/antigravity-cli/skills/` | —            |
-| AdaL             | `.adal/skills/`       | `~/.adal/skills/`                   | —            |
-| Sourcegraph Amp  | `.agents/skills/`     | `~/.config/agents/skills/`          | —            |
-| Auggie           | `.agents/skills/`     | `~/.agents/skills/`                 | —            |
-| IBM Bob          | `.bob/skills/`        | `~/.bob/skills/`                    | —            |
-| Cline            | `.cline/skills/`      | `~/.cline/skills/`                  | —            |
-| CodeWhale        | `.codewhale/skills/`  | `~/.codewhale/skills/`              | —            |
-| CodeBuddy        | `.codebuddy/skills/`  | `~/.codebuddy/skills/`              | —            |
-| Command Code     | `.agents/skills/`     | `~/.agents/skills/`                 | —            |
-| Snowflake Cortex | `.cortex/skills/`     | `~/.snowflake/cortex/skills/`       | —            |
-| Crush            | `.agents/skills/`     | `~/.config/agents/skills/`          | —            |
-| Factory Droid    | `.factory/skills/`    | `~/.factory/skills/`                | —            |
-| Firebender       | `.firebender/skills/` | `~/.agents/skills/`                 | —            |
-| Gemini CLI       | `.agents/skills/`     | `~/.agents/skills/`                 | —            |
-| Block Goose      | `.agents/skills/`     | `~/.config/agents/skills/`          | —            |
-| Hermes Agent     | `.agents/skills/`     | `~/.hermes/skills/`                 | —            |
-| iFlow            | `.iflow/skills/`      | `~/.iflow/skills/`                  | —            |
-| Junie            | `.junie/skills/`      | `~/.junie/skills/`                  | —            |
-| KiloCoder        | `.agents/skills/`     | `~/.kilocode/skills/`               | —            |
-| Kimi Code        | `.agents/skills/`     | `~/.agents/skills/`                 | —            |
-| Kiro             | `.kiro/skills/`       | `~/.kiro/skills/`                   | —            |
-| Kode             | `.kode/skills/`       | `~/.kode/skills/`                   | —            |
-| Mistral Vibe     | `.agents/skills/`     | `~/.vibe/skills/`                   | —            |
-| Mux              | `.agents/skills/`     | `~/.agents/skills/`                 | —            |
-| Neovate          | `.neovate/skills/`    | `~/.neovate/skills/`                | —            |
-| Ona              | `.ona/skills/`        | —                                   | —            |
-| OpenClaw         | `.agents/skills/`     | `~/.agents/skills/`                 | —            |
-| OpenHands        | `.agents/skills/`     | `~/.agents/skills/`                 | —            |
-| Pi               | `.agents/skills/`     | `~/.agents/skills/`                 | —            |
-| Pochi            | `.agents/skills/`     | `~/.agents/skills/`                 | —            |
-| Qoder            | `.qoder/skills/`      | `~/.qoder/skills/`                  | —            |
-| QwenCoder        | `.qwen/skills/`       | `~/.qwen/skills/`                   | —            |
-| Replit Agent     | `.agents/skills/`     | —                                   | —            |
-| Roo Code         | `.agents/skills/`     | `~/.agents/skills/`                 | —            |
-| Rovo Dev         | `.agents/skills/`     | `~/.agents/skills/`                 | —            |
-| Trae             | `.trae/skills/`       | —                                   | —            |
-| Warp             | `.agents/skills/`     | `~/.agents/skills/`                 | —            |
-| Windsurf         | `.agents/skills/`     | `~/.agents/skills/`                 | —            |
-| Zencoder         | `.zencoder/skills/`   | `~/.zencoder/skills/`               | —            |
+Initialize BMad once in the common workspace. Run `bmad setup` when first using another tool or refreshing its environment, models or capabilities. It reuses shared project settings and configures the active tool; it does not require reinstalling each sibling repository.
 
-⭐ = Preferred (shown first during install)
+- Models: `[core.models.<harness>]`, tiers `quick`, `standard`, `deep`, optional `router`.
+- Capabilities: `[core.capabilities.<harness>]`; detect actual subagents, browser/computer interaction, visuals and available tools.
+- Personal settings: `_bmad/custom/config.user.toml`, kept private. Shared settings: `_bmad/custom/config.toml`.
+- Keep model names and capabilities scoped to their tool; never assume a Codex model is accessible from another IDE.
+- Reuse the current host and the user's previous decisions. If unknown, ask one tool at a time; the historical preferred order is OpenCode, GitHub Copilot, Antigravity, then alternatives.
 
-**Doc:** https://docs.bmad-method.org/reference/commands/
+Use the `bmad` skill's current setup flow for discovery and confirmation. A missing runtime or host binding is a setup/repair issue, not permission to hand-write installed files.
