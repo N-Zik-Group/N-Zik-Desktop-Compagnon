@@ -350,10 +350,11 @@ See the [N-Zik credits](https://github.com/N-Zik-Group/N-Zik/blob/main/ComposeN-
 
 Made with ❤️ by the N-Zik Group community · Project license: GPLv3 - see [LICENSE](LICENSE)
 
-# ⚠️ Disclaimer
-
-This project is a companion for [N-Zik](https://github.com/N-Zik-Group/N-Zik).
-
-Its contents are not affiliated with, funded, authorized, endorsed by, or in any way associated with YouTube, Google LLC, or any of its affiliates or subsidiaries.
-
-Any trademarks, service marks, trade names, or other intellectual property rights used in this project remain the property of their respective owners.
+> [!WARNING]
+> ## Legal disclaimer
+>
+> N-Zik Desktop Compagnon connects to [N-Zik on Android](https://github.com/N-Zik-Group/N-Zik#readme). See the Android README for the YouTube Music terms and regional availability notice.
+>
+> N-Zik Desktop Compagnon is an independent project with no affiliation with, funding from, authorization from, or endorsement by YouTube, Google LLC, or their affiliates and subsidiaries.
+>
+> All trademarks, service marks, trade names, and other intellectual property referenced in this project belong to their respective owners.
