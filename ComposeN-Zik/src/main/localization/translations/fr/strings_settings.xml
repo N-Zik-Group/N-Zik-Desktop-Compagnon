@@ -7,7 +7,7 @@
     <string name="common_translation_title">Traduction</string>
     <string name="library_sort_order_title">Ordre de tri</string>
     <string name="maintenance_debug_logging_title">Activer les journaux de débogage</string>
-    <string name="navigation_action_picture_in_picture">PIP</string>
+    <string name="navigation_action_picture_in_picture">Fenêtre flottante</string>
     <string name="navigation_position_bottom_floating_label">Bas flottant</string>
     <string name="navigation_position_bottom_label">En bas</string>
     <string name="navigation_position_top_label">En haut</string>
