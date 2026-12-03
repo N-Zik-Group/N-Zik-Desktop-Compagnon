@@ -71,16 +71,15 @@ class UnescapedStringsTest {
     @Test
     fun `every values directory is generated and no value still carries an escaped apostrophe`() {
         assertTrue(generatedRoot.isDirectory, "the generated unescaped res dir is missing: ${generatedRoot.path}")
-        // `listFiles` takes a two-argument FilenameFilter (dir, name)
         val localization = File("src/main/localization")
         val translations = requireNotNull(localization.resolve("translations").listFiles())
-            .filter { it.isDirectory }
+            .filter { it.isDirectory && it.name != "en" }
         val sources = translations.associateBy { "values-${it.name}" } +
             ("values" to localization.resolve("source"))
         val generated = requireNotNull(generatedRoot
             .listFiles { _, name -> name.startsWith("values") })
             .filter { it.isDirectory }
-        assertEquals(sources.size, generated.size, "expected one generated dir per source values* dir")
+        assertEquals(sources.keys, generated.map { it.name }.toSet())
         val offenders = mutableListOf<String>()
         sources.forEach { (qualifier, source) ->
             val catalogs = requireNotNull(source.listFiles { _, name ->

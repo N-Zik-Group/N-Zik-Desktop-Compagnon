@@ -1,6 +1,11 @@
 package app.n_zik.compagnon.about
 
 import java.io.File
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.int
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -14,21 +19,25 @@ class ContributorsTest {
     @Test
     fun `the embedded developers parse from the real file`() {
         assertTrue(contributorsJson.isFile, "contributors.json is missing from the module")
-        val developers = Contributors.parseDevelopers(contributorsJson.readText())
-        // The embedded file: the desktop repo's 4 contributors
-        assertEquals(4, developers.size)
-        // Sorted by `login` (the GitHub username)
-        assertEquals(developers.map { it.username }.sorted(), developers.map { it.username })
+        val payload = contributorsJson.readText()
+        val expected = Json.parseToJsonElement(payload).jsonArray.associate { entry ->
+            val developer = entry.jsonObject
+            developer.getValue("login").jsonPrimitive.content to developer.getValue("contributions").jsonPrimitive.int
+        }
+        val developers = Contributors.parseDevelopers(payload)
+
+        assertTrue(expected.isNotEmpty())
+        assertEquals(expected.keys.sorted(), developers.map { it.username })
+        developers.forEach { developer ->
+            assertEquals(expected.getValue(developer.username), developer.contributions, developer.username)
+        }
     }
 
     @Test
     fun `the embedded developers carry the phone fields`() {
         val developers = Contributors.parseDevelopers(contributorsJson.readText())
-        // The first entry of the embedded file: NEVERLeVrai (id 63956787, 1289 contributions —
-        // re-pinned when the contributors.json refresh workflow updates the list)
         val first = developers.first { it.username == "NEVARLeVrai" }
         assertEquals(63956787, first.id)
-        assertEquals(1289, first.contributions)
         assertTrue(first.url.startsWith("https://github.com/"))
         assertTrue(first.avatar.startsWith("https://avatars.githubusercontent.com/"))
         // The embedded data has no GitHub `name` field: the display name falls back to the login
@@ -37,19 +46,13 @@ class ContributorsTest {
 
     @Test
     fun `the embedded bot entries parse with their handles from the apps urls`() {
-        // The desktop list's bots: the bracketed `login` and the `apps/` profile URL (the
-        // `handle` is the URL's last segment, so the card shows @dependabot, not
-
-        // @dependabot[bot] — the github-actions entry pins the same split on a second bot)
         val developers = Contributors.parseDevelopers(contributorsJson.readText())
         val bot = developers.first { it.username == "dependabot[bot]" }
         assertEquals(49699333, bot.id)
-        assertEquals(7, bot.contributions)
         assertEquals("https://github.com/apps/dependabot", bot.url)
         assertEquals("dependabot", bot.handle)
         val actions = developers.first { it.username == "github-actions[bot]" }
         assertEquals(41898282, actions.id)
-        assertEquals(5, actions.contributions)
         assertEquals("https://github.com/apps/github-actions", actions.url)
         assertEquals("github-actions", actions.handle)
     }
@@ -57,11 +60,12 @@ class ContributorsTest {
     @Test
     fun `the embedded translators parse from the real file`() {
         assertTrue(translatorsJson.isFile, "translators.json is missing from the module")
-        val translators = Contributors.parseTranslators(translatorsJson.readText())
-        // The embedded file: the N-Zik Crowdin project's 10 contributors (re-pinned when the
-        // weekly `get_translators.py` workflow refreshes the list)
-        assertEquals(10, translators.size)
-        // Sorted by display name
+        val payload = translatorsJson.readText()
+        val expectedSize = Json.parseToJsonElement(payload).jsonArray.size
+        val translators = Contributors.parseTranslators(payload)
+
+        assertTrue(expectedSize > 0)
+        assertEquals(expectedSize, translators.size)
         assertEquals(
             translators.map { it.displayName ?: it.username }.sorted(),
             translators.map { it.displayName ?: it.username },
@@ -72,10 +76,6 @@ class ContributorsTest {
 
     @Test
     fun `the owner entry carries the crowdin profile and the bulk-imported languages`() {
-        // The N-Zik project owner's bulk imports translated every target language — the entry's
-        // profile is the Crowdin one (the old fast4x entry belonged to the retired upstream
-
-        // bootstrap list, which is what the dynamic Crowdin list replaces)
         val translators = Contributors.parseTranslators(translatorsJson.readText())
         val owner = translators.first { it.username == "NEVARLeVrai" }
         assertEquals("NΞVΛR", owner.displayName)

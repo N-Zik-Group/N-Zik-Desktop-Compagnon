@@ -455,6 +455,8 @@ val combineComposeResources = tasks.register<Sync>("combineComposeResources") {
         into("values")
     }
     from(localizationResources.dir("translations")) {
+        // Base English uses the source catalogs so Crowdin snapshots cannot shadow new copy.
+        exclude("en/**")
         includeEmptyDirs = false
         eachFile { path = "values-$path" }
     }
@@ -522,26 +524,8 @@ compose.resources {
     generateResClass = always
 }
 
-// ---- Unescaped strings (user report 2026-10-07: visible Android escaping in the UI) ---------------
-//
-// The Crowdin-managed `values*/strings_*.xml` files carry the phone's Android escaping convention
-// (`\'` for an apostrophe, `\"` for a quote, `\\` for a backslash — 116 occurrences across 31
-// locale files). aapt2 unescapes them at Android compile time, but the Compose desktop resource
-// pipeline does NOT — the backslash renders in the UI (« c\'est »). Fix at BUILD TIME, in two
-// tasks:
-//
-//  * `unescapeStringsXml` — generates unescaped COPIES of every `values*/strings_*.xml` into a
-//    generated dir (asserted on by UnescapedStringsTest; the source files are NEVER modified —
-//    `values/` and `values-*` are Crowdin-managed and a future import would re-escape them);
-//  * `unescapeCompiledResources` — the actual FIX, applied AFTER the compose resource
-//    processing: the plugin's FINAL values merge (assembleMainResources →
-//    `assembledResources/.../values*/strings.main.cvr`, the compiled values the runtime reads)
-//    keeps the ORIGINAL escaped values. Empirical merge-order check (2026-10-07): the
-//    unescaped copies registered as an additional res dir (sourceSets srcDir, then the
-//    `ResourcesExtension.customDirectory` API) do NOT win — the original values stay in the
-//    compiled `.cvr`. So, per the spec, the fallback is used: the compiled values are
-//    post-processed in place, before `processResources` copies them to `build/resources`
-//    (from which :ComposeN-Zik:run, the tests, the jar and the packaged apps all take them).
+// Crowdin exports Android escapes that Desktop Compose displays literally. Unescape generated XML copies.
+// Compose's final merge keeps the escaped values, so patch the compiled CVR before processResources.
 val unescapedResourcesDir = layout.buildDirectory.dir("generated/composeResourcesUnescaped")
 
 /**

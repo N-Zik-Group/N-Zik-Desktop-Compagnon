@@ -663,6 +663,9 @@ Changed:
   - Commité sur le feu vert de l'user (2026-10-13, mode Done + commit + push, commit `c2f23be`)
 
 Fixed:
+- fix(localization): use current English resources on Desktop
+  - Keep the source catalog authoritative for base English so the pairing instructions include the server startup step. Preserve Crowdin exports and regional catalogs.
+  - Verify the exact generated resource qualifiers, French format availability and rendered arguments, and contributor data without fixed counters.
 - fix(ci): align dev builds with Mobile and require personal application work
   - Remove the push trigger, keeping nightly evaluation and maintainer-only manual dispatch with the existing daily release limit.
   - Check actual maintainer authorship, bot identities and changed application/build inputs; ignore localization, generated lists, documentation and version-only catalog edits.

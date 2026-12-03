@@ -2,6 +2,7 @@ package app.n_zik.compagnon.utils
 
 import app.n_zik.compagnon.generated.resources.*
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.runTest
 import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -21,15 +22,20 @@ class MessageFormatTest {
     }
 
     @Test
-    fun `French keeps translated labels until complete formats are available`() = runBlocking {
+    fun `French formats the update channel song duration and cache usage`() = runTest {
         AppLanguage.applyTag("fr")
         try {
-            assertEquals("0", getString(Res.string.ui_translation_available_updates_channel_available_format))
-            assertEquals("0", getString(Res.string.ui_translation_available_library_song_count_with_duration))
-            assertEquals("0", getString(Res.string.ui_translation_available_settings_cache_custom_size_format))
-            assertEquals("0", getString(Res.string.ui_translation_available_settings_cache_usage_percent_format))
-            assertEquals("0", getString(Res.string.ui_translation_available_settings_cache_usage_unlimited_format))
-            assertEquals("Mise à jour disponible", getString(Res.string.updates_available))
+            assertEquals("1", getString(Res.string.ui_translation_available_updates_channel_available_format))
+            assertEquals("1", getString(Res.string.ui_translation_available_library_song_count_with_duration))
+            assertEquals("1", getString(Res.string.ui_translation_available_settings_cache_custom_size_format))
+            assertEquals("1", getString(Res.string.ui_translation_available_settings_cache_usage_percent_format))
+            assertEquals("1", getString(Res.string.ui_translation_available_settings_cache_usage_unlimited_format))
+            assertEquals("Mise à jour BETA disponible", getString(Res.string.updates_channel_available_format, "BETA"))
+            assertEquals("1 titre • 3:42", getPluralString(Res.plurals.library_song_count_with_duration, 1, 1, "3:42"))
+            assertEquals("2 titres • …", getPluralString(Res.plurals.library_song_count_with_duration, 2, 2, "…"))
+            assertEquals("Personnalisé : 512 MB", formatMessage(Res.string.settings_cache_custom_size_format, "512 MB"))
+            assertEquals("128 MB utilisés (25%)", formatMessage(Res.string.settings_cache_usage_percent_format, "128 MB", 25L))
+            assertEquals("128 MB utilisés (Illimité)", formatMessage(Res.string.settings_cache_usage_unlimited_format, "128 MB"))
         } finally {
             AppLanguage.applyTag(null)
         }
