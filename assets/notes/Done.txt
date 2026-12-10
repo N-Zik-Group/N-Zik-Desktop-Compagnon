@@ -663,6 +663,9 @@ Changed:
   - Commité sur le feu vert de l'user (2026-10-13, mode Done + commit + push, commit `c2f23be`)
 
 Fixed:
+- fix(roadmap): use the shared workflows in N-Zik Workspace (https://github.com/orgs/N-Zik-Group/projects/1)
+  - Route repository events and scheduled reconciliation through the reusable workflows on Workspace main.
+  - Reconciliation can recover missed pull requests and verify assignment and Done status for merged manual backfills.
 - fix(localization): use current English resources on Desktop
   - Keep the source catalog authoritative for base English so the pairing instructions include the server startup step. Preserve Crowdin exports and regional catalogs.
   - Verify the exact generated resource qualifiers, French format availability and rendered arguments, and contributor data without fixed counters.
