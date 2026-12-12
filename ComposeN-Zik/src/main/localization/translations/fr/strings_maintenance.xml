@@ -12,7 +12,7 @@
     <string name="install_pkg_pacman_command">Mettez à jour le pack à l\'aide de la commande suivante :</string>
     <string name="install_replacement_portable_preserve_data">Quittez l\'application et décompressez l\'archive téléchargée dans un nouveau dossier situé à côté du dossier actuel. Avant de lancer la nouvelle version, copiez le dossier « data/ » du dossier actuel de l\'application vers le nouveau dossier, s\'il existe. Conservez l\'ancien dossier jusqu\'à ce que vous ayez vérifié vos paramètres et votre appairage dans la nouvelle version.</string>
     <string name="logs_action_export">Exporter les journaux</string>
-    <string name="logs_export_debug_description">Exporter le journal de débogage vers un fichier</string>
+    <string name="logs_export_debug_description">Exportez le journal de débogage vers un fichier</string>
     <string name="maintenance_card_desc">Aperçu de l\'état de l\'application : tests de démarrage réussis et sous-systèmes actifs</string>
     <string name="maintenance_convergence">Convergence des noms</string>
     <string name="maintenance_db_cleanup">Nettoyage des liens vers les artistes</string>
@@ -20,7 +20,7 @@
     <string name="maintenance_live_subsystems">Sous-systèmes en temps réel</string>
     <string name="maintenance_no_data">Aucune donnée</string>
     <string name="maintenance_open">Ouvrir</string>
-    <string name="maintenance_open_desc">Ouvrir la fiche d\'entretien complète</string>
+    <string name="maintenance_open_desc">Ouvrez la fiche d\'entretien complète</string>
     <string name="maintenance_title">Entretien</string>
     <string name="old_install_path">Installation actuelle :</string>
     <string name="recovery_center">Centre de Secours</string>
