@@ -9,7 +9,7 @@
     <string name="backup_auto_max_backups">Nombre maximal de sauvegardes à conserver</string>
     <string name="backup_auto_target">Destination de la sauvegarde</string>
     <string name="backup_auto_title">Sauvegarde automatique</string>
-    <string name="backup_export_description">Exporter la base de données ou les paramètres vers un fichier</string>
+    <string name="backup_export_description">Exportez la base de données ou les paramètres vers un fichier</string>
     <string name="backup_import_description">Importer une base de données ou des paramètres à partir d\'un fichier</string>
     <string name="backup_import_failed">Importation échouée</string>
     <string name="backup_legacy_migration_description">Pour les anciens utilisateurs avant la conversion.\nUtilisez l\'ancienne application pour effectuer une sauvegarde en vue de la migration.</string>

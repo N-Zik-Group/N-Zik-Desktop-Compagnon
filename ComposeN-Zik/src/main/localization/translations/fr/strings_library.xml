@@ -12,7 +12,7 @@
     <string name="artist_roundness">Polyvalence de l\'artiste</string>
     <string name="artist_songs_unavailable_message">Aucun titre disponible</string>
     <string name="home_tabs_settings">Page d\'accueil</string>
-    <string name="home_tabs_settings_description">Réorganiser et afficher/masquer les onglets</string>
+    <string name="home_tabs_settings_description">Réorganisez et affichez/masquez les onglets</string>
     <string name="home_title">Accueil</string>
     <string name="library_action_bookmark">Ajouter aux favoris</string>
     <string name="library_action_randomize">Générateur aléatoire</string>
