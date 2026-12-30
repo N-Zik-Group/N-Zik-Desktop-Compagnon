@@ -717,3 +717,9 @@ Other:
 - chore(security): route vulnerability reports to GitHub private reporting
   - Replace the public security form with a private contact link and update the guidance in .github/SECURITY.md.
   - Include the project's Python automation in language detection for repository analysis.
+- docs(compatibility): show desktop requirements and the development stack
+  - Add the supported Windows versions and Android pairing requirement to .github/requirements.json. Read the Linux architecture, VLC package and JDK from the build.
+  - Explain which packages include VLC and which Linux installations require a system player. Keep links to the current installers.
+- chore(issues): align the reporting forms and shared views with the project guide (issue https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon/issues/28)
+  - Keep stable, Beta and Dev forms separate. Link to the issue guide, search and private vulnerability reporting.
+  - Standardize punctuation in project documentation, code and build comments. ChangelogUrlTest checks that links in older release notes still resolve.
