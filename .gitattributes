@@ -1,3 +1,6 @@
 * text=auto eol=lf
 *.bat text eol=crlf
 *.jar binary
+
+# Count the project's own automation scripts in language detection.
+.github/**/*.py linguist-vendored=false
