@@ -51,9 +51,9 @@ decisions when appropriate.
 
 ## Scope
 
-This Code of Conduct applies within all N-Zik community spaces — the N-Zik
+This Code of Conduct applies within all N-Zik community spaces - the N-Zik
 projects' GitHub repositories (N-Zik and N-Zik Desktop Compagnon), the
-community Discord, and any other N-Zik project space — and also applies when
+community Discord, and any other N-Zik project space - and also applies when
 an individual is representing the community in public spaces. Examples of
 representing our community include using an official project e-mail address,
 posting via an official social media account, or acting as an appointed

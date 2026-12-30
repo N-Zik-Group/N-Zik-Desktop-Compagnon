@@ -1,6 +1,6 @@
-# BMad Technical Reference — N-Zik Desktop Compagnon
+# BMad Technical Reference - N-Zik Desktop Compagnon
 
-**Version:** 2.0.1 | **Last updated:** 2026-12-03
+**Version:** 2.0.2 | **Last updated:** 2026-12-30
 
 Read this file before executing a BMad skill. Repository code, security, verification and human approval rules remain mandatory, subject to higher-priority instructions.
 

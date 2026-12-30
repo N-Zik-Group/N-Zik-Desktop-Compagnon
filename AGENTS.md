@@ -1,10 +1,10 @@
-# AGENTS.md — N-Zik Desktop Compagnon
+# AGENTS.md - N-Zik Desktop Compagnon
 
-**Version:** 2.0.1 | **Last updated:** 2026-12-03
+**Version:** 2.0.2 | **Last updated:** 2026-12-30
 
 **MANDATORY: Read this file + rules/*.md before any task.**
 
-> **Project identity:** desktop companion for [N-Zik](https://github.com/N-Zik-Group/N-Zik) on **Windows and Linux**. The **phone is the single source of truth** — it runs a local server on the Wi-Fi network and this app only talks to it (pairing, REST + WebSocket, artwork, streamed audio). **No business logic and no streaming stack live on the PC.** **Transitional product** — it will be replaced by a standalone N-Zik desktop app (see README.md). The wire contract with the phone is versioned (contract 1.x — current: **1.12.0**; the spec is shared at `{project-root}/_bmad-output/specs/spec-n-zik-pc-bridge/contract/CONTRACT-v1.md`).
+> **Project identity:** desktop companion for [N-Zik](https://github.com/N-Zik-Group/N-Zik) on **Windows and Linux**. The **phone is the single source of truth** - it runs a local server on the Wi-Fi network and this app only talks to it (pairing, REST + WebSocket, artwork, streamed audio). **No business logic and no streaming stack live on the PC.** **Transitional product** - it will be replaced by a standalone N-Zik desktop app (see README.md). The wire contract with the phone is versioned (contract 1.x - current: **1.12.0**; the spec is shared at `{project-root}/_bmad-output/specs/spec-n-zik-pc-bridge/contract/CONTRACT-v1.md`).
 
 ## Session Startup
 
@@ -18,20 +18,20 @@
 
 ## ✅ Always Do
 
-- Code → `app.n_zik.compagnon.*` ONLY (single package root, single `:ComposeN-Zik` module — there is no legacy namespace in this repo)
-- Log with `java.util.logging.Logger` tagged by class name (no `println`/`printStackTrace` — see rules/CODE.md "Logging")
-- Dispatch coroutines on `NzikDispatchers` named dispatchers only (`UI`, `PLAYBACK`, `MEDIA`, `DATA` — plus `VISUALIZER` and the two Room executors, ported in full from the phone app and reserved on the PC until a visualizer/database lands); fire-and-forget / app-lifetime scopes via `NzikDispatchers.fireAndForget()`; never a bare `Job()`
+- Code → `app.n_zik.compagnon.*` ONLY (single package root, single `:ComposeN-Zik` module - there is no legacy namespace in this repo)
+- Log with `java.util.logging.Logger` tagged by class name (no `println`/`printStackTrace` - see rules/CODE.md "Logging")
+- Dispatch coroutines on `NzikDispatchers` named dispatchers only (`UI`, `PLAYBACK`, `MEDIA`, `DATA` - plus `VISUALIZER` and the two Room executors, ported in full from the phone app and reserved on the PC until a visualizer/database lands); fire-and-forget / app-lifetime scopes via `NzikDispatchers.fireAndForget()`; never a bare `Job()`
 - Use version catalog refs (`gradle/libs.versions.toml`)
-- The wire contract gates everything: hide or disable UI/actions without their contract feature; buttons without a contract route are `InertButton`/`InertMenuItem` carrying the phone's own title — shown, never faked (see rules/CODE.md "Wire Contract")
+- The wire contract gates everything: hide or disable UI/actions without their contract feature; buttons without a contract route are `InertButton`/`InertMenuItem` carrying the phone's own title - shown, never faked (see rules/CODE.md "Wire Contract")
 - Verify build passes after changes (`gradlew.bat build`)
-- New features/bug fixes include at least one test (minimum bar, not a quota — volume bar + run strategy in rules/BUILD.md "Testing")
-- Show evidence (diffs, test output) — never just claim "done"
-- Use the question tool's choice mechanism ONLY for a genuine closed set of options; when waiting for a specific value or free-form input, ask an OPEN question — never a fake "reply / custom" option that just loops the same prompt (see rules/WORKFLOW.md "Question Tool — Choices vs. Open Answers")
-- Keep AGENTS.md + `rules/` lean and current as the project evolves — see "Rules Maintenance & Evolution"
-- Use sub-agents by default for substantial, separable work; prioritize fresh, focused contexts and reuse only when useful and still light — see "Sub-agents & Context"
+- New features/bug fixes include at least one test (minimum bar, not a quota - volume bar + run strategy in rules/BUILD.md "Testing")
+- Show evidence (diffs, test output) - never just claim "done"
+- Use the question tool's choice mechanism ONLY for a genuine closed set of options; when waiting for a specific value or free-form input, ask an OPEN question - never a fake "reply / custom" option that just loops the same prompt (see rules/WORKFLOW.md "Question Tool - Choices vs. Open Answers")
+- Keep AGENTS.md + `rules/` lean and current as the project evolves - see "Rules Maintenance & Evolution"
+- Use sub-agents by default for substantial, separable work; prioritize fresh, focused contexts and reuse only when useful and still light - see "Sub-agents & Context"
 - Match user's language for communication
 - Code comments & commits in English
-- Removing a source key requires removing it from the corresponding localized catalogs too (a dead key left in a locale degrades translator context; Crowdin then drops it from its side) — see rules/CODE.md "Translations"
+- Removing a source key requires removing it from the corresponding localized catalogs too (a dead key left in a locale degrades translator context; Crowdin then drops it from its side) - see rules/CODE.md "Translations"
 - Put screen-specific copy in its feature catalog. Reuse a key across screens only when it represents the same concept or action and a wording change should apply everywhere. Identical English is insufficient when the context differs. A permission name can be shared between onboarding and settings, while a permission request and a usage event keep separate keys.
 - Keep shared domain labels in their owning catalog. Use common catalogs for truly cross-feature copy such as Cancel or Close. Before merging keys, check the existing translations and any published Bridge identity or runtime lookup. Preserve protocol keys and alias compatibility.
 - Use the same thematic catalog as Android for keys shared with Mobile. Put new Desktop pairing and connection strings in `strings_connectivity.xml` and new update strings in `strings_maintenance.xml`. Keep existing keys in their established Crowdin file unless the source and matching exports can migrate together. Edit the English thematic XML under `ComposeN-Zik/src/main/localization/source/`. Crowdin exports matching filenames to `src/main/localization/translations/<locale>/`. Gradle combines these catalogs with the standard Compose assets under `ComposeN-Zik/build/generated/combinedComposeResources/`, using `values/` and `values-*/` for Compose. Treat the generated catalogs as build outputs.
@@ -41,22 +41,22 @@
 - Adding new dependencies not in `gradle/libs.versions.toml`
 - Any change to the embedded VLC runtime config in `ComposeN-Zik/build.gradle.kts` (`vlcVersion`, `vlcZipUrl`, `vlcZipSha256`, `vlcRuntimeFiles`)
 - Committing code (NEVER without human testing + approval)
-- Commit mode at end of workflow: (1) Done+commit = `assets/notes/Done.txt` only, (2) Wait = nothing — ASK before editing ANY file (see rules/WORKFLOW.md Step 8d). There is NO version-bump / fastlane machinery — `nzikVersionName`/`nzikVersionCode` (catalog) and `Updater/changelogs/` exist but are touched ONLY in the manual release chore (rules/BUILD.md "Release chore — channels"), never by the commit flow — do not invent a bump-in-commit mode
-- Which IDE/tool to use when the active host is unknown (ask ONE at a time — see rules/BMAD-TOOLS.md); reuse the active host and any explicit answer already provided
+- Commit mode at end of workflow: (1) Done+commit = `assets/notes/Done.txt` only, (2) Wait = nothing - ASK before editing ANY file (see rules/WORKFLOW.md Step 8d). There is NO version-bump / fastlane machinery - `nzikVersionName`/`nzikVersionCode` (catalog) and `Updater/changelogs/` exist but are touched ONLY in the manual release chore (rules/BUILD.md "Release chore - channels"), never by the commit flow - do not invent a bump-in-commit mode
+- Which IDE/tool to use when the active host is unknown (ask ONE at a time - see rules/BMAD-TOOLS.md); reuse the active host and any explicit answer already provided
 
 ## 🚫 Never Do
 
-- Put business logic or a streaming stack on the PC (the phone stays the source of truth — see the project identity above)
-- Write the device token anywhere except the platform secret store — the Windows Credential Manager, the Linux keyring, or the in-memory session store on a keyring-less Linux machine (never in `pairing.json`, logs, `Done.txt`, README, or code — see rules/SECURITY.md)
-- Edit the `localization/translations/` locale strings files translation values — Crowdin takes care of them: edit the matching English catalog under `ComposeN-Zik/src/main/localization/source/strings_*.xml`. The localized catalogs are Crowdin-managed. A scoped structural migration may move values intact, and removing a source key also requires removing it from the corresponding localized catalogs (a dead key in a locale degrades translator context) — see rules/CODE.md "Translations"
+- Put business logic or a streaming stack on the PC (the phone stays the source of truth - see the project identity above)
+- Write the device token anywhere except the platform secret store - the Windows Credential Manager, the Linux keyring, or the in-memory session store on a keyring-less Linux machine (never in `pairing.json`, logs, `Done.txt`, README, or code - see rules/SECURITY.md)
+- Edit the `localization/translations/` locale strings files translation values - Crowdin takes care of them: edit the matching English catalog under `ComposeN-Zik/src/main/localization/source/strings_*.xml`. The localized catalogs are Crowdin-managed. A scoped structural migration may move values intact, and removing a source key also requires removing it from the corresponding localized catalogs (a dead key in a locale degrades translator context) - see rules/CODE.md "Translations"
 - Write code before completing the loaded skill's planning requirements and obtaining Step 4 plan approval; follow its integrated implementation workflow afterward
 - Skip BMAD workflow steps
-- Skip the Step 8b code-review gate, or edit `assets/notes/Done.txt` before the user chose a commit mode (Step 8d) — exception: doc-only edits (rules/WORKFLOW.md "Doc-Only Exception") follow their own commit-approval flow and are NOT subject to the Step 8d mode question
+- Skip the Step 8b code-review gate, or edit `assets/notes/Done.txt` before the user chose a commit mode (Step 8d) - exception: doc-only edits (rules/WORKFLOW.md "Doc-Only Exception") follow their own commit-approval flow and are NOT subject to the Step 8d mode question
 - Commit without human approval
-- Use `GlobalScope`, or `runBlocking` in production code WITHOUT a justification comment (allowed only when a synchronous API forces it — every usage must carry a comment explaining why)
-- Introduce new raw `Dispatchers.IO`/`Dispatchers.Default`/`Dispatchers.Main` usages in app code (use `NzikDispatchers`), use a bare `Job()` for fire-and-forget/app-lifetime scopes (use `SupervisorJob` via `NzikDispatchers.fireAndForget()`), or `shutdown()`/close `NzikDispatchers` executors (app-lifetime, daemon threads — see rules/CODE.md "Coroutines & Dispatchers")
+- Use `GlobalScope`, or `runBlocking` in production code WITHOUT a justification comment (allowed only when a synchronous API forces it - every usage must carry a comment explaining why)
+- Introduce new raw `Dispatchers.IO`/`Dispatchers.Default`/`Dispatchers.Main` usages in app code (use `NzikDispatchers`), use a bare `Job()` for fire-and-forget/app-lifetime scopes (use `SupervisorJob` via `NzikDispatchers.fireAndForget()`), or `shutdown()`/close `NzikDispatchers` executors (app-lifetime, daemon threads - see rules/CODE.md "Coroutines & Dispatchers")
 - Use `!!` operator unless justified with comment explaining why
-- Commit VLC binaries (the runtime is downloaded at build time under `build/`) or change the pinned VLC SHA-256 without verification — **sanctioned exception:** the Linux tarball pin (`vlc-linux-tarball-url` + `vlc-linux-tarball-sha256` in `gradle/libs.versions.toml`) may change through the bot PR opened by the `vlc-tarball-builder.yml` pipeline (catalog-only, branch `bot/vlc-pin-<v>`) — the **merge of that PR is the human verification** (review + merge; the bot never merges; rules/BUILD.md "VLC Linux tarball pipeline")
+- Commit VLC binaries (the runtime is downloaded at build time under `build/`) or change the pinned VLC SHA-256 without verification - **sanctioned exception:** the Linux tarball pin (`vlc-linux-tarball-url` + `vlc-linux-tarball-sha256` in `gradle/libs.versions.toml`) may change through the bot PR opened by the `vlc-tarball-builder.yml` pipeline (catalog-only, branch `bot/vlc-pin-<v>`) - the **merge of that PR is the human verification** (review + merge; the bot never merges; rules/BUILD.md "VLC Linux tarball pipeline")
 - Edit `_bmad/` internals manually
 - Force push or delete committed history
 
@@ -104,7 +104,7 @@ N-Zik-Desktop-Compagnon/   ← git repo root (run gradlew.bat/git from here)
 │   │   │                    + root files (Menu, SongItem, Sort, PeriodSelector, MusicAnimations, ButtonsRow)
 │   │   ├── core/            network/ (BridgeClient + LibraryApi/PlayerApi/AudioApi, CandidateAddresses), navigation/ (BackNavigation),
 │   │   │                    palette/ (pure-Kotlin port of androidx Palette), coil/ (ImageCacheFactory)
-│   │   ├── playback/        vlc/ (VlcAudioEngine, VlcRuntime — embedded VLC 3.0.24), cache/ (AudioCache), services/ (LocalPlayback)
+│   │   ├── playback/        vlc/ (VlcAudioEngine, VlcRuntime - embedded VLC 3.0.24), cache/ (AudioCache), services/ (LocalPlayback)
 │   │   ├── about/           About screen rows (AboutLinks, Contributors, Developer, Translator)
 │   │   ├── platform/        media controls: MPRIS (Linux) + Windows SMTC/thumb bar (MprisMapping/…, WindowsSmtc, WindowsThumbBar,
 │   │   │                    ThumbBarButtons), TaskbarMediaControls, ArtworkImages, WindowController, SingleInstance
@@ -112,17 +112,17 @@ N-Zik-Desktop-Compagnon/   ← git repo root (run gradlew.bat/git from here)
 │   │   ├── updater/         in-app updater: services/ (Updater, UpdaterHttp, UpdateDownloadManager, ChangelogTranslator),
 │   │   │                    models/ (CheckUpdateState, GithubRelease, InstallMode, UpdaterConstants), ui/ (ChangelogCard, …)
 │   │   ├── enums/ + utils/  AudioQualityFormat, PairingMode, QueueLoopType…; Preferences, Toaster (formatMessage/formatText),
-│   │   │                    PhoneDensity…, PlayerState.kt (utils-level — NOT the canonical `bridge/state/PlayerState.kt`)…; coroutines/ (NzikDispatchers)
+│   │   │                    PhoneDensity…, PlayerState.kt (utils-level - NOT the canonical `bridge/state/PlayerState.kt`)…; coroutines/ (NzikDispatchers)
 │   │   └── Main.kt, MainActivity.kt, AppInfo.kt, GlobalVars.kt, WindowBackground.kt, WindowMinimumSize.kt
 │   ├── src/main/composeResources/   drawable/ and font/
 │   ├── src/main/localization/      English sources in source/ and Crowdin exports in translations/<locale>/
 │   └── src/test/kotlin/             Tests mirroring the main package structure
-├── settings.gradle.kts              Single-module Gradle build (`:ComposeN-Zik` only — unlike the phone repo, there are no `extensions/` subprojects here)
+├── settings.gradle.kts              Single-module Gradle build (`:ComposeN-Zik` only - unlike the phone repo, there are no `extensions/` subprojects here)
 ├── gradle/libs.versions.toml        Version catalog
-├── assets/notes/                    Done.txt + Changelog_Template.txt + TODO.txt (repo-root working files — NOT an app resources dir)
+├── assets/notes/                    Done.txt + Changelog_Template.txt + TODO.txt (repo-root working files - NOT an app resources dir)
 ├── assets/design/                   icon.ico, icon-linux.png, ic_banner2.png, installer-bg.png (installer / packaging artwork)
 ├── assets/stats/                    chart.svg, download-card.svg, history.json (the `metrics.yml` bot targets)
-├── .devin/wiki.json                 Tracked agent-tooling config (not app code — same convention as the phone repo)
+├── .devin/wiki.json                 Tracked agent-tooling config (not app code - same convention as the phone repo)
 └── (WORKSPACE ROOT, one level above N-Zik-Desktop-Compagnon/: `_bmad/` + `_bmad-output/` BMAD installation + specs ·
     `.agents/skills/` shared skills · `docs/` reference projects READ-ONLY · `N-Zik/` the phone app (separate repo, NOT part of this one) ·
     `N-Zik-Website/` separate project, NOT part of this one)
@@ -134,9 +134,9 @@ N-Zik-Desktop-Compagnon/   ← git repo root (run gradlew.bat/git from here)
 | Contract (bridge)   | `bridge/` (pairing, state, library, command) + `core/network/` (BridgeClient) |
 | Playback            | `playback/` (VLC engine, audio cache, local playback)                     |
 | UI                  | `components/` (screens in `components/ui/screens/`, player in `components/player/`) |
-| Strings (English)   | `ComposeN-Zik/src/main/localization/source/strings_*.xml` — English thematic sources; the `localization/translations/` locale dirs are Crowdin-managed (repo-root `crowdin.yml`), never by hand |
-| Pairing persistence | token → the platform secret store (Windows Credential Manager "N-Zik Desktop Compagnon"; Linux keyring via libsecret, in-memory session store without a keyring); non-secret fields → `%APPDATA%\<storage name>\pairing.json` (Windows) / `~/.config/<storage name>/pairing.json` (Linux — the XDG config dir, `$XDG_CONFIG_HOME` override honoured; the legacy `~/N-Zik Desktop Compagnon/` is migrated once on first launch, `CredentialStore`); the storage name is per-channel (`AppInfo.dataName` — the base name, shared by stable AND beta, `… DEV` / `… DEBUG` / `… GIT` for dev / debug / -git; the legacy beta `… BETA` dir is merged back into the base once — base wins, `… BETA` survives); a self-contained portable (the `portable.txt` marker at the app root, written only by the two portable archive tasks) instead stores its data in `<portable root>/data/` — the token STILL lives in the OS secret store; PC-local settings → `settings.json`; audio cache → `%APPDATA%\<storage name>\cache\audio\` |
-| Database            | none on the PC — the phone's local DB is the only database; schema work belongs to the N-Zik (phone) repo |
+| Strings (English)   | `ComposeN-Zik/src/main/localization/source/strings_*.xml` - English thematic sources; the `localization/translations/` locale dirs are Crowdin-managed (repo-root `crowdin.yml`), never by hand |
+| Pairing persistence | token → the platform secret store (Windows Credential Manager "N-Zik Desktop Compagnon"; Linux keyring via libsecret, in-memory session store without a keyring); non-secret fields → `%APPDATA%\<storage name>\pairing.json` (Windows) / `~/.config/<storage name>/pairing.json` (Linux - the XDG config dir, `$XDG_CONFIG_HOME` override honoured; the legacy `~/N-Zik Desktop Compagnon/` is migrated once on first launch, `CredentialStore`); the storage name is per-channel (`AppInfo.dataName` - the base name, shared by stable AND beta, `… DEV` / `… DEBUG` / `… GIT` for dev / debug / -git; the legacy beta `… BETA` dir is merged back into the base once - base wins, `… BETA` survives); a self-contained portable (the `portable.txt` marker at the app root, written only by the two portable archive tasks) instead stores its data in `<portable root>/data/` - the token STILL lives in the OS secret store; PC-local settings → `settings.json`; audio cache → `%APPDATA%\<storage name>\cache\audio\` |
+| Database            | none on the PC - the phone's local DB is the only database; schema work belongs to the N-Zik (phone) repo |
 | Tests               | `ComposeN-Zik/src/test/kotlin/`                                                   |
 
 ---
@@ -151,22 +151,22 @@ gradlew.bat :ComposeN-Zik:run                                    # Launch the ap
 gradlew.bat clean build                                 # Clean + build
 gradlew.bat :ComposeN-Zik:packageInstaller -Pchannel=stable      # Windows NSIS installer
 gradlew.bat :ComposeN-Zik:packageWindowsPortable -Pchannel=stable   # Windows portable zip (the app-image zip, published alongside the installer)
-./gradlew :ComposeN-Zik:packageLinuxPortable -Pchannel=stable    # Linux portable tarball .tar.gz (Linux/WSL host only — skipped on Windows)
+./gradlew :ComposeN-Zik:packageLinuxPortable -Pchannel=stable    # Linux portable tarball .tar.gz (Linux/WSL host only - skipped on Windows)
 gradlew.bat :ComposeN-Zik:createDistributable -Pchannel=stable   # Raw app-image folder (MAIN build type, channel-gated - the source the installer, the Flatpak + the portable zips package)
 gradlew.bat :ComposeN-Zik:createReleaseDistributable             # Raw app-image folder (release build type, no channel gate)
 ```
 
-> **Parallel work (worktrees):** when a new task starts while `N-Zik-Desktop-Compagnon/` holds in-progress (uncommitted) work, do NOT work in the dirty tree — propose a git worktree per rules/BUILD.md "Git Worktrees — Parallel Work": a DETACHED worktree on `origin/main` (no feature branch — work commits straight on main, then push `HEAD:main` after approval). At task end, propose the push to `origin/main`; after approval push and remove the worktree (same rule).
+> **Parallel work (worktrees):** when a new task starts while `N-Zik-Desktop-Compagnon/` holds in-progress (uncommitted) work, do NOT work in the dirty tree - propose a git worktree per rules/BUILD.md "Git Worktrees - Parallel Work": a DETACHED worktree on `origin/main` (no feature branch - work commits straight on main, then push `HEAD:main` after approval). At task end, propose the push to `origin/main`; after approval push and remove the worktree (same rule).
 >
 > **Windows:** `gradlew.bat`, run from the repo root `N-Zik-Desktop-Compagnon/`. **Linux:** `./gradlew` (or `build.sh`). JDK 21 (Gradle toolchain).
 >
-> **First build (Windows host):** downloads the official VLC 3.0.24 win64 zip (about 83 MB) from download.videolan.org, checked against its pinned SHA-256; the zip is kept in the Gradle user home so `clean` does not re-download it — see rules/BUILD.md "Embedded VLC runtime". **Linux host:** the download/extract tasks are disabled and local playback uses the **system libvlc** (VLC must be installed, e.g. `sudo apt install vlc` — the app shows the right package command per distro).
+> **First build (Windows host):** downloads the official VLC 3.0.24 win64 zip (about 83 MB) from download.videolan.org, checked against its pinned SHA-256; the zip is kept in the Gradle user home so `clean` does not re-download it - see rules/BUILD.md "Embedded VLC runtime". **Linux host:** the download/extract tasks are disabled and local playback uses the **system libvlc** (VLC must be installed, e.g. `sudo apt install vlc` - the app shows the right package command per distro).
 
 HALT after 3 failed build attempts → report with full error log.
 
 ---
 
-## Sub-agents & Context — avoid compaction
+## Sub-agents & Context - avoid compaction
 
 Context control takes priority over agent reuse. Delegate substantial, separable work by default; keep the main conversation focused on decisions and integration.
 
@@ -198,7 +198,7 @@ Context control takes priority over agent reuse. Delegate substantial, separable
 | `rules/SECURITY.md`   | Device token, secrets, input validation, license checks, VLC runtime |
 | `rules/RECOVERY.md`   | Build failures, skill failures, rollback              |
 | `rules/BUILD.md`      | Gradle commands, embedded VLC, commit convention, testing |
-| `rules/LINUX-FLATPAK.md` | Linux/Flatpak development logic — the sandbox D-Bus, jlink SASL module, host dconf, the dev bundle loop, live verification (informational) |
+| `rules/LINUX-FLATPAK.md` | Linux/Flatpak development logic - the sandbox D-Bus, jlink SASL module, host dconf, the dev bundle loop, live verification (informational) |
 | `rules/WORKFLOW.md`   | BMAD workflow step-by-step enforcement                |
 | `rules/BMAD.md`       | BMAD config, skill customization, scripts             |
 | `rules/BMAD-TOOLS.md` | IDE skill directories reference                       |
@@ -207,11 +207,11 @@ Context control takes priority over agent reuse. Delegate substantial, separable
 
 ## Rules Maintenance & Evolution
 
-These files (AGENTS.md + `rules/`) are a **living document** — they evolve with the project. Keep them lean and current, not a one-off spec frozen at setup.
+These files (AGENTS.md + `rules/`) are a **living document** - they evolve with the project. Keep them lean and current, not a one-off spec frozen at setup.
 
 - **Match reality.** When the codebase changes, update the rules to describe the state it is in *now*: a screen or feature lands, the wire contract (1.x) evolves, a packaging channel (installer / Flatpak / portable) changes, the VLC pin changes, a convention is fixed.
 - **Lean & project-specific.** Short, actionable rules over prose. Add a generic explanation ONLY when it is necessary or logically required (e.g. *why* the phone stays the single source of truth, *why* the device token never leaves the secret store). Cut "best-practice 101" that adds nothing project-specific.
-- **Delete, don't stack.** When a rule is superseded or completed (e.g. a "planned" note once `NzikDispatchers` exists; a migration note once the legacy directory is merged back), rewrite or remove it — never leave stale notes piling up.
+- **Delete, don't stack.** When a rule is superseded or completed (e.g. a "planned" note once `NzikDispatchers` exists; a migration note once the legacy directory is merged back), rewrite or remove it - never leave stale notes piling up.
 - **Bump on change.** Editing any of these files → bump its `Version` and `Last updated` when those headers exist (patch = wording, minor = new rule/section, major = restructure).
-- **Doc-only.** Rule edits follow the "Doc-Only Exception" flow (show the diff, ask before commit) — the BMAD code workflow does not apply to rule edits.
+- **Doc-only.** Rule edits follow the "Doc-Only Exception" flow (show the diff, ask before commit) - the BMAD code workflow does not apply to rule edits.
 - **When to update:** wire contract changes · a tool/framework is added or configured · file layout changes · a security/config decision is made · a recurring mistake is found (turn it into a rule).

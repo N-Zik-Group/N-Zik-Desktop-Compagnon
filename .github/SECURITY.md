@@ -35,5 +35,5 @@ Older releases are not supported.
 - For the N-Zik phone app itself, [report privately to the mobile maintainers](https://github.com/N-Zik-Group/N-Zik/security/advisories/new).
 - Upstream components used by the companion (VLC/libvlc, vlcj, Ktor, JNA,
   Kotlin/Compose) → report to the respective upstream project.
-- YouTube, Google, or any other third-party service behavior — the companion
+- YouTube, Google, or any other third-party service behavior - the companion
   streams audio from the phone and does not talk to those services itself.

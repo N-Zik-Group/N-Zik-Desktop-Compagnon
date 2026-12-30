@@ -1,15 +1,15 @@
-# Error Recovery & Rollback Rules — N-Zik Desktop Compagnon
+# Error Recovery & Rollback Rules - N-Zik Desktop Compagnon
 
-**Version:** 1.1.0 | **Last updated:** 2026-12-03
+**Version:** 1.1.1 | **Last updated:** 2026-12-30
 
-**HALT semantics (applies to every HALT in every rule file):** HALT = stop ALL autonomous work (no edits, no builds, no commits, no skills). Present the required report, then wait for an explicit user instruction before resuming. The only exception is when the HALT rule itself prescribes follow-up actions — run them, then HALT again.
+**HALT semantics (applies to every HALT in every rule file):** HALT = stop ALL autonomous work (no edits, no builds, no commits, no skills). Present the required report, then wait for an explicit user instruction before resuming. The only exception is when the HALT rule itself prescribes follow-up actions - run them, then HALT again.
 
 ## Build Failure Recovery
 
 1. Read error messages carefully
 2. Fix the first error (often cascading)
 3. Rebuild
-4. **HALT after 3 failed attempts** — report to user with full error log
+4. **HALT after 3 failed attempts** - report to user with full error log
 
 ```
 BUILD FAILURE ESCALATION:
@@ -22,10 +22,10 @@ Attempt 3 → HALT → Report to user with error log
 
 If a BMAD skill fails or gets stuck:
 
-1. **Skill not found** → Search the IDE-specific skills directory for the user's IDE (see `rules/BMAD-TOOLS.md` table — most IDEs use `{project-root}/.agents/skills/`). Resolve the workspace and linked-worktree paths per rules/BMAD.md; do not assume a fixed parent depth.
+1. **Skill not found** → Search the IDE-specific skills directory for the user's IDE (see `rules/BMAD-TOOLS.md` table - most IDEs use `{project-root}/.agents/skills/`). Resolve the workspace and linked-worktree paths per rules/BMAD.md; do not assume a fixed parent depth.
 2. If still not found → HALT, report the missing skill and offer the installed `bmad` setup/module flow. Do not invent an installer command or silently switch skills.
 3. **SKILL.md malformed** → HALT, report error, suggest `bmad-toolsmith` to rebuild
-4. **Skill execution error** → HALT, report the error, then ask the user via question tool: (1) retry the skill, (2) switch to `bmad-build` (implementation tasks only — user's explicit choice), (3) stop. Never switch skills without the user's answer.
+4. **Skill execution error** → HALT, report the error, then ask the user via question tool: (1) retry the skill, (2) switch to `bmad-build` (implementation tasks only - user's explicit choice), (3) stop. Never switch skills without the user's answer.
 5. **Agent stuck in loop** → HALT after 5 iterations, ask user
 
 ## Code Changes Break Existing Features
@@ -38,7 +38,7 @@ If a BMAD skill fails or gets stuck:
 
 ## Known Flaky Test
 
-`BridgeSessionTest` ("1001 alone is a stop too") is a known load-sensitive flaky test (open, recorded in `assets/notes/TODO.txt`): a real-time `withTimeout(5_000)` against a real loopback WebSocket — failed 3/3 in isolation on WSL under load, passed 6/6 in a forced A/B (`cleanTest` before each run) → a timing/load flake, not a regression. A failure there on otherwise-green code → do NOT burn the 3-attempt build counter chasing it: re-run once (or run the class alone), and if it fails again → HALT and report as the known flaky case instead of treating it as a regression. (The previous known flake — `PairingListenerTest` "real listener renews the requestId…", a listener-thread/test-dispatcher race — was FIXED 2026-10-07; if it ever fails again, verify it is the old race before treating it as a regression.)
+`BridgeSessionTest` ("1001 alone is a stop too") is a known load-sensitive flaky test (open, recorded in `assets/notes/TODO.txt`): a real-time `withTimeout(5_000)` against a real loopback WebSocket - failed 3/3 in isolation on WSL under load, passed 6/6 in a forced A/B (`cleanTest` before each run) → a timing/load flake, not a regression. A failure there on otherwise-green code → do NOT burn the 3-attempt build counter chasing it: re-run once (or run the class alone), and if it fails again → HALT and report as the known flaky case instead of treating it as a regression. (The previous known flake - `PairingListenerTest` "real listener renews the requestId…", a listener-thread/test-dispatcher race - was FIXED 2026-10-07; if it ever fails again, verify it is the old race before treating it as a regression.)
 
 ## Network / Dependency Errors
 
@@ -50,10 +50,10 @@ If a BMAD skill fails or gets stuck:
 
 ## VLC Download Failure
 
-Symptom: `downloadVlc` fails — HTTP error from download.videolan.org, or `VLC zip SHA-256 mismatch: expected …, got …`.
+Symptom: `downloadVlc` fails - HTTP error from download.videolan.org, or `VLC zip SHA-256 mismatch: expected …, got …`.
 
 1. If the download failed (network) → re-run `gradlew.bat :ComposeN-Zik:build` once the connection is back; the zip is cached in the Gradle user home, so a successful download is never repeated
-2. If the **SHA-256 mismatched** → HALT immediately. Do NOT update `vlcZipSha256` to match what was downloaded, do NOT disable the check. Verify the hash against the official `vlc-3.0.24-win64.zip.sha256` (download.videolan.org); a mismatch means either the download was corrupted (delete the cached zip and re-download) or the official file changed (ask the user before touching the pin — AGENTS.md "Ask First")
+2. If the **SHA-256 mismatched** → HALT immediately. Do NOT update `vlcZipSha256` to match what was downloaded, do NOT disable the check. Verify the hash against the official `vlc-3.0.24-win64.zip.sha256` (download.videolan.org); a mismatch means either the download was corrupted (delete the cached zip and re-download) or the official file changed (ask the user before touching the pin - AGENTS.md "Ask First")
 3. If `extractVlc` reports "VLC runtime incomplete, missing: …" → delete `ComposeN-Zik/build/vlc-runtime` and re-run; if it persists with a known-good zip → HALT, report to user
 
 ## Gradle Wrapper Issues
@@ -77,13 +77,13 @@ If `gradlew.bat` fails or is corrupted:
 If you notice yourself repeating the same action:
 
 1. Stop immediately
-2. Count iterations — HALT at 5
+2. Count iterations - HALT at 5
 3. Report to user: "I'm stuck in a loop doing [X]. Please advise."
 4. Wait for user input before continuing
 
 ## General Rollback
 
-- `git log --oneline -5` — find safe rollback point
-- `git reset --soft HEAD~1` — undo last commit but keep changes staged (only if not pushed)
+- `git log --oneline -5` - find safe rollback point
+- `git reset --soft HEAD~1` - undo last commit but keep changes staged (only if not pushed)
 - **NEVER** force push without explicit user instruction
 - **NEVER** delete committed history
