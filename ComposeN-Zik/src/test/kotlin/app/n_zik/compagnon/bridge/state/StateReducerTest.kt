@@ -170,9 +170,9 @@ class StateReducerTest {
         assertEquals(58L, result.state.last)
         assertEquals(state.player, result.state.player)
         assertFalse(result.requestSnapshot)
-        assertTrue(result.applied, "an in-order delta is applied — the PC's family reloads on it")
+        assertTrue(result.applied, "an in-order delta is applied - the PC's family reloads on it")
 
-        // The usual delta rules: stale is rejected, a gap requests a snapshot — neither is applied
+        // The usual delta rules: stale is rejected, a gap requests a snapshot - neither is applied
         val stale = StateReducer.reduce(result.state, LibraryChangedMessage(58, 3_000, kind = "albums"))
         assertSame(result.state, stale.state)
         assertFalse(stale.applied)

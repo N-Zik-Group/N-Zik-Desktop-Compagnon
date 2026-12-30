@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
 /**
- * A state push that lands before the taskbar setup (no window attached yet — the session
+ * A state push that lands before the taskbar setup (no window attached yet - the session
  * auto-reconnects at startup, before the window's first show) is kept: the first addButtons then
  * carries the phone's live state instead of the disabled defaults. No window → no native call.
  */

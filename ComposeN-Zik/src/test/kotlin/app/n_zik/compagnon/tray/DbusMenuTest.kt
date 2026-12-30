@@ -14,9 +14,9 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 /**
- * The `com.canonical.dbusmenu` served on the SNI's own bus name: the `GetLayout` tree (flat — root 0
+ * The `com.canonical.dbusmenu` served on the SNI's own bus name: the `GetLayout` tree (flat - root 0
  * with the rows at ids 1..N), `GetGroupProperties` (the known ids' labels), `AboutToShow` (a static
- * menu — nothing changed), the live `updateRows` (the revision + the `LayoutUpdated` trigger), and
+ * menu - nothing changed), the live `updateRows` (the revision + the `LayoutUpdated` trigger), and
  * the `Event` `clicked` routing to the row's action. The icon tests build fake [DrawableResource]s
  * (the test source set does not see the generated `Res` accessors).
  */
@@ -24,7 +24,7 @@ import org.junit.jupiter.api.Test
 class DbusMenuTest {
 
     private fun testMenu(vararg rows: DBusMenuRow): DBusMenu =
-        // a direct dispatch — no AWT event thread in the unit test
+        // a direct dispatch - no AWT event thread in the unit test
         DBusMenu(rows.toList()) { it() }
 
     @Test
@@ -112,7 +112,7 @@ class DbusMenuTest {
     @Test
     fun `the menu announcement carries the object path with the wire o type`() {
         // the PropertiesChanged payload the SNI item re-sends to make the GNOME extension rebuild
-        // its menu client (the name-owner race — StatusNotifierTray.announceMenu)
+        // its menu client (the name-owner race - StatusNotifierTray.announceMenu)
         val payload = StatusNotifierTray.menuAnnouncementPayload()
         val variant = payload.getValue("Menu")
         assertEquals("o", variant.sig)
@@ -150,7 +150,7 @@ class DbusMenuTest {
             listOf(TrayMenuEntry(TRAY_MENU_ID_QUIT, "Quit", null) {}),
         )
         val rows = model.toMenuRows()
-        // the model labels get the host's icon-gap space on the wire (the separator stays empty —
+        // the model labels get the host's icon-gap space on the wire (the separator stays empty -
         // the styled menu keeps the plain labels, it owns its own layout)
         assertEquals(listOf("Open ", "", "Quit "), rows.map { it.label })
     }
@@ -165,7 +165,7 @@ class DbusMenuTest {
         )
         val before = menu.getLayout(0, -1, emptyList()).layout
         assertEquals(listOf(TRAY_MENU_ID_OPEN, TRAY_MENU_ID_SEP_SHORTCUTS, TRAY_MENU_ID_SHORTCUT_BASE + 1, TRAY_MENU_ID_QUIT), before.children.map { it.value.id })
-        // the settings changed: a new shortcut appears before A, A moves — the ids travel with
+        // the settings changed: a new shortcut appears before A, A moves - the ids travel with
         // their rows (the host recycles its items by id instead of corrupting them)
         val revision = menu.updateRows(
             listOf(

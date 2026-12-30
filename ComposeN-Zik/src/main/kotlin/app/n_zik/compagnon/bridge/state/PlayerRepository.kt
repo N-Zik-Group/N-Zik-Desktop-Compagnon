@@ -66,7 +66,7 @@ interface PlayerRepository {
 
     /**
      * Contract §7.2 (since 1.7.3, feature `library.live`): one of the phone's library families
-     * changed — the event is the invalidated family's `kind` (`songs`, `albums`, `artists`,
+     * changed - the event is the invalidated family's `kind` (`songs`, `albums`, `artists`,
      * `playlists`), so the loaded lists of that family are re-read. The oldest unseen event is
      * dropped: the flow must never suspend the WS receive loop that emits it.
      */
@@ -125,7 +125,7 @@ interface PlayerRepository {
     /**
      * The optimistic like of a §10.2 write (the player heart, the cover double-click, the player
      * menu): patches the current track and the queue items of [trackId] at once, before the phone's
-     * queue delta confirms it — a like alone moves no player event. A no-op when not queued.
+     * queue delta confirms it - a like alone moves no player event. A no-op when not queued.
      */
     fun patchTrackLike(trackId: String, like: TrackLike) {}
 
@@ -136,7 +136,7 @@ interface PlayerRepository {
 
     /**
      * Registers a one-shot callback run when [close] performs its real close (after the already-closed
-     * gate) — the taskbar media surface's detach (spec `spec-tray-taskbar-media-controls`) hooks it,
+     * gate) - the taskbar media surface's detach (spec `spec-tray-taskbar-media-controls`) hooks it,
      * so an implementation whose session ends outside [close] may keep the default no-op.
      */
     fun onClosed(handler: () -> Unit) {}

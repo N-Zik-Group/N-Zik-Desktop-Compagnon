@@ -23,7 +23,7 @@ class TrayMenuTest {
 
     @Test
     fun `the menu never leaves the usable area`() {
-        // A Wayland host may send 0,0 — and a click in the corner must not push the menu off-screen
+        // A Wayland host may send 0,0 - and a click in the corner must not push the menu off-screen
         assertEquals(TrayAnchor(0, 0), trayMenuPosition(TrayAnchor(0, 0), 248, 300, screen))
         assertEquals(TrayAnchor(1920 - 248, 1040 - 300), trayMenuPosition(TrayAnchor(5000, 5000), 248, 300, screen))
     }

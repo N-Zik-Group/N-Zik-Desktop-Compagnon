@@ -4,24 +4,24 @@ import java.io.File
 import java.util.logging.Logger
 
 /**
- * Reads values from the HOST's dconf user database (the GVDB on-disk format, dconf ≥ 0.44 — the
+ * Reads values from the HOST's dconf user database (the GVDB on-disk format, dconf ≥ 0.44 - the
  * `GVariant` magic header over one global hash of key items, dconf/gvdb library).
  *
  * Why the file instead of `gsettings` / dconf / D-Bus: the freedesktop SDK runtime ships the LEGACY
- * dconf client (the "dcdb" format) — it cannot parse the host's GVDB file, and the host daemon's
+ * dconf client (the "dcdb" format) - it cannot parse the host's GVDB file, and the host daemon's
  * new D-Bus protocol is write/notify-only (no read API); the DConf and Settings portals are absent
  * on hosts without them. Every probe from inside the sandbox therefore answers the schema
  * defaults instead of the host's value. The user DB lives in the XDG config dir the manifest
  * already grants (`--filesystem=xdg-config`), so reading it directly is the reliable path to the
- * host's real values — from the Flatpak sandbox as well as from a plain Linux run.
+ * host's real values - from the Flatpak sandbox as well as from a plain Linux run.
  */
 internal object HostDconf {
     private val log = Logger.getLogger("HostDconf")
 
-    /** The string value of [schema]/[key] in the host's dconf user DB (dconf key form — `org/gnome/desktop/interface` + `color-scheme`), or `null` (no readable DB, the key absent, a non-string value, or an unreadable/corrupt file). */
+    /** The string value of [schema]/[key] in the host's dconf user DB (dconf key form - `org/gnome/desktop/interface` + `color-scheme`), or `null` (no readable DB, the key absent, a non-string value, or an unreadable/corrupt file). */
     fun readString(schema: String, key: String): String? {
         val file = userDbFile() ?: run {
-            log.info("HostDconf: no dconf user DB — the theme tint falls back to the default")
+            log.info("HostDconf: no dconf user DB - the theme tint falls back to the default")
             return null
         }
         return runCatching { file.readBytes() }
@@ -30,7 +30,7 @@ internal object HostDconf {
             ?.let { readStringFrom(it, schema, key) }
     }
 
-    /** [bytes] as a GVDB user DB — the string value of [schema]/[key], or `null` (see [readString]). */
+    /** [bytes] as a GVDB user DB - the string value of [schema]/[key], or `null` (see [readString]). */
     fun readStringFrom(bytes: ByteArray, schema: String, key: String): String? =
         runCatching { Gvdb(bytes).lookupString("/$schema/$key") }
             .onFailure { log.warning("HostDconf: not a readable GVDB file (${it::class.simpleName}: ${it.message})") }
@@ -41,9 +41,9 @@ internal object HostDconf {
         userDbFile(System.getenv("XDG_CONFIG_HOME"), System.getProperty("user.home"))
 
     /**
-     * The host's dconf user DB from its inputs (pure — the tests pin the candidate order): the XDG
+     * The host's dconf user DB from its inputs (pure - the tests pin the candidate order): the XDG
      * config dir first, then the default config location. In the Flatpak sandbox `XDG_CONFIG_HOME`
-     * is the per-app dir (no dconf there) while `$HOME` is the real home — the second entry is the
+     * is the per-app dir (no dconf there) while `$HOME` is the real home - the second entry is the
      * one that works there; on a plain run the first is.
      */
     internal fun userDbFile(xdgConfigHome: String?, userHome: String): File? =
@@ -90,7 +90,7 @@ internal class Gvdb(private val bytes: ByteArray) {
         if (start < 0 || end > bytes.size || end < start + 3) return null
         val blob = bytes.copyOfRange(start, end)
         // The value layout: raw data + padding + the type descriptor LAST (a one-byte tag for
-        // simple types, the ASCII type string otherwise). Only strings are read — for a string
+        // simple types, the ASCII type string otherwise). Only strings are read - for a string
 
         // value the two zero padding bytes precede the `s` tag.
         return if (blob.last() == 's'.code.toByte()) blob.copyOfRange(0, blob.size - 3).decodeToString() else null
@@ -104,7 +104,7 @@ internal class Gvdb(private val bytes: ByteArray) {
     private fun lookup(path: String): Item? {
         if (nBuckets <= 0 || nItems <= 0) return null
         val hash = djb2(path)
-        // the C reader hashes and buckets with an UNSIGNED 32-bit value — the modulo must run on
+        // the C reader hashes and buckets with an UNSIGNED 32-bit value - the modulo must run on
         // the unsigned form, a signed `hash % n` would pick the wrong bucket for hashes ≥ 2^31
         val bucket = (hash.toUInt() % nBuckets.toUInt()).toInt()
         val first = u32(bucketsStart + bucket * 4).toInt().coerceIn(0, nItems)
@@ -119,7 +119,7 @@ internal class Gvdb(private val bytes: ByteArray) {
     private fun nameMatches(item: Item, path: String): Boolean {
         var rest = path
         var current = item
-        // a corrupt file could self-reference its items — the chain is at most as long as the table
+        // a corrupt file could self-reference its items - the chain is at most as long as the table
         for (depth in 0..nItems) {
             val segment = keyOf(current) ?: return false
             if (segment.isEmpty() || rest.length < segment.length || !rest.endsWith(segment)) return false
@@ -145,7 +145,7 @@ internal class Gvdb(private val bytes: ByteArray) {
         if (item.keySize == 0 || item.keyStart + item.keySize > bytes.size) null
         else bytes.copyOfRange(item.keyStart, item.keyStart + item.keySize).decodeToString()
 
-    /** The GVDB hash (djb2: 5381, ×33, signed byte — the JVM's int wraps mod 2^32 like the C one). */
+    /** The GVDB hash (djb2: 5381, ×33, signed byte - the JVM's int wraps mod 2^32 like the C one). */
     private fun djb2(key: String): Int {
         var hash = 5381
         for (byte in key.toByteArray()) hash = hash * 33 + byte

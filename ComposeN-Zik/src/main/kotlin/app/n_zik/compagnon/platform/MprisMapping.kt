@@ -6,16 +6,16 @@ import app.n_zik.compagnon.bridge.state.SessionContract
 
 /**
  * The MPRIS `Metadata` dictionary of the current track (spec `spec-tray-taskbar-media-controls`):
- * the phone's wire fields only — **no `xesam:album`** (the wire contract carries no album field and
- * the PC never invents data — frozen decision). [lengthUs] is `null` when no duration is known (the
- * phone's sentinel — the entry is omitted, MPRIS clients read the missing key as "unknown").
- * [artUrl] is the `file://` URL of the artwork already cached locally — `null` while nothing is cached
+ * the phone's wire fields only - **no `xesam:album`** (the wire contract carries no album field and
+ * the PC never invents data - frozen decision). [lengthUs] is `null` when no duration is known (the
+ * phone's sentinel - the entry is omitted, MPRIS clients read the missing key as "unknown").
+ * [artUrl] is the `file://` URL of the artwork already cached locally - `null` while nothing is cached
  * (the phone's artwork endpoint is Bearer-only; KDE cannot reach it).
  */
 data class MprisMetadata(
     val trackId: String,
     val title: String,
-    /** The phone's `artists` string verbatim, single-element (no parsing — AD-1); empty when absent. */
+    /** The phone's `artists` string verbatim, single-element (no parsing - AD-1); empty when absent. */
     val artist: List<String>,
     val lengthUs: Long?,
     val artUrl: String?,
@@ -43,19 +43,19 @@ data class MprisSnapshot(
     val canControl: Boolean,
     /** The progress bar can seek: the `playback` feature AND a known duration (the timeline needs an end). */
     val canSeek: Boolean = false,
-    /** The playback rate (the phone's speed) — MPRIS clients extrapolate the position from it. */
+    /** The playback rate (the phone's speed) - MPRIS clients extrapolate the position from it. */
     val rate: Double = 1.0,
 )
 
 /**
  * The MPRIS snapshot from the phone's state (spec `spec-tray-taskbar-media-controls`): no session →
  * `Stopped` and every `Can*` false; live with a current track → `Playing` / `Paused` from `isPlaying`
- * (MPRIS defines no buffering status — the phone's rebuffer is a momentary `Playing`); live without
+ * (MPRIS defines no buffering status - the phone's rebuffer is a momentary `Playing`); live without
  * one → `Stopped` (nothing loaded). Per MPRIS v2.2, `CanPlay` / `CanPause` are properties of the
- * CURRENT TRACK, not the playback state — both track the contract's `playback` feature AND a loaded
+ * CURRENT TRACK, not the playback state - both track the contract's `playback` feature AND a loaded
  * track, independent of `isPlaying` ("if a track is currently playing (and CanControl is true), this
  * should be true"; a state-based `CanPlay` would drop the player from GNOME 51's media area while
- * playing — the shell filters its players on `CanPlay`). The duration is the track's `durationMs`
+ * playing - the shell filters its players on `CanPlay`). The duration is the track's `durationMs`
  * with the player's standing in (the phone's own fallback), omitted on sentinel.
  */
 fun mprisSnapshot(
@@ -78,7 +78,7 @@ fun mprisSnapshot(
         )
     }
     // MPRIS v2.2: `CanPlay` / `CanPause` are properties of the CURRENT TRACK, not of the playback
-    // state ("the value should not depend on whether the track is currently paused or playing") —
+    // state ("the value should not depend on whether the track is currently paused or playing") -
 
     // both track the `playback` feature AND a loaded track, open in every state of a loaded track.
     val hasTrack = metadata != null
@@ -114,7 +114,7 @@ const val STOPPED = "Stopped"
 const val PLAYING = "Playing"
 const val PAUSED = "Paused"
 
-/** The `org.mpris.MediaPlayer2.Player` properties — the [propertiesChanged] diff compares them. */
+/** The `org.mpris.MediaPlayer2.Player` properties - the [propertiesChanged] diff compares them. */
 val ALL_PLAYER_PROPERTIES: List<String> = listOf(
     "PlaybackStatus",
     "Metadata",
@@ -153,8 +153,8 @@ fun propertiesChanged(old: MprisSnapshot?, new: MprisSnapshot): List<String> {
 
 /**
  * The MPRIS `mpris:trackid` of a phone track: an OBJECT PATH, as the MPRIS spec requires (KDE's
- * `SetPosition` — the progress bar's seek — matches it and ignores a plain string). The phone's id is
- * hex-encoded TWO DIGITS PER BYTE (unsigned — a signed `Byte` would sign-extend into 8–16 digit
+ * `SetPosition` - the progress bar's seek - matches it and ignores a plain string). The phone's id is
+ * hex-encoded TWO DIGITS PER BYTE (unsigned - a signed `Byte` would sign-extend into 8-16 digit
  * segments for UTF-8 bytes ≥ 0x80): an object path element only allows `[A-Za-z0-9_]`, and the
  * encoding keeps two ids distinct.
  */

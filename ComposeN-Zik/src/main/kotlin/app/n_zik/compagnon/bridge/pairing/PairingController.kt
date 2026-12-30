@@ -111,7 +111,7 @@ sealed interface PairingState {
  * OtherActive)`; `Revoked` → `Unpaired`. The listener lives only while `Unpaired` is shown and is closed
  * on every other transition.
  *
- * Thread-safe: the methods are called from any thread — the Compose event handlers (the Swing EDT) and
+ * Thread-safe: the methods are called from any thread - the Compose event handlers (the Swing EDT) and
  * the coroutines of [scope] (the app scope, on the data dispatcher: the listener's `onOffer`). The state
  * transitions are atomic on the [StateFlow]: the `Unpaired` → `Validating` gate is a `compareAndSet`
  * (only the caller that still sees `Unpaired` may enter `Validating`), an operation taking over a

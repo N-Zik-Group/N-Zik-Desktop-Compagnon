@@ -47,7 +47,7 @@ object SessionContract {
     const val FEATURE_ARTWORK = "artwork"
 
     /**
-     * §5 / §10 (since 1.6): the phone sorts its library in its own database — the songs, albums,
+     * §5 / §10 (since 1.6): the phone sorts its library in its own database - the songs, albums,
      * artists and playlists lists with their `sort` and `reverse`, the songs `filter` values beyond
      * all / liked / local / downloaded, and a local playlist's tracks.
      */
@@ -77,15 +77,15 @@ object SessionContract {
     /** §5 (since 1.7.2): the `rewind` parameter of `GET /library/playlists` (applied and persisted by the phone) and `GET /library/rewind`, the state of the phone's Month / Year / All row. */
     const val FEATURE_LIBRARY_REWIND = "library.rewind"
 
-    /** §5 (since 1.7.2): `GET /library/dislikeMode`, the phone's "disliked" mode per collection — the Disliked chips' visibility and the like rotation / toggle of the menus. */
+    /** §5 (since 1.7.2): `GET /library/dislikeMode`, the phone's "disliked" mode per collection - the Disliked chips' visibility and the like rotation / toggle of the menus. */
     const val FEATURE_LIBRARY_DISLIKE_MODE = "library.dislikeMode"
 
-    /** §5 (since 1.7.2): the phone's build ships FFmpeg — its "export cache" and "edit metadata" entries. */
+    /** §5 (since 1.7.2): the phone's build ships FFmpeg - its "export cache" and "edit metadata" entries. */
     const val FEATURE_LIBRARY_FFMPEG = "library.ffmpeg"
 
     /**
      * §5 (since 1.7.3): the `libraryChanged` delta (§7.2): an in-app write of the phone (its own UI,
-     * or a §10.2 write performed from the PC) invalidates a library family — the PC's loaded lists
+     * or a §10.2 write performed from the PC) invalidates a library family - the PC's loaded lists
      * of that family re-read.
      */
     const val FEATURE_LIBRARY_LIVE = "library.live"
@@ -96,7 +96,7 @@ object SessionContract {
     /** §5 / §10.1 (since 1.8.0): the `toolbar` of `GET /library/songs`: the phone's effective Home Songs toolbar of the chip. */
     const val FEATURE_LIBRARY_TOOLBAR = "library.toolbar"
 
-    /** §5 / §9 (since 1.10.0): `POST /queue/list` — the phone builds the queue from a WHOLE list (a list reference, §10.4) with its own filters, `maxSongsInQueue` cap and toasts. */
+    /** §5 / §9 (since 1.10.0): `POST /queue/list` - the phone builds the queue from a WHOLE list (a list reference, §10.4) with its own filters, `maxSongsInQueue` cap and toasts. */
     const val FEATURE_QUEUE_FULL_LIST = "queue.fullList"
 
     /** §5 / §10.4 (since 1.10.0): `GET /library/locate`, a track's position in a whole list. */
@@ -104,7 +104,7 @@ object SessionContract {
 
     /**
      * §5 / §10.5 (since 1.10.0): `GET /ui/settings`. Since the "remove UI sync" spec the PC consumes
-     * only `topN` from the answer — the phone's other wire fields are still served, ignored at
+     * only `topN` from the answer - the phone's other wire fields are still served, ignored at
      * decode (the model no longer carries them), and re-added in phase 2.
      */
     const val FEATURE_UI_SETTINGS = "ui.settings"
@@ -114,7 +114,7 @@ object SessionContract {
 
     /**
      * §5 / §10.1 (since 1.12.0): `GET /library/songs/recommendations`, the smart-shuffle
-     * recommendations of the phone's Songs tab — inserted in the same chip of the PC's Songs tab.
+     * recommendations of the phone's Songs tab - inserted in the same chip of the PC's Songs tab.
      */
     const val FEATURE_LIBRARY_RECOMMENDATIONS = "library.recommendations"
 }
@@ -190,7 +190,7 @@ fun TrackLike.nextRotation(): TrackLike = when (this) {
     TrackLike.Disliked -> TrackLike.Neutral
 }
 
-/** The phone's binary like toggle (its `toggleSongLikeState`, used when its "disliked" mode is off — contract 1.7.2 `library.dislikeMode`): neutral → liked, liked → neutral, disliked → liked. */
+/** The phone's binary like toggle (its `toggleSongLikeState`, used when its "disliked" mode is off - contract 1.7.2 `library.dislikeMode`): neutral → liked, liked → neutral, disliked → liked. */
 fun TrackLike.nextToggle(): TrackLike = when (this) {
     TrackLike.Neutral -> TrackLike.Liked
     TrackLike.Liked -> TrackLike.Neutral
@@ -256,7 +256,7 @@ data class Track(
     /** Since 1.7.1: in the phone's streaming cache (the phone's row icon color, apart from its state). */
     val isCached: Boolean = false,
     /**
-     * Since 1.7.2: the track's artwork is one of the phone's local custom images — the phone's
+     * Since 1.7.2: the track's artwork is one of the phone's local custom images - the phone's
      * `isCustomImage` predicate (its `SongItem.kt` 251-253, its `MiniPlayer.kt` 631): the
      * `file://` prefix, the `app_covers` covers directory or the `modified:` prefix of its
      * thumbnail url. The phone shows it with `Crop` and every other artwork with `FillHeight`.
@@ -264,7 +264,7 @@ data class Track(
      */
     val isCustomArtwork: Boolean = false,
     /**
-     * Since 1.12.0: the track is in at least one of the phone's playlists (its `SongPlaylistMap`) — the
+     * Since 1.12.0: the track is in at least one of the phone's playlists (its `SongPlaylistMap`) - the
      * row's "in a playlist" indicator. A ≤ 1.11.0 phone does not send it (→ `false`).
      */
     val inPlaylist: Boolean = false,
@@ -279,7 +279,7 @@ data class Recommendation(
 
 /**
  * The answer of `GET /library/songs/recommendations` (contract §10.1, since 1.12.0, feature
- * `library.recommendations`): the smart-shuffle recommendations the phone's Songs tab shows — [filter]
+ * `library.recommendations`): the smart-shuffle recommendations the phone's Songs tab shows - [filter]
  * is the wire `filter` of the phone's tab (`null` without one), [items] is empty while its smart
  * shuffle is off.
  */
@@ -299,7 +299,7 @@ val Track.displayedLike: TrackLike
 
 /**
  * The phone's "unmatched" mark (phone's `HomeSongs.kt` 589): a track not matched to the phone's
- * library — an id that is not a YouTube one (11 chars), or the phone's `match all` sentinel (00:00
+ * library - an id that is not a YouTube one (11 chars), or the phone's `match all` sentinel (00:00
  * and `totalPlayTimeMs == 1L`), and not a local file. Its row shows the phone's orange alert and it
  * cannot be played (the phone's toast).
  */
@@ -415,7 +415,7 @@ data class OutputChangedMessage(
 ) : DeltaMessage
 
 /**
- * §7.2 (since 1.7.3): the phone's library moved (an in-app write, or its songs sort menu) — the
+ * §7.2 (since 1.7.3): the phone's library moved (an in-app write, or its songs sort menu) - the
  * PC's loaded lists of [kind]'s family re-read. The player state is untouched by this delta.
  */
 @Serializable

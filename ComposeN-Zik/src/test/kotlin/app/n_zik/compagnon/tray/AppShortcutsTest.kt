@@ -26,7 +26,7 @@ class AppShortcutsTest {
     }
 
     @Test
-    fun `the PC has no cap — every enabled shortcut shows`() {
+    fun `the PC has no cap - every enabled shortcut shows`() {
         val all = ALL_SHORTCUT_IDS.joinToString(",")
         val active = resolveActiveShortcuts(all, all)
         assertEquals(AppShortcut.entries.toList(), active)

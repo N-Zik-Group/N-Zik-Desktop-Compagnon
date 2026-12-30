@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test
 
 /**
  * The PC's effective view of a `/ui/settings` wire read (spec `spec-remove-ui-sync`): only `topN`
- * is consumed — the wire's appearance fields never reach the PC's UI (its coded defaults stand),
+ * is consumed - the wire's appearance fields never reach the PC's UI (its coded defaults stand),
  * the phone's full 21-field payload decodes with its 7 dropped fields ignored, an absent `topN`
  * decodes to the default 10, and a `null` `topN` (the phone's unlimited) stays `null`, never
  * coerced to the default.
@@ -51,7 +51,7 @@ class UiSettingsPcEffectiveTest {
     @Test
     fun `the phone's full 21-field payload decodes, its dropped fields are ignored`() {
         // The phone's current full payload (its `UiSettingsDto`, contract §10.5): the 14 fields the
-        // model keeps plus the 7 it no longer carries — the dropped ones are ignored at decode,
+        // model keeps plus the 7 it no longer carries - the dropped ones are ignored at decode,
 
         // not a failure, and they never reach the PC's effective settings.
         val json = """

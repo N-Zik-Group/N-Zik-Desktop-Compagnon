@@ -12,10 +12,10 @@ import java.util.logging.Logger
 
 /**
  * `deviceToken` in the system keyring (the GNOME Secret Service, `libsecret` loaded at runtime
- * with JNA — no new Gradle dependency): stored in the default collection under the [SCHEMA_NAME]
+ * with JNA - no new Gradle dependency): stored in the default collection under the [SCHEMA_NAME]
  * schema and [ATTRIBUTE] attribute, encrypted by the keyring daemon. Written by
  * `secret_password_storev_sync`, read by `secret_password_lookupv_sync`, removed by
- * `secret_password_clearv_sync` — the stable libsecret API, present unchanged in 0.20.x and
+ * `secret_password_clearv_sync` - the stable libsecret API, present unchanged in 0.20.x and
  * 0.21.x (the `SecretPasswordStore` object API was removed in 0.21). Any failure reads as "no
  * secret" or a failed store, never as a crash. The schema and attribute table are held for the
  * lifetime of the process (no close hook).
@@ -28,7 +28,7 @@ class LinuxSecretStore private constructor(
     // C strings retained by the [attributes] table (g_hash_table keeps the raw pointers).
     @Suppress("unused") private val attributeCstr: Memory,
     @Suppress("unused") private val valueCstr: Memory,
-    // The keyring label of THIS channel's entry (cosmetic — the attribute value identifies it).
+    // The keyring label of THIS channel's entry (cosmetic - the attribute value identifies it).
     private val label: String,
 ) : SecretStore {
     private val log = Logger.getLogger("LinuxSecretStore")
@@ -108,7 +108,7 @@ class LinuxSecretStore private constructor(
 
     /**
      * The `glib-2.0` functions used here (hash table construction and `GError` cleanup).
-     * The nullable `Pointer` parameters accept C's zero pointer — JNA 5.19's `Pointer.NULL`
+     * The nullable `Pointer` parameters accept C's zero pointer - JNA 5.19's `Pointer.NULL`
      * is literally Java `null`, so a non-null Kotlin parameter would reject it.
      */
     @Suppress("FunctionName")
@@ -124,7 +124,7 @@ class LinuxSecretStore private constructor(
         const val SCHEMA_NAME = "n-zik.desktop.compagnon"
         const val ATTRIBUTE = "deviceToken"
 
-        /** The per-channel keyring label (2026-10-16 channel separation — cosmetic, shown in the keyring UI). */
+        /** The per-channel keyring label (2026-10-16 channel separation - cosmetic, shown in the keyring UI). */
         fun labelOf(value: String): String = "$value pairing token"
 
         /** `SECRET_SCHEMA_NONE`. */
@@ -151,22 +151,22 @@ class LinuxSecretStore private constructor(
         /**
          * The keyring store, or `null` when `libsecret` cannot be loaded (JNA reports an
          * `UnsatisfiedLinkError`, which `runCatching` below catches) or the Secret Service
-         * daemon cannot be reached (the probe lookup below reports a `GError`) — the caller
+         * daemon cannot be reached (the probe lookup below reports a `GError`) - the caller
          * then falls back to [SessionSecretStore]. Where JNA finds `libsecret`: on the distro
          * install paths the system `libsecret` lives in the standard library dirs JNA's search
          * already covers; in the Flatpak sandbox the bundled `libsecret` is installed into
          * `/app/lib` (the manifest's libsecret module normalizes its install dir there with a
-         * build-command — the libdir default drifts with the build host's flatpak-builder,
+         * build-command - the libdir default drifts with the build host's flatpak-builder,
          * lib vs lib64, the 2026-10-11 keyring regression; an explicit `-Dlibdir` config-opt is
          * impossible, meson refuses it next to flatpak-builder's own `--libdir`), and BOTH of
          * the wrapper's exports cover that dir deterministically: `LD_LIBRARY_PATH`
-         * (which JNA's first attempt — the bare `dlopen` of the unversioned name — reads) and
+         * (which JNA's first attempt - the bare `dlopen` of the unversioned name - reads) and
          * `jna.library.path` (JNA's explicit file search, where a `secret-1` request matches the
-         * versioned soname `libsecret-1.so.0`) — independent of the sandbox's host-dependent
+         * versioned soname `libsecret-1.so.0`) - independent of the sandbox's host-dependent
          * ld cache.
          */
         /**
-         * @param value the per-channel attribute value (the secret's identity in the keyring —
+         * @param value the per-channel attribute value (the secret's identity in the keyring -
          *        [AppInfo.dataName] of the build's channel, the per-channel STORAGE name: the
          *        base name shared by stable AND beta, `… DEV` / `… DEBUG` / `… GIT` for dev /
          *        debug / -git). The keyring label is derived from it ([labelOf]).

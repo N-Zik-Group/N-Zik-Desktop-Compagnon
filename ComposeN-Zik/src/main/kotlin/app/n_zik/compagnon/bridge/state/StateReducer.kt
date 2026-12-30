@@ -4,7 +4,7 @@ package app.n_zik.compagnon.bridge.state
 data class Reduction(val state: SyncState, val applied: Boolean = false, val requestSnapshot: Boolean = false)
 
 /**
- * Pure revision rules of contract §7.3–§7.5. Knows neither Ktor nor Compose.
+ * Pure revision rules of contract §7.3-§7.5. Knows neither Ktor nor Compose.
  *
  * - `snapshot`: always applied, `last = revision` even when lower (server restarted);
  * - delta: `= last + 1` applied; `≤ last` rejected; `> last + 1` not applied, `requestSnapshot`, and

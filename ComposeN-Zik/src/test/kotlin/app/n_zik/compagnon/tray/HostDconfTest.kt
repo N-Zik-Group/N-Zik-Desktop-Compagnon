@@ -11,7 +11,7 @@ import org.junit.jupiter.api.io.TempDir
 
 /**
  * The host dconf GVDB reader (the dconf ≥ 0.44 user DB format behind the tray icon + the menu
- * icons' theme-following tint): the file is synthesized byte by byte — the 24-byte header, one
+ * icons' theme-following tint): the file is synthesized byte by byte - the 24-byte header, one
  * root hash (no bloom, one bucket), the key-segment chain, the value blobs.
  */
 /** A GVDB root item's parent marker (`0xFFFFFFFF`). */
@@ -52,7 +52,7 @@ class HostDconfTest {
 
     @Test
     fun `returns null for a non-string value`() {
-        // an int32 value: the raw bytes + padding + the trailing `i` tag — not a string
+        // an int32 value: the raw bytes + padding + the trailing `i` tag - not a string
         val bytes = gvdbFile(interfaceChain + Spec("/org/gnome/desktop/interface/count", "count", 4, 'v'.code, byteArrayOf(8, 0, 0, 0, 0, 'i'.code.toByte())))
         assertNull(HostDconf.readStringFrom(bytes, "org/gnome/desktop/interface", "count"))
     }
@@ -86,7 +86,7 @@ class HostDconfTest {
     @Test
     fun `the flatpak sandbox falls back to the real home when the per-app dir has no dconf`(@TempDir temp: Path) {
         // Inside the sandbox XDG_CONFIG_HOME is the per-app dir (no dconf there) while $HOME is the
-        // real home — the second candidate is the one that works (the live in-sandbox probe)
+        // real home - the second candidate is the one that works (the live in-sandbox probe)
         val xdg = temp.resolve("per-app-config") // exists, but carries no dconf
         val home = temp.resolve("home")
         Files.createDirectories(xdg)

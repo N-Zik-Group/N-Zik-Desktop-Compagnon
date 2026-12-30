@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test
  * The ⏮⏯⏭ ThumbBar specs from the phone's state (frozen spec `spec-tray-taskbar-media-controls`,
  * matrix rows `WIN_HAPPY` / `WIN_NO_SESSION` / `FEATURE_ABSENT`): the buttons are enabled only with
  * a live session AND the contract's `playback` feature, and the ⏯'s glyph follows `isPlaying`
- * (the PC invents no state — AD-1).
+ * (the PC invents no state - AD-1).
  */
 class ThumbBarButtonsTest {
 

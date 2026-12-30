@@ -87,7 +87,7 @@ class RemotePlayerRepository(
     private var snapshotRetry: Job? = null
     @Volatile private var closed = false
 
-    /** The [onClosed] one-shot — invoked by [close] after the real close, on the closing thread. */
+    /** The [onClosed] one-shot - invoked by [close] after the real close, on the closing thread. */
     @Volatile private var closedHandler: (() -> Unit)? = null
 
     override fun start() = channel.start(::onMessage)
@@ -139,7 +139,7 @@ class RemotePlayerRepository(
             _notices.emit(PlayerNotice.LateError(command, message.code, message.commandId))
         }
         // Only an applied delta re-reads a family: a rejected one (an out-of-order or duplicated
-        // revision, contract §7.4) moved no state — no reload
+        // revision, contract §7.4) moved no state - no reload
         if (message is LibraryChangedMessage && reduction.applied) _libraryChanged.emit(message.kind)
         // Contract §7.9 (since 1.10.0): the phone's relayed toast, shown on the PC as on the phone
         if (message is ToastMessage && SessionContract.FEATURE_UI_TOASTS in features) {

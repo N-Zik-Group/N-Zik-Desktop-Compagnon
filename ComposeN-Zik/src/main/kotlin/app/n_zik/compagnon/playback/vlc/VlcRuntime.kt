@@ -5,11 +5,11 @@ import java.util.logging.Logger
 import uk.co.caprica.vlcj.factory.discovery.NativeDiscovery
 
 /**
- * The libvlc runtime for local playback — one rule for every build variant:
+ * The libvlc runtime for local playback - one rule for every build variant:
  *
  * the resources directory carrying this platform's libvlc → the embedded runtime (pointed at
  * through `jna.library.path`, then vlcj's [NativeDiscovery] loads it; the embedded plugin dir is
- * pointed at through `VLC_PLUGIN_PATH`, which the Flatpak wrapper exports —
+ * pointed at through `VLC_PLUGIN_PATH`, which the Flatpak wrapper exports -
  * in VLC 3.0.24 the `--plugin-path` CLI option is gone, so the env var is the only lever);
  * no embedded runtime → the system libvlc (e.g. `sudo apt install vlc`) found by [NativeDiscovery]
  * alone; the embedded libvlc present but failing to load (corrupt) → the same system discovery
@@ -17,14 +17,14 @@ import uk.co.caprica.vlcj.factory.discovery.NativeDiscovery
  *
  * That single decision covers the Windows build (embedded, `libvlc.dll`), the Linux Flatpak
  * (embedded, `libvlc.so`) and the other four Linux install paths (`.deb`/`.rpm`/the AUR entries/the
- * portable zip, whose app-image carries no `resources/vlc` — system libvlc, spec
+ * portable zip, whose app-image carries no `resources/vlc` - system libvlc, spec
  * `spec-linux-system-libvlc`; the Flatpak exception is spec `spec-linux-flatpak`).
  *
  * The Flatpak's embedded runtime is the pinned Linux tarball (built by
  * `scripts/build-vlc-linux-tarball.sh`), and it is SELF-CONTAINED: it carries the plugins AND the
- * three runtime libs the Flatpak's 24.08 runtime does not ship — `libmatroska.so.7` +
- * `libebml.so.5` (the webm demux `libmkv_plugin.so`'s DT_NEEDED — the format the phone streams)
- * and `libfaad.so.2` (`libfaad_plugin.so`'s, aac — measured in the sandbox 2026-10-11) — at the
+ * three runtime libs the Flatpak's 24.08 runtime does not ship - `libmatroska.so.7` +
+ * `libebml.so.5` (the webm demux `libmkv_plugin.so`'s DT_NEEDED - the format the phone streams)
+ * and `libfaad.so.2` (`libfaad_plugin.so`'s, aac - measured in the sandbox 2026-10-11) - at the
  * tarball root, so they resolve from the wrapper's `LD_LIBRARY_PATH` without a system package; a
  * build-host distro drift breaks the producer loud (its frozen external-dependency contract),
  * never the bundle.
@@ -108,7 +108,7 @@ object VlcRuntime {
     }
 
     /**
-     * The embedded runtime directory — the platform libvlc inside `<resourcesDir>/[RUNTIME_DIR]` —
+     * The embedded runtime directory - the platform libvlc inside `<resourcesDir>/[RUNTIME_DIR]` -
      * or [null] when there is no embedded runtime: no resources dir, no `vlc` subfolder, or the
      * platform libvlc is missing. One rule for all variants: the Windows build and the Flatpak
      * carry `resources/vlc`; the `.deb`/`.rpm`/AUR/portable app-image does not, so their system
@@ -133,7 +133,7 @@ object VlcRuntime {
     /**
      * The package-manager command that installs VLC on the distribution described by [osRelease]
      * (the raw content of `/etc/os-release`): null when the family is not
-     * recognised or [osRelease] is null. The family tables are a curated best-effort subset — the
+     * recognised or [osRelease] is null. The family tables are a curated best-effort subset - the
      * generic hint is the designed escape hatch for everything else (gentoo, nixos, …); note that on
      * RHEL-family distros `vlc` may need an extra repo (e.g. RPM Fusion on Rocky/Alma).
      */

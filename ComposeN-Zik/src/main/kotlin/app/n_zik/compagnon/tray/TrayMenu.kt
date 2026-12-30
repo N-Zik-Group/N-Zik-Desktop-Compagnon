@@ -47,7 +47,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 
-/** The live app appearance, published by the window's root — the tray menu is its own window. */
+/** The live app appearance, published by the window's root - the tray menu is its own window. */
 object TrayMenuAppearance {
     val current = MutableStateFlow<Appearance?>(null)
 }
@@ -59,7 +59,7 @@ data class TrayAnchor(val x: Int, val y: Int)
 /**
  * One row of the tray menu. [id] is the row's STABLE identity (not its position): the native
  * DBusMenu host reuses its items BY ID (a row that moves keeps its id; a row that disappears is
- * removed from the layout, a new one is added) — reusing an id for a different row would change the
+ * removed from the layout, a new one is added) - reusing an id for a different row would change the
  * host item's type in place and corrupt its menu (live bug 2026-10-13: a duplicated « Quitter »
  * after a settings change). See [DBusMenuRow] and the id constants in `DbusMenu.kt`.
  */
@@ -74,7 +74,7 @@ internal const val TRAY_MENU_TITLE_DP = 44
 internal const val TRAY_MENU_SEPARATOR_DP = 9
 internal const val TRAY_MENU_PADDING_DP = 6
 
-/** The menu's height for [model] (fixed row heights — the window is sized before it is shown). */
+/** The menu's height for [model] (fixed row heights - the window is sized before it is shown). */
 internal fun trayMenuHeightDp(model: TrayMenuModel): Int {
     val separators = (if (model.shortcuts.isNotEmpty()) 1 else 0) + 1
     val rows = model.top.size + model.shortcuts.size + model.bottom.size
@@ -82,9 +82,9 @@ internal fun trayMenuHeightDp(model: TrayMenuModel): Int {
 }
 
 /**
- * The menu's top-left corner for a click at [anchor] (pure): it opens toward the screen's middle —
+ * The menu's top-left corner for a click at [anchor] (pure): it opens toward the screen's middle -
  * above the click on a bottom taskbar (Windows), below it on a top panel (GNOME / KDE top bar),
- * left of it on the right half — and always stays inside [usable] (the screen minus its panels).
+ * left of it on the right half - and always stays inside [usable] (the screen minus its panels).
  */
 fun trayMenuPosition(anchor: TrayAnchor, width: Int, height: Int, usable: Rectangle): TrayAnchor {
     val x = if (anchor.x > usable.centerX) anchor.x - width else anchor.x
@@ -117,7 +117,7 @@ internal fun usableScreenArea(anchor: TrayAnchor): Rectangle {
  * The tray's menu in the app's own look (the palette, the roundness, the fonts) instead of the OS's
  * native menu: a borderless, always-on-top dialog window (an owner-less dialog never shows a taskbar
  * button) opened next to the click, dismissed on a pick, on Escape or as soon as it loses the focus
- * (a click anywhere else — the native menu's behavior).
+ * (a click anywhere else - the native menu's behavior).
  */
 @Composable
 fun TrayMenuWindow(anchor: TrayAnchor, model: TrayMenuModel, onDismiss: () -> Unit) {

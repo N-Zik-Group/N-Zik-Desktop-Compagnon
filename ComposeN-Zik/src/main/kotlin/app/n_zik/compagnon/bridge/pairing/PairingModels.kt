@@ -10,7 +10,7 @@ import kotlinx.serialization.json.Json
 object BridgeContract {
     const val API_PREFIX = "/api/v1"
 
-    /** §5: the exact `contractVersion` the client accepts — identical to the contract frontmatter, bumped with every adopted contract. */
+    /** §5: the exact `contractVersion` the client accepts - identical to the contract frontmatter, bumped with every adopted contract. */
     const val SUPPORTED_CONTRACT_VERSION = "1.12.0"
 
     const val QR_VERSION = 1
@@ -143,7 +143,7 @@ data class ApiError(
 object PairingRules {
     private val IPV4 = Regex("""^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$""")
 
-    /** §5: exact match — the client accepts a phone only when its `contractVersion` equals the one it was developed against. */
+    /** §5: exact match - the client accepts a phone only when its `contractVersion` equals the one it was developed against. */
     fun isExactContractVersion(version: String): Boolean = version.trim() == BridgeContract.SUPPORTED_CONTRACT_VERSION
 
     /** §4.1: upper case, spaces and dashes removed. */
@@ -153,7 +153,7 @@ object PairingRules {
     fun isWellFormedCode(normalized: String): Boolean =
         normalized.length == BridgeContract.CODE_LENGTH && normalized.all { it in BridgeContract.CODE_ALPHABET }
 
-    /** §4.3 / §4.5: `deviceName` is 1–64 characters after trim; `null` when out of range. */
+    /** §4.3 / §4.5: `deviceName` is 1-64 characters after trim; `null` when out of range. */
     fun normalizeDeviceName(raw: String): String? =
         raw.trim().takeIf { it.length in 1..BridgeContract.DEVICE_NAME_MAX_LENGTH }
 

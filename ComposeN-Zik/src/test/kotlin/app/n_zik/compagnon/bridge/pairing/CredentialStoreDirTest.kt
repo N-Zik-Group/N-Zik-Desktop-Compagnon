@@ -25,7 +25,7 @@ import org.junit.jupiter.api.io.TempDir
  * legacy `~/N-Zik Desktop Compagnon/` into the XDG dir (move, merge, no-op), the channel copy
  * (shared base → suffixed dir, the base survives), the legacy-beta merge-back (`… BETA` → base,
  * the base wins, `… BETA` survives) and the self-contained-portable decision
- * ([CredentialStore.portableDataRootOf] — the marker matrix).
+ * ([CredentialStore.portableDataRootOf] - the marker matrix).
  */
 class CredentialStoreDirTest {
 
@@ -49,7 +49,7 @@ class CredentialStoreDirTest {
 
     @Test
     fun `windows uses the per-channel data dir name`() {
-        // The storage name rides as the path component (whatever name the caller passes —
+        // The storage name rides as the path component (whatever name the caller passes -
         // [AppInfo.dataName] in production: the base for stable / beta, the suffixed name for
 
         // dev / debug / git). This pins the resolution, not the mapping (pinned in AppInfoTest)
@@ -86,7 +86,7 @@ class CredentialStoreDirTest {
 
     @Test
     fun `linux uses the per-channel xdg config dir`() {
-        // The storage name rides the same XDG base with the suffixed name (dev / debug / git —
+        // The storage name rides the same XDG base with the suffixed name (dev / debug / git -
         // [AppInfo.dataName])
         val dir = CredentialStore.resolveAppDataDir("Linux", null, null, "/home/u", "N-Zik Desktop Compagnon DEV")
         assertEquals(Paths.get("/home/u/.config/N-Zik Desktop Compagnon DEV"), dir)
@@ -149,9 +149,9 @@ class CredentialStoreDirTest {
     }
 
     @Test
-    fun `copySharedIntoChannel is one-time — a channel dir with its own files is never re-walked`(@TempDir temp: Path) {
+    fun `copySharedIntoChannel is one-time - a channel dir with its own files is never re-walked`(@TempDir temp: Path) {
         // The spec's "one-time copy": once the channel dir carries its own files, the base's
-        // LATER files must not flow in (the channels are isolated after first launch — the
+        // LATER files must not flow in (the channels are isolated after first launch - the
 
         // base's fresh pairing / new cache entries are the base's own), and the per-launch full
         // re-walk (a stat per base file) is skipped
@@ -165,7 +165,7 @@ class CredentialStoreDirTest {
         // First launch after the channel dir already has its own file → the walk is skipped
         CredentialStore.copySharedIntoChannel(shared, channel, log)
         assertEquals("channel", Files.readString(channel.resolve("pairing.json")), "the channel's own file wins")
-        // The base gains a file AFTER first launch (a fresh base pairing, a new cache entry) —
+        // The base gains a file AFTER first launch (a fresh base pairing, a new cache entry) -
         // a second launch must NOT copy it in (the channel owns its state)
         Files.writeString(shared.resolve("settings.json"), "base-later")
         CredentialStore.copySharedIntoChannel(shared, channel, log)
@@ -182,7 +182,7 @@ class CredentialStoreDirTest {
         // The skip counts FILES only: the walk creates dirs only as parents of copied files, so a
         // dir whose top level holds subdirs alone is by definition a first copy that died partway
 
-        // (it copied into cache/ before the top-level entries) — it must be re-walked on the next
+        // (it copied into cache/ before the top-level entries) - it must be re-walked on the next
         // launch, or the channel keeps a PERMANENT partial state (missing pairing.json → forced
 
         // re-pair). A dir that carries its own file is still skipped (the test above)
@@ -194,7 +194,7 @@ class CredentialStoreDirTest {
         Files.createDirectories(shared.resolve("cache"))
         Files.writeString(shared.resolve("cache/track1.flac"), "audio")
         // The interrupted first copy: a subdir with a file inside (top-level listFiles sees a
-        // directory only — no top-level file)
+        // directory only - no top-level file)
         Files.createDirectories(channel.resolve("cache"))
         Files.writeString(channel.resolve("cache/track2.flac"), "partial")
 
@@ -282,7 +282,7 @@ class CredentialStoreDirTest {
     @Test
     fun `appDataDirFor runs the one-time migration on linux only`(@TempDir temp: Path) {
         // The CALL-SITE wiring (dropping the migrateLegacyAppDataDir line, or gating it on the
-        // wrong OS, would strand the legacy dir — every consumer reads the empty new dir, forced
+        // wrong OS, would strand the legacy dir - every consumer reads the empty new dir, forced
 
         // re-pair, green suite): a planted legacy dir must be moved into the resolved XDG dir
         val home = temp.resolve("home")
@@ -304,7 +304,7 @@ class CredentialStoreDirTest {
         // The legacy bare-home dir is the PRE-CHANNEL home of the data: it migrates into the
         // BASE dir only. A channel-suffixed build that launches FIRST must not move it into its
 
-        // own dir — stable / beta would then read an empty dir (forced re-pair, the data
+        // own dir - stable / beta would then read an empty dir (forced re-pair, the data
         // stranded in the channel dir). The channel build picks the data up through the base →
 
         // channel copy instead, once the base has it
@@ -315,19 +315,19 @@ class CredentialStoreDirTest {
         Files.writeString(legacy.resolve("pairing.json"), "{}")
         Files.writeString(legacy.resolve("cache/audio/track1.flac"), "audio")
 
-        // First launch: the DEV build — the legacy dir must SURVIVE (not moved into … DEV)
+        // First launch: the DEV build - the legacy dir must SURVIVE (not moved into … DEV)
         val devDir = CredentialStore.appDataDirFor("Linux", null, xdg.toString(), home.toString(), "N-Zik Desktop Compagnon DEV", emptyList(), log)
         assertEquals(xdg.resolve("N-Zik Desktop Compagnon DEV"), devDir)
         assertTrue(Files.isDirectory(legacy), "the legacy dir must NOT move into the channel dir")
         assertFalse(Files.exists(devDir.resolve("pairing.json")), "the channel dir gets nothing yet (the base dir is still empty)")
 
-        // Second launch: the stable build — the legacy dir migrates into the BASE dir
+        // Second launch: the stable build - the legacy dir migrates into the BASE dir
         val stableDir = CredentialStore.appDataDirFor("Linux", null, xdg.toString(), home.toString(), "N-Zik Desktop Compagnon", emptyList(), log)
         assertEquals(xdg.resolve("N-Zik Desktop Compagnon"), stableDir)
         assertFalse(Files.exists(legacy), "the legacy dir migrates into the base dir on the stable launch")
         assertEquals("{}", Files.readString(stableDir.resolve("pairing.json")))
 
-        // Third launch: the DEV build again — the base → channel one-time copy now delivers the data
+        // Third launch: the DEV build again - the base → channel one-time copy now delivers the data
         val devDir2 = CredentialStore.appDataDirFor("Linux", null, xdg.toString(), home.toString(), "N-Zik Desktop Compagnon DEV", emptyList(), log)
         assertEquals("{}", Files.readString(devDir2.resolve("pairing.json")), "the channel picks up the data through the base copy")
         assertEquals("audio", Files.readString(devDir2.resolve("cache/audio/track1.flac")))
@@ -335,7 +335,7 @@ class CredentialStoreDirTest {
 
     @Test
     fun `appDataDirFor with beta's base name migrates the legacy dir too (the gate is the name, not the channel)`(@TempDir temp: Path) {
-        // Beta SHARES the base storage name (2026-10-16 regrouping) — a beta launch IS a
+        // Beta SHARES the base storage name (2026-10-16 regrouping) - a beta launch IS a
         // base-named launch: the legacy bare-home dir must migrate into the base dir on it (the
 
         // gate is `dataDirName == AppInfo.NAME`, so re-tightening it to "stable only" would strand
@@ -378,10 +378,10 @@ class CredentialStoreDirTest {
         // The 2026-10-16 channel separation wiring: a dev build resolves its OWN dir
         // (`<xdg>/N-Zik Desktop Compagnon DEV`) and, on first launch, COPIES the files the shared
 
-        // base dir has that its dir lacks — the shared dir SURVIVES (it stays the live dir of the
-        // base-named channels — stable AND beta; dev / debug / -git are isolated). Dropping the copySharedIntoChannel line, or
+        // base dir has that its dir lacks - the shared dir SURVIVES (it stays the live dir of the
+        // base-named channels - stable AND beta; dev / debug / -git are isolated). Dropping the copySharedIntoChannel line, or
 
-        // gating it on the wrong name, would strand the channel dir — forced re-pair, green suite.
+        // gating it on the wrong name, would strand the channel dir - forced re-pair, green suite.
         val home = temp.resolve("home")
         val xdg = home.resolve(".config")
         val shared = xdg.resolve("N-Zik Desktop Compagnon")
@@ -418,7 +418,7 @@ class CredentialStoreDirTest {
 
     @Test
     fun `appDataDirFor channel copy never clobbers the channel dir`(@TempDir temp: Path) {
-        // the channel dir's own (fresh) files win over the shared copy — a dev build that already
+        // the channel dir's own (fresh) files win over the shared copy - a dev build that already
         // paired must not be reset to the shared pairing by a later launch
         val home = temp.resolve("home")
         val xdg = home.resolve(".config")
@@ -440,10 +440,10 @@ class CredentialStoreDirTest {
     @Test
     fun `a dangling symlink in the legacy dir does not abort the merge`(@TempDir temp: Path) {
         // A symlink is copied AS a link (never followed): a dangling (or cross-dir) target must
-        // not throw and abort the whole walk — the rest of the merge then never ran, the legacy
+        // not throw and abort the whole walk - the rest of the merge then never ran, the legacy
 
         // dir survived, and every launch re-tried and re-failed the migration
-        // Symlink creation needs elevated rights (or developer mode) on Windows — skipped where
+        // Symlink creation needs elevated rights (or developer mode) on Windows - skipped where
 
         // the host cannot create symlinks (the house pattern: the cross-device test below skips
         // on single-filesystem hosts)
@@ -471,18 +471,18 @@ class CredentialStoreDirTest {
     @Test
     fun `a non-empty legacy dir on another filesystem is migrated by copy`(@TempDir temp: Path) {
         // A cross-filesystem move of a NON-EMPTY dir is impossible (the rename cannot cross the
-        // mount — DirectoryNotEmptyException, even for the plain `Files.move` fallback): the copy
+        // mount - DirectoryNotEmptyException, even for the plain `Files.move` fallback): the copy
 
         // fallback must migrate the data instead of leaving it behind (the invisible re-pair cost).
         // Needs two distinct filesystems on the test host (WSL: the 9P mount vs ext4; some Linux
 
-        // boxes: a /dev/shm tmpfs) — skipped where the host provides one.
+        // boxes: a /dev/shm tmpfs) - skipped where the host provides one.
         val other = listOf(Paths.get("/dev/shm"), Paths.get("/mnt/d"))
             .firstOrNull { p ->
                 Files.isDirectory(p) && Files.isWritable(p) &&
                     runCatching { Files.getFileStore(temp) != Files.getFileStore(p) }.getOrDefault(false)
             }
-        Assumptions.assumeTrue(other != null, "one filesystem on this host — the cross-device fallback cannot be exercised")
+        Assumptions.assumeTrue(other != null, "one filesystem on this host - the cross-device fallback cannot be exercised")
         // non-null: the assumption above aborts the test otherwise (the only null path of `other`)
         val base = other!!.resolve("nzik-cross-device-${System.nanoTime()}")
         try {
@@ -536,7 +536,7 @@ class CredentialStoreDirTest {
         // The 2026-10-16 storage regrouping, beta side: beta now SHAREDs the base storage with
         // stable. A beta build that still has the legacy isolated `… BETA` dir from the
 
-        // 2026-10-16 channel separation merges its files back into the base — the base's own
+        // 2026-10-16 channel separation merges its files back into the base - the base's own
         // files win, the legacy-only files arrive, and the `… BETA` dir SURVIVES (a copy, never
 
         // a move: the pairing can never be lost)
@@ -602,7 +602,7 @@ class CredentialStoreDirTest {
     @Test
     fun `appDataDirFor for dev still copies the shared base into the suffixed dir`(@TempDir temp: Path) {
         // The isolated channels keep the pre-regrouping behavior: base → `… DEV` copy (the base
-        // survives) — the regrouping only touched the beta side (shared base + legacy merge-back)
+        // survives) - the regrouping only touched the beta side (shared base + legacy merge-back)
         val home = temp.resolve("home")
         val xdg = home.resolve(".config")
         val shared = xdg.resolve("N-Zik Desktop Compagnon")
@@ -624,7 +624,7 @@ class CredentialStoreDirTest {
     @Test
     fun `appDataDirFor for stable does no channel copy and no legacy merge`(@TempDir temp: Path) {
         // stable keeps the base name: neither the channel copy (shared == channel) nor a legacy
-        // merge may run — the dir is exactly the base one
+        // merge may run - the dir is exactly the base one
         val home = temp.resolve("home")
         val xdg = home.resolve(".config")
         val base = xdg.resolve("N-Zik Desktop Compagnon")
@@ -642,7 +642,7 @@ class CredentialStoreDirTest {
         assertEquals(1L, Files.list(dir).count(), "no duplication, no merge: the base dir is exactly the base dir")
     }
 
-    // self-contained portable decision (portableDataRootOf — the marker matrix)
+    // self-contained portable decision (portableDataRootOf - the marker matrix)
 
     private val windowsProduct = "N-Zik Desktop Compagnon"
 
@@ -666,7 +666,7 @@ class CredentialStoreDirTest {
 
     @Test
     fun `a valid marker at the Windows app root resolves the portable root`(@TempDir temp: Path) {
-        // Windows layout: the launcher sits at the image root — the executable's OWN dir is the
+        // Windows layout: the launcher sits at the image root - the executable's OWN dir is the
         // app root (there is no bin/ level on Windows)
         val exe = plantWindowsPortable(temp)
         val root = CredentialStore.portableDataRootOf("Windows 11", emptyMap(), exe.toString(), windowsProduct)
@@ -675,7 +675,7 @@ class CredentialStoreDirTest {
 
     @Test
     fun `a valid marker at the Linux app root resolves the portable root`(@TempDir temp: Path) {
-        // Linux layout: the launcher lives at `<root>/bin/<launcher>` — the parent dir named
+        // Linux layout: the launcher lives at `<root>/bin/<launcher>` - the parent dir named
         // `bin` → its parent IS the app root
         val exe = plantLinuxPortable(temp)
         val root = CredentialStore.portableDataRootOf("Linux", emptyMap(), exe.toString(), windowsProduct)
@@ -695,7 +695,7 @@ class CredentialStoreDirTest {
     @Test
     fun `a missing marker degrades to null (run-source and legacy portables)`(@TempDir temp: Path) {
         // No marker (a run-source launch, or a pre-marker portable): the data dir stays the
-        // per-channel one — nothing is relocated
+        // per-channel one - nothing is relocated
         for (os in listOf("Windows 11", "Linux")) {
             val exe = if (os == "Windows 11") plantWindowsPortable(temp, marker = null) else plantLinuxPortable(temp.resolve("l"), marker = null)
             assertNull(CredentialStore.portableDataRootOf(os, emptyMap(), exe.toString(), windowsProduct))
@@ -705,7 +705,7 @@ class CredentialStoreDirTest {
     @Test
     fun `a marker with any other content degrades to null (the strict reader)`(@TempDir temp: Path) {
         // The reader is strict: a stray or forged marker with ANY other content must not
-        // relocate the data dir (only the exact constant counts — the write side is equally
+        // relocate the data dir (only the exact constant counts - the write side is equally
 
         // strict, the archive entry is written by the two portable tasks only)
         for (content in listOf("", "PORTABLE", "portable\n", "portable ", "portable-extra")) {
@@ -716,7 +716,7 @@ class CredentialStoreDirTest {
 
     @Test
     fun `an NSIS Windows install is excluded even with a marker (the uninstaller file wins)`(@TempDir temp: Path) {
-        // The same discriminator the updater's isNsisWindowsInstall uses (duplicated here —
+        // The same discriminator the updater's isNsisWindowsInstall uses (duplicated here -
         // bridge/ must not import updater/): the launcher folder carrying the uninstaller
 
         // `Uninstall <product>.exe` is an NSIS install, never a portable
@@ -727,7 +727,7 @@ class CredentialStoreDirTest {
 
     @Test
     fun `a package-managed opt install is excluded (the prefix rule)`(@TempDir temp: Path) {
-        // The .deb/.rpm/Arch/AUR layout: the launcher under /opt/n-zik-desktop-compagnon — the
+        // The .deb/.rpm/Arch/AUR layout: the launcher under /opt/n-zik-desktop-compagnon - the
         // same prefix rule the updater's detection reads (checked before any I/O)
         assertNull(
             CredentialStore.portableDataRootOf(
@@ -740,7 +740,7 @@ class CredentialStoreDirTest {
 
     @Test
     fun `a Flatpak environment is excluded (the FLATPAK_ID and container=flatpak signals)`(@TempDir temp: Path) {
-        // The sandbox data dir is the runtime-mapped per-app config dir, never a portable one —
+        // The sandbox data dir is the runtime-mapped per-app config dir, never a portable one -
         // the same signals the updater's detection reads
         val exe = plantLinuxPortable(temp)
         for (env in listOf(mapOf("FLATPAK_ID" to "com.nzik.desktop.compagnon"), mapOf("container" to "flatpak"))) {
@@ -772,7 +772,7 @@ class CredentialStoreDirTest {
 
     @Test
     fun `the portable data dir wiring resolves the root data dir with the one-time base copy`(@TempDir temp: Path) {
-        // The production composition of the decision (the lazy appDataDir does exactly this —
+        // The production composition of the decision (the lazy appDataDir does exactly this -
         // root wins → <root>/data/ + the one-time copy from the base data dir): the base's
 
         // files the portable dir lacks arrive, the base dir SURVIVES, and a second launch is a
@@ -800,12 +800,12 @@ class CredentialStoreDirTest {
         assertEquals("BASE", Files.readString(portableDir.resolve("pairing.json")))
     }
 
-    // production wiring (source pin — the lazy composition is never executed in tests)
+    // production wiring (source pin - the lazy composition is never executed in tests)
 
     @Test
     fun `the production storage wiring is pinned (source pin on the appDataDir + defaultStore lazies)`() {
         // The production composition is never executed in tests (it would resolve the REAL
-        // data dir + the REAL secret store) — the source pin keeps the wiring instead: the app
+        // data dir + the REAL secret store) - the source pin keeps the wiring instead: the app
 
         // data dir resolves through AppInfo.dataName(channel) (the storage contract, not the
         // install identity), the portable decision runs with the production inputs and wins
@@ -815,7 +815,7 @@ class CredentialStoreDirTest {
 
         // per-channel name with the one-time shared migration
         val sourceFile = File("src/main/kotlin/app/n_zik/compagnon/bridge/pairing/CredentialStore.kt")
-        if (!sourceFile.isFile) error("the source pin needs $sourceFile — run the tests with the ComposeN-Zik module dir as the working directory (cwd=${File(".").absolutePath})")
+        if (!sourceFile.isFile) error("the source pin needs $sourceFile - run the tests with the ComposeN-Zik module dir as the working directory (cwd=${File(".").absolutePath})")
         val source = sourceFile.readText()
         assertTrue(
             source.contains("portableDataRootOf(osName, System.getenv(), liveExecutablePath(), AppInfo.productName(channel))"),
@@ -827,11 +827,11 @@ class CredentialStoreDirTest {
         )
         assertTrue(
             source.contains("?: appDataDirFor("),
-            "the per-channel dir must go through the appDataDirFor CALL (the migration + copy + merge-back wiring — the function's own declaration must not satisfy this pin)",
+            "the per-channel dir must go through the appDataDirFor CALL (the migration + copy + merge-back wiring - the function's own declaration must not satisfy this pin)",
         )
         assertTrue(
             source.contains("resolveAppDataDir(osName, appData, xdgConfigHome, home, AppInfo.NAME)"),
-            "the portable branch's one-time copy must take the BASE data dir as its source (the lazy's own `home` argument — a bare copySharedIntoChannel pin would be satisfied by the appDataDirFor call site)",
+            "the portable branch's one-time copy must take the BASE data dir as its source (the lazy's own `home` argument - a bare copySharedIntoChannel pin would be satisfied by the appDataDirFor call site)",
         )
         assertTrue(
             source.contains("AppInfo.dataName(AppVersion.channel)"),

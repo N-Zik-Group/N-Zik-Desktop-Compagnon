@@ -49,7 +49,7 @@ import org.junit.jupiter.api.Test
 
 /**
  * [BridgeSession] against a real Ktor server (CIO + WebSockets on a loopback port) playing the
- * phone's side of contract §6–§7: snapshot then deltas, every close code, upgrade refusals, ping.
+ * phone's side of contract §6-§7: snapshot then deltas, every close code, upgrade refusals, ping.
  * Backoff waits are recorded instead of slept (virtual time).
  */
 class BridgeSessionTest {

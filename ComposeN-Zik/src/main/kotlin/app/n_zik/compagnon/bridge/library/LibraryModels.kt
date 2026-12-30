@@ -10,7 +10,7 @@ import kotlinx.serialization.encoding.Encoder
 
 /** Library constants of contract v1 §1, §9, §10 (read from the BMAD workspace, never copied here). */
 object LibraryContract {
-    /** Story 11b: the lists load by pages of 100 (contract §1 bounds: `limit` 1–200). */
+    /** Story 11b: the lists load by pages of 100 (contract §1 bounds: `limit` 1-200). */
     const val PAGE_SIZE = 100
 
     /** §10.1: `query` length bound. */
@@ -19,7 +19,7 @@ object LibraryContract {
     /** §9 / §14: `trackIds` holds 1 to 500 ids. */
     const val TRACK_IDS_MAX = 500
 
-    /** §10.1: default artwork side (64–1200 px, the server may ignore it). */
+    /** §10.1: default artwork side (64-1200 px, the server may ignore it). */
     const val ARTWORK_SIZE_PX = 544
     const val ARTWORK_SIZE_MIN_PX = 64
     const val ARTWORK_SIZE_MAX_PX = 1200
@@ -27,7 +27,7 @@ object LibraryContract {
 
 /**
  * Paginated answer of contract §1: `{ items, total, offset, limit }`. Since 1.7.2 [totalDurationMs]
- * carries the total duration in ms of the FULL list, before pagination and before `text` — set by
+ * carries the total duration in ms of the FULL list, before pagination and before `text` - set by
  * `GET /library/playlists/{id}/songs` (the phone's header duration), `0` on every other route.
  */
 @Serializable
@@ -39,20 +39,20 @@ data class Page<T>(
     val totalDurationMs: Long = 0L,
     /**
      * Since 1.7.3 (feature `library.sortMenu`): the phone's effective sort menu (content and order)
-     * of the chip behind `GET /library/songs` — its saved order kept to its visible options; `null`
+     * of the chip behind `GET /library/songs` - its saved order kept to its visible options; `null`
      * on every other route (the phone sends `JsonNull`) and on a ≤ 1.7.2 phone (it does not send it).
      */
     val sortMenu: List<String>? = null,
     /**
      * Since 1.8.0 (feature `library.toolbar`): the phone's effective Home Songs toolbar (content and
-     * order) of the chip behind `GET /library/songs` — its saved order kept to its tab's visible
+     * order) of the chip behind `GET /library/songs` - its saved order kept to its tab's visible
      * buttons (its hidden ones dropped, its locked ones always kept); `null` on every other route
      * (the phone sends `JsonNull`) and on a phone before 1.8.0 (it does not send it).
      */
     val toolbar: List<String>? = null,
 )
 
-/** `Playlist.origin` (contract §1.1, since 1.7); an unknown value reads as [Local] (a phone older than 1.7.1 sends the plain [Rewind] for every generated rewind playlist — the legacy wire value). */
+/** `Playlist.origin` (contract §1.1, since 1.7); an unknown value reads as [Local] (a phone older than 1.7.1 sends the plain [Rewind] for every generated rewind playlist - the legacy wire value). */
 @Serializable(with = PlaylistOriginSerializer::class)
 enum class PlaylistOrigin(val wire: String) {
     Local("local"),
@@ -95,14 +95,14 @@ data class Playlist(
     val isPinned: Boolean = false,
     /** Since 1.7: saved in the YouTube Music library (the phone's bookmark badge); a ≤ 1.6 phone does not send it (→ `false`). */
     val isBookmarked: Boolean = false,
-    /** Since 1.7.1: the phone's `isEditable` — the phone's lock badge on a non-editable YouTube playlist. */
+    /** Since 1.7.1: the phone's `isEditable` - the phone's lock badge on a non-editable YouTube playlist. */
     val isEditable: Boolean = true,
     /** Since 1.7.1: the playlist's play count, from the phone's playback events (the phone's grid overlay). */
     val playCount: Int = 0,
     /** Since 1.7.1: the playlist's total play time in ms, from the phone's playback events (the phone's grid overlay). */
     val totalPlayTimeMs: Long = 0L,
     /**
-     * Since 1.7.2: the phone's raw `browseId` — the playlist-menu guards (contract §1.1): the header
+     * Since 1.7.2: the phone's raw `browseId` - the playlist-menu guards (contract §1.1): the header
      * bookmark is refused for the "special playlists" (its `browseId` minus the `VL` prefix is `LM`
      * or `SE`), the "change id" entry is shown, under [isEditable], on a bookmarked YouTube playlist
      * or one whose `browseId` starts with `modified:` or `VL`. A local playlist without import is
@@ -202,7 +202,7 @@ fun ArtistFollow.nextRotation(): ArtistFollow = when (this) {
 }
 
 /**
- * The phone's binary follow toggle (its `toggleBookmark`, used when its "disliked" mode is off —
+ * The phone's binary follow toggle (its `toggleBookmark`, used when its "disliked" mode is off -
  * contract 1.7.2 `library.dislikeMode`): followed → neutral, disliked → followed, neutral → followed.
  */
 fun ArtistFollow.nextToggle(): ArtistFollow = when (this) {
@@ -231,7 +231,7 @@ object AlbumLikeSerializer : KSerializer<AlbumLike> {
 }
 
 /**
- * The phone's album tri-state rotation (its `rotateLikeState`, used when its "disliked" mode is on —
+ * The phone's album tri-state rotation (its `rotateLikeState`, used when its "disliked" mode is on -
  * contract 1.7.2 `library.dislikeMode`): neutral → bookmarked → disliked → neutral.
  */
 fun AlbumLike.nextRotation(): AlbumLike = when (this) {
@@ -240,7 +240,7 @@ fun AlbumLike.nextRotation(): AlbumLike = when (this) {
     AlbumLike.Disliked -> AlbumLike.Neutral
 }
 
-/** The phone's album binary bookmark toggle (used when its "disliked" mode is off — contract 1.7.2 `library.dislikeMode`): bookmarked → neutral, otherwise → bookmarked. */
+/** The phone's album binary bookmark toggle (used when its "disliked" mode is off - contract 1.7.2 `library.dislikeMode`): bookmarked → neutral, otherwise → bookmarked. */
 fun AlbumLike.nextToggle(): AlbumLike = when (this) {
     AlbumLike.Bookmarked -> AlbumLike.Neutral
     else -> AlbumLike.Bookmarked
@@ -332,7 +332,7 @@ object RewindFilterSerializer : KSerializer<RewindFilter> {
 
 /**
  * The answer of `GET /library/rewind` (contract §10, since 1.7.2): the phone's Month / Year / All row
- * state — its two rewind-creation toggles and its current filter. The phone's row exists only while
+ * state - its two rewind-creation toggles and its current filter. The phone's row exists only while
  * both toggles are on (its `rowVisible`).
  */
 @Serializable
@@ -350,7 +350,7 @@ data class RewindState(
 
 /**
  * The answer of `GET /library/dislikeMode` (contract §10, since 1.7.2): the phone's "disliked" mode
- * (its `DislikeMode.Enabled`) per collection — `true` shows its Disliked chip and the like rotation,
+ * (its `DislikeMode.Enabled`) per collection - `true` shows its Disliked chip and the like rotation,
  * `false` hides the chip and makes the like a binary toggle.
  */
 @Serializable
@@ -384,7 +384,7 @@ data class CollectionRef(val kind: CollectionKind, val id: String)
 /**
  * The query of the Songs list: text, filter and sort. With a phone that has `library.sort` (contract 1.6)
  * [reverse] is sent to the phone, which re-sorts; with an older phone it is a display choice of the PC
- * only — the phone's pages are read from their end and shown reversed
+ * only - the phone's pages are read from their end and shown reversed
  * ([app.n_zik.compagnon.components.ui.screens.home.LibraryLists]).
  */
 data class SongsQuery(

@@ -23,8 +23,8 @@ class IconPixmap(
 ) : Struct()
 
 /**
- * The `org.kde.StatusNotifierItem` interface (the freedesktop tray protocol KDE Plasma — X11 AND
- * Wayland — and the GNOME AppIndicator extension host). [menu] is the [DBusMenu] object path on this
+ * The `org.kde.StatusNotifierItem` interface (the freedesktop tray protocol KDE Plasma - X11 AND
+ * Wayland - and the GNOME AppIndicator extension host). [menu] is the [DBusMenu] object path on this
  * item's own bus name: the GNOME extension gates the TRAY ICON on it (`isReady = hasNameOwner && id &&
  * menuPath`) and renders the right-click menu from it; hosts without DBusMenu support (X11) fall back
  * to [contextMenu], where the app opens its own styled menu ([TrayMenuWindow]).
@@ -81,17 +81,17 @@ interface StatusNotifierWatcherIface : DBusInterface {
 }
 
 /**
- * The Linux tray (StatusNotifierItem over the D-Bus session bus, dbus-java — the same stack as MPRIS):
+ * The Linux tray (StatusNotifierItem over the D-Bus session bus, dbus-java - the same stack as MPRIS):
  * unlike AWT's XEmbed `SystemTray` it also works on Wayland sessions (KDE Plasma natively, GNOME
  * with the AppIndicator extension). A left click ([StatusNotifierItemIface.activate]) re-shows the
  * window. A right click: the hosts that render the DBusMenu themselves (GNOME's AppIndicator, KDE)
  * open the menu from the [DBusMenu] exported next to the item; a host without that support calls
  * [StatusNotifierItemIface.contextMenu] instead, and the app opens its own styled menu at the
- * coordinates the host sends (a Wayland host may send 0,0 — the menu then clamps into the screen).
+ * coordinates the host sends (a Wayland host may send 0,0 - the menu then clamps into the screen).
  *
  * Every D-Bus call runs off the EDT and every failure only logs: the tray is a convenience, it must
  * never break the app (the house no-crash constraint). The callbacks fire on dbus-java's receiving
- * threads — the caller hops them to the EDT.
+ * threads - the caller hops them to the EDT.
  */
 class StatusNotifierTray(
     private val title: String,
@@ -101,7 +101,7 @@ class StatusNotifierTray(
     private val menuRows: List<DBusMenuRow>,
 ) {
     private val log = Logger.getLogger("StatusNotifierTray")
-    /** The exported menu object — kept for the live [updateMenuRows] after the registration. */
+    /** The exported menu object - kept for the live [updateMenuRows] after the registration. */
     private val dbMenu = DBusMenu(menuRows)
     @Volatile
     private var connection: DBusConnection? = null
@@ -126,14 +126,14 @@ class StatusNotifierTray(
     }
 
     /**
-     * Exports the item and registers it with the host's watcher (blocking — call off the EDT).
+     * Exports the item and registers it with the host's watcher (blocking - call off the EDT).
      * `false` when the bus is missing, the static bus name is taken (another instance) or no
-     * watcher answers — the caller then falls back to the AWT tray ([TraySetup]).
+     * watcher answers - the caller then falls back to the AWT tray ([TraySetup]).
      */
     fun start(): Boolean {
         if (connection != null) return true
         val conn = runCatching { DBusConnectionBuilder.forSessionBus().build() }.getOrElse {
-            log.warning("SNI: no session bus — no tray (${it::class.simpleName})")
+            log.warning("SNI: no session bus - no tray (${it::class.simpleName})")
             return false
         }
         return try {
@@ -157,7 +157,7 @@ class StatusNotifierTray(
      * extension races name-owner discovery with the first menu layout: when the owner is only found
      * AFTERWARD, it re-fetches the layout but never re-runs the menu attach (its `ready-changed`
      * signal is dropped), so the right-click menu stays empty. A delayed `Menu` announcement makes
-     * the extension rebuild the menu client — by then the name owner is known for good, the attach
+     * the extension rebuild the menu client - by then the name owner is known for good, the attach
      * runs, and the menu opens (live-verified 2026-10-12).
      */
     fun announceMenu() {
@@ -182,8 +182,8 @@ class StatusNotifierTray(
     }
 
     /**
-     * The live menu update (the settings changed — the shortcut list or its order): replaces the
-     * exported [dbMenu]'s rows and announces the new layout with the `LayoutUpdated` signal — the
+     * The live menu update (the settings changed - the shortcut list or its order): replaces the
+     * exported [dbMenu]'s rows and announces the new layout with the `LayoutUpdated` signal - the
      * host re-fetches `GetLayout` right away when its menu is open, and on the next open otherwise.
      * A no-op when the visible menu is unchanged or the registration never happened (the first
      * `GetLayout` then already serves the new rows).
@@ -219,15 +219,15 @@ class StatusNotifierTray(
 
         /**
          * Whether a StatusNotifierItem host is running on the session bus (blocking, one short D-Bus
-         * call). Inside a Flatpak sandbox the watcher name is NOT probeable — xdg-dbusproxy filters
-         * every bus name the manifest does not grant — so the manifest's
+         * call). Inside a Flatpak sandbox the watcher name is NOT probeable - xdg-dbusproxy filters
+         * every bus name the manifest does not grant - so the manifest's
          * `--talk-name=org.kde.StatusNotifierWatcher` is trusted instead: a host without a watcher
          * then fails the [start] registration, and the caller falls back to the AWT tray.
          */
         fun hostAvailable(): Boolean =
             hostAvailable(System.getenv("DBUS_SESSION_BUS_ADDRESS"), System.getenv("FLATPACK_ID")) { probeWatcher() }
 
-        /** The [hostAvailable] decision from its two inputs (pure — the tests pin it). */
+        /** The [hostAvailable] decision from its two inputs (pure - the tests pin it). */
         internal fun hostAvailable(dbusAddress: String?, flatpakId: String?, probe: () -> Boolean): Boolean =
             if (isFlatpakSandbox(dbusAddress, flatpakId)) true else probe()
 
@@ -265,7 +265,7 @@ internal fun BufferedImage.toIconPixmap(): IconPixmap {
 private const val SNI_IFACE = "org.kde.StatusNotifierItem"
 private const val PROPERTIES_IFACE = "org.freedesktop.DBus.Properties"
 private const val PROPERTIES_CHANGED = "PropertiesChanged"
-/** The `com.canonical.dbusmenu` layout-change signal (the live menu update — [updateMenuRows]). */
+/** The `com.canonical.dbusmenu` layout-change signal (the live menu update - [updateMenuRows]). */
 private const val LAYOUT_UPDATED = "LayoutUpdated"
 private const val SNI_WATCHER_IFACE = "org.kde.StatusNotifierWatcher"
 private const val SNI_WATCHER_BUS = "org.kde.StatusNotifierWatcher"
@@ -276,7 +276,7 @@ private const val DBUS_BUS = "org.freedesktop.DBus"
 private const val DBUS_PATH = "/org/freedesktop/DBus"
 
 /**
- * The SNI item's bus name: STATIC, not the spec's `org.kde.StatusNotifierItem-<pid>-<n>` — the
+ * The SNI item's bus name: STATIC, not the spec's `org.kde.StatusNotifierItem-<pid>-<n>` - the
  * Flatpak sandbox's D-Bus proxy can only be granted static names (`--own-name`), and a dynamic
  * pid-based name would keep the tray dead inside the sandbox. A second app instance then finds the
  * name taken: its registration fails and it falls back to the AWT tray. Pinned by FlatpakPinTest.

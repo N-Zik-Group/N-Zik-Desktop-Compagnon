@@ -147,7 +147,7 @@ class RemotePlayerRepositoryTest {
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { repository.libraryChanged.collect { kinds += it } }
         deliver(snapshot(3))
         runCurrent()
-        // A duplicated delta (revision ≤ last): rejected by the revision rules — no reload
+        // A duplicated delta (revision ≤ last): rejected by the revision rules - no reload
         deliver(LibraryChangedMessage(3, 3_000, kind = "songs"))
         runCurrent()
         assertEquals(emptyList<String>(), kinds, "a rejected delta moved no state")

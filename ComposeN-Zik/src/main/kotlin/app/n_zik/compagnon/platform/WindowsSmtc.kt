@@ -16,7 +16,7 @@ import java.util.logging.Level
 import java.util.logging.Logger
 
 /**
- * What the Windows « Now Playing » panel (SMTC) shows: the pure projection of the MPRIS snapshot —
+ * What the Windows « Now Playing » panel (SMTC) shows: the pure projection of the MPRIS snapshot -
  * the same mapping of the phone's state (AD-1), so the two OS surfaces never disagree. No session →
  * the controls are disabled (the panel drops the entry); a live session → the status, the title /
  * artist and the transport gates.
@@ -31,14 +31,14 @@ data class SmtcView(
     val canPause: Boolean,
     val canNext: Boolean,
     val canPrevious: Boolean,
-    /** The progress bar: the position, the duration (`null` = unknown — no bar), seekable or not, the rate. */
+    /** The progress bar: the position, the duration (`null` = unknown - no bar), seekable or not, the rate. */
     val positionMs: Long = 0L,
     val durationMs: Long? = null,
     val canSeek: Boolean = false,
     val rate: Double = 1.0,
 )
 
-/** The [SmtcView] of an MPRIS [snapshot] at [positionMs] — `Stopped` (no session) disables the controls. */
+/** The [SmtcView] of an MPRIS [snapshot] at [positionMs] - `Stopped` (no session) disables the controls. */
 fun smtcView(snapshot: MprisSnapshot, positionMs: Long = 0L): SmtcView {
     val live = snapshot.playbackStatus != STOPPED
     return SmtcView(
@@ -78,7 +78,7 @@ internal enum class SmtcButton(val code: Int) {
 }
 
 /**
- * The Windows « Now Playing » panel (System Media Transport Controls — the media flyout of the
+ * The Windows « Now Playing » panel (System Media Transport Controls - the media flyout of the
  * volume / action center and the lock screen, like Spotify's): WinRT through raw vtables over JNA,
  * the same house pattern as [WindowsThumbBar] (no IDispatch, no projection library).
  *
@@ -88,20 +88,20 @@ internal enum class SmtcButton(val code: Int) {
  * `IInspectable` (6 slots), so the first own method is slot 6.
  *
  * Owned by [WindowsThumbBar] (one Windows media platform, one window): [setup] runs on the EDT
- * right after the taskbar setup (COM already initialized there — STA), every [show] / [setThumbnail]
+ * right after the taskbar setup (COM already initialized there - STA), every [show] / [setThumbnail]
  * on the EDT too. The ButtonPressed handler is a hand-built COM object (vtable of JNA callbacks,
- * **strongly referenced** for the app's lifetime — a GC'd trampoline would crash on the next press);
+ * **strongly referenced** for the app's lifetime - a GC'd trampoline would crash on the next press);
  * it fires on a WinRT worker thread and only forwards through [onButton] (thread-safe). A native
  * failure turns the panel off for the process, never the app (the no-crash constraint).
  */
 internal class WindowsSmtc(
     private val log: Logger,
     private val onButton: (SmtcButton) -> Unit,
-    /** A seek on the panel's progress bar, in ms (a WinRT worker thread — thread-safe forward only). */
+    /** A seek on the panel's progress bar, in ms (a WinRT worker thread - thread-safe forward only). */
     private val onSeek: (Long) -> Unit,
 ) {
     private var smtc: Pointer? = null
-    // The progress bar (`ISystemMediaTransportControls2` + a timeline object) — `null` when this
+    // The progress bar (`ISystemMediaTransportControls2` + a timeline object) - `null` when this
     // Windows build lacks them: the panel then simply shows no bar
     private var smtc2: Pointer? = null
     private var timeline: Pointer? = null
@@ -113,7 +113,7 @@ internal class WindowsSmtc(
     // The last view applied (or pending until the setup): re-applied right after the setup
     private var lastView: SmtcView? = null
 
-    // The handler COM object — every piece kept for the app's lifetime (see the class KDoc)
+    // The handler COM object - every piece kept for the app's lifetime (see the class KDoc)
     // (one entry per registered handler: the buttons, the progress-bar seek)
     private val handlers = mutableListOf<Any>()
 
@@ -143,21 +143,21 @@ internal class WindowsSmtc(
 
             val token = Memory(8)
             val addHr = vcall(smtcPtr, SLOT_SMTC_ADD_BUTTON_PRESSED, buildHandler(IID_BUTTON_PRESSED_HANDLER, ::onButtonPressed), token)
-            if (addHr != S_OK) log.warning("SMTC: ButtonPressed registration failed (0x${Integer.toHexString(addHr)}) — the panel shows, its buttons do nothing")
+            if (addHr != S_OK) log.warning("SMTC: ButtonPressed registration failed (0x${Integer.toHexString(addHr)}) - the panel shows, its buttons do nothing")
             setupTimeline(smtcPtr)
 
             smtc = smtcPtr
             updater = updaterPtr
             music = musicRef.value
             streamStatics = activationFactory(CLASS_STREAM_REFERENCE, IID_STREAM_REFERENCE_STATICS)
-            if (streamStatics == null) log.warning("SMTC: no RandomAccessStreamReference factory — the panel shows no artwork")
+            if (streamStatics == null) log.warning("SMTC: no RandomAccessStreamReference factory - the panel shows no artwork")
             log.info("SMTC: Now Playing panel bound to the window")
             lastView?.let { apply(it) }
             return true
         } catch (t: Throwable) {
             failed = true
             smtc = null
-            log.log(Level.WARNING, "SMTC: setup failed permanently — the Now Playing panel stays off", t)
+            log.log(Level.WARNING, "SMTC: setup failed permanently - the Now Playing panel stays off", t)
             return false
         }
     }
@@ -167,14 +167,14 @@ internal class WindowsSmtc(
         guarded("timeline setup") {
             val smtc2Ref = PointerByReference()
             if (vcall(smtcPtr, SLOT_QUERY_INTERFACE, guid(IID_SMTC2), smtc2Ref) != S_OK || smtc2Ref.value == null) {
-                log.warning("SMTC: no ISystemMediaTransportControls2 — no progress bar")
+                log.warning("SMTC: no ISystemMediaTransportControls2 - no progress bar")
                 return@guarded
             }
             val inspectable = PointerByReference()
             var hr = E_FAIL
             withHString(CLASS_TIMELINE) { hr = CombaseApi.INSTANCE.RoActivateInstance(it, inspectable) }
             if (hr != S_OK || inspectable.value == null) {
-                log.warning("SMTC: no timeline properties object (0x${Integer.toHexString(hr)}) — no progress bar")
+                log.warning("SMTC: no timeline properties object (0x${Integer.toHexString(hr)}) - no progress bar")
                 release(smtc2Ref.value)
                 return@guarded
             }
@@ -182,13 +182,13 @@ internal class WindowsSmtc(
             val qi = vcall(inspectable.value, SLOT_QUERY_INTERFACE, guid(IID_TIMELINE), timelineRef)
             release(inspectable.value)
             if (qi != S_OK || timelineRef.value == null) {
-                log.warning("SMTC: no ISystemMediaTransportControlsTimelineProperties — no progress bar")
+                log.warning("SMTC: no ISystemMediaTransportControlsTimelineProperties - no progress bar")
                 release(smtc2Ref.value)
                 return@guarded
             }
             val token = Memory(8)
             val addHr = vcall(smtc2Ref.value, SLOT_SMTC2_ADD_POSITION_CHANGE_REQUESTED, buildHandler(IID_POSITION_CHANGE_HANDLER, ::onPositionChangeRequested), token)
-            if (addHr != S_OK) log.warning("SMTC: PlaybackPositionChangeRequested registration failed (0x${Integer.toHexString(addHr)}) — the bar shows, seeking does nothing")
+            if (addHr != S_OK) log.warning("SMTC: PlaybackPositionChangeRequested registration failed (0x${Integer.toHexString(addHr)}) - the bar shows, seeking does nothing")
             smtc2 = smtc2Ref.value
             timeline = timelineRef.value
             log.info("SMTC: progress bar enabled")
@@ -289,7 +289,7 @@ internal class WindowsSmtc(
 
     private fun fail(why: String): Boolean {
         failed = true
-        log.warning("SMTC: $why — the Now Playing panel stays off")
+        log.warning("SMTC: $why - the Now Playing panel stays off")
         return false
     }
 
@@ -418,12 +418,12 @@ internal class WindowsSmtc(
 
         fun Boolean.toWinRt(): Int = if (this) 1 else 0
 
-        /** A native REFIID: the GUID structure written in its in-memory (little-endian) layout —
+        /** A native REFIID: the GUID structure written in its in-memory (little-endian) layout -
          *  `Guid.GUID.toByteArray()` is the big-endian TEXT order, which COM rejects (E_NOINTERFACE,
          *  live-observed 2026-10-12). The structure stays alive through the returned pointer's call. */
         fun guid(value: String): Pointer = Guid.GUID.fromString(value).apply { write() }.pointer
 
-        /** The in-memory bytes of a GUID — what an incoming REFIID is compared against. */
+        /** The in-memory bytes of a GUID - what an incoming REFIID is compared against. */
         fun guidBytes(value: String): ByteArray = guid(value).getByteArray(0, GUID_SIZE)
 
         const val POINTER_SIZE = 8

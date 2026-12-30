@@ -63,7 +63,7 @@ sealed interface LocalPlaybackNotice {
  * Alignment on the WS state: pause / resume, rate, and a `seek` to the extrapolated position when the
  * phone's position jumped (a seek) or the local player drifted more than [driftToleranceMs].
  *
- * Failures (contract §8.1–§8.4): the URL is re-forged only after `403 AUDIO_URL_EXPIRED`; one new URL on
+ * Failures (contract §8.1-§8.4): the URL is re-forged only after `403 AUDIO_URL_EXPIRED`; one new URL on
  * `403 AUDIO_URL_INVALID`, then a failure; `404` / `502` fail at once, without loop; an audio
  * `401 DEVICE_REVOKED` revokes through [RevocationPolicy.revokeNow] unless the kick window holds (§8.4).
  * A failed track is not retried until the track, the output or the session changes.
@@ -73,7 +73,7 @@ sealed interface LocalPlaybackNotice {
  * dispatcher ([NzikDispatchers.DATA]): the single playback thread never blocks on disk.
  *
  * Teardown: [close] stops only the tracked work (the actor, the collectors, the tick, the download).
- * The untracked fire-and-forget jobs (forge, probe, revocation) survive [close] by design — the scope
+ * The untracked fire-and-forget jobs (forge, probe, revocation) survive [close] by design - the scope
  * is never cancelled, so an in-flight confirmation (e.g. a `401` revocation wait) runs to completion.
  */
 class LocalPlayback(

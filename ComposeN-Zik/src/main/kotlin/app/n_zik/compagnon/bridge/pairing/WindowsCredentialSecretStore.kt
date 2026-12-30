@@ -17,7 +17,7 @@ import java.util.logging.Logger
  */
 class WindowsCredentialSecretStore(private val target: String) : SecretStore {
 
-    /** The credential target name (the per-channel secret name — pinned by the tests). */
+    /** The credential target name (the per-channel secret name - pinned by the tests). */
     internal val targetName: String get() = target
 
     private val log = Logger.getLogger("WindowsCredentialSecretStore")

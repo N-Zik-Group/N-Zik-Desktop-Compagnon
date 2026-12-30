@@ -51,7 +51,7 @@ data class PlayerState(
     }
 
     /**
-     * The duration the phone's player reports for the current track (contract 1.5) — the source of the progress bar
+     * The duration the phone's player reports for the current track (contract 1.5) - the source of the progress bar
      * and the time labels, like the phone's own bar: `null` while the player does not know it yet (the phone shows
      * `--:--`). A ≤ 1.4 phone never reports it: the track's metadata duration stands in (pre-1.5 behaviour).
      */

@@ -124,7 +124,7 @@ private val UpgradeRefusal = createClientPlugin("UpgradeRefusal") {
 private const val MAX_ERROR_BODY_BYTES = 64L * 1_024
 
 /**
- * The WebSocket session of contract §6–§7: Bearer in the upgrade header, text frames, a `ping` every
+ * The WebSocket session of contract §6-§7: Bearer in the upgrade header, text frames, a `ping` every
  * 15 s on a monotonic clock feeding [clock], close codes and upgrade refusals classified per §6.4,
  * reconnection with backoff after a transient loss only.
  *

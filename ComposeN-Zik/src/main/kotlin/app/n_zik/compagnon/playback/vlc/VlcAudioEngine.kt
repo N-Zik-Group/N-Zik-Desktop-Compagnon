@@ -46,7 +46,7 @@ interface AudioEngine {
     fun seek(positionMs: Long)
     fun setRate(rate: Float)
 
-    /** 0–100. */
+    /** 0-100. */
     fun setVolume(percent: Int)
     fun stop()
 

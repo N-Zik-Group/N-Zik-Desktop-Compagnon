@@ -9,12 +9,12 @@ import org.jetbrains.compose.resources.StringResource
  * The phone's UI settings seen by the PC (contract §10.5, since 1.10.0, feature `ui.settings`),
  * read from `GET /ui/settings`. The PC consumes only [topN] (the Top chip's effective cap): every
  * other field stays at its default, which is the phone's own default (the parity audit verified them
- * one by one) — the phone's appearance is the phone's own UI, the PC renders on its coded defaults.
+ * one by one) - the phone's appearance is the phone's own UI, the PC renders on its coded defaults.
  * A phone without the feature (or a failed read) keeps the PC on those defaults.
  * Enum values are the phone's enum names; the typed accessors map an unknown name to the default.
  * Since the "remove UI sync" spec the model no longer carries the wire's `playerBackgroundColors`,
  * `blurDarkenFactor`, `bottomGradient`, `maxTopPlaylistItems`, `menuStyle`, `disableScrollingText`
- * and `navigationBarPosition` — the phone still serves them, they are ignored at decode, and they
+ * and `navigationBarPosition` - the phone still serves them, they are ignored at decode, and they
  * are re-added in phase 2.
  */
 @Serializable
@@ -66,7 +66,7 @@ data class UiSettings(
 
     /**
      * The PC's effective settings of a wire read (spec `spec-remove-ui-sync`): only [topN] is
-     * consumed — a `null` (the phone's unlimited) stays `null`; every other field is reset to its
+     * consumed - a `null` (the phone's unlimited) stays `null`; every other field is reset to its
      * (the phone's) default, so the wire's appearance never reaches the PC's UI.
      */
     fun toPcEffective(): UiSettings = UiSettings(topN = topN)

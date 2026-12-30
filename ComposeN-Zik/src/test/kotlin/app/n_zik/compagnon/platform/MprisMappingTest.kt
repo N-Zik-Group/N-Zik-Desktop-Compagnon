@@ -72,7 +72,7 @@ class MprisMappingTest {
         assertEquals(PLAYING, snapshot.playbackStatus)
         assertTrue(snapshot.canGoNext)
         assertTrue(snapshot.canGoPrevious)
-        // MPRIS v2.2: `CanPlay` is a property of the current track, not of the state — open while
+        // MPRIS v2.2: `CanPlay` is a property of the current track, not of the state - open while
         // playing too (GNOME 51's media area filters its players on `CanPlay`).
         assertTrue(snapshot.canPlay)
         assertTrue(snapshot.canPause)
@@ -84,7 +84,7 @@ class MprisMappingTest {
         val snapshot = mprisSnapshot(stateOf(track(), isPlaying = false), ConnectionState.Live, playbackFeatures, null)
         assertEquals(PAUSED, snapshot.playbackStatus)
         assertTrue(snapshot.canPlay)
-        // MPRIS v2.2: `CanPause` is independent of the paused/playing state — open while playing too.
+        // MPRIS v2.2: `CanPause` is independent of the paused/playing state - open while playing too.
         assertTrue(snapshot.canPause)
         assertTrue(snapshot.canControl)
     }
@@ -117,7 +117,7 @@ class MprisMappingTest {
         val metadata = snapshot.metadata
         assertEquals("t42", metadata?.trackId)
         assertEquals("Song", metadata?.title)
-        // The phone's `artists` string verbatim, single-element (no parsing — AD-1)
+        // The phone's `artists` string verbatim, single-element (no parsing - AD-1)
         assertEquals(listOf("N-Zik"), metadata?.artist)
         // 20 000 ms → 20 000 000 µs
         assertEquals(20_000_000L, metadata?.lengthUs)
@@ -203,7 +203,7 @@ class MprisMappingTest {
     fun `the wire map carries the frozen entries, the xesam artist as an as array`() {
         val map = MprisMetadata(trackId = "t42", title = "Song", artist = listOf("N-Zik"), lengthUs = 20_000_000L, artUrl = "file:///art.png").toDBusMap()
         assertEquals(5, map.size)
-        // An object path (`o`), as MPRIS requires — KDE's seek (`SetPosition`) matches it
+        // An object path (`o`), as MPRIS requires - KDE's seek (`SetPosition`) matches it
         val trackId = map[MprisMetadata.TRACK_ID]
         assertEquals("o", trackId?.sig)
         assertEquals(mprisTrackPath("t42"), (trackId?.value as DBusPath).path)
@@ -238,7 +238,7 @@ class MprisMappingTest {
     @Test
     fun `the hex encodings are unsigned two digits per byte`() {
         // UTF-8 bytes ≥ 0x80 (any non-ASCII track id): a signed Byte sign-extends through the
-        // Formatter (é would render ffffffffc3 ffffffffa9) — the documented two-digits-per-byte
+        // Formatter (é would render ffffffffc3 ffffffffa9) - the documented two-digits-per-byte
 
         // form is unsigned. é = UTF-8 c3 a9. The same encoding serves the MPRIS object path AND
         // the per-track artwork file name.
@@ -267,7 +267,7 @@ class MprisMappingTest {
 
     @Test
     fun `the artwork is center-cropped to a square`() {
-        // the phone sends covers as-is (portrait/wide) — the desktops' Now Playing tile is square
+        // the phone sends covers as-is (portrait/wide) - the desktops' Now Playing tile is square
         val cropped = squareCrop(BufferedImage(200, 100, BufferedImage.TYPE_INT_ARGB))
         assertEquals(100, cropped.width)
         assertEquals(100, cropped.height)
@@ -285,7 +285,7 @@ class MprisMappingTest {
     @Test
     fun `the artwork fallback resource decodes to a square image`() {
         // the notification's fallback tile is the app's own ic_launcher_box, read outside composition
-        // (the MPRIS setup has no graphics context — Res.readBytes is plain classpath bytes)
+        // (the MPRIS setup has no graphics context - Res.readBytes is plain classpath bytes)
         val bytes = runBlocking { Res.readBytes("drawable/ic_launcher_box.png") }
         val image = ImageIO.read(ByteArrayInputStream(bytes)) as? BufferedImage
             ?: fail("the fallback resource is not a decodable image")
@@ -294,7 +294,7 @@ class MprisMappingTest {
 
     @Test
     fun `the artwork file name is unique per track`() {
-        // the desktops cache the notification artwork by its `file://` URI — a fixed file name
+        // the desktops cache the notification artwork by its `file://` URI - a fixed file name
         // would keep showing the first track's image (live-verified 2026-10-12)
         assertEquals("mpris-artwork-7431.png", artworkFileName("t1"))
         assertEquals("mpris-artwork-7432.png", artworkFileName("t2"))

@@ -46,7 +46,7 @@ enum class TrayBackend { Awt, StatusNotifier, None }
 /**
  * The platform's tray, decided once per process: on Linux the StatusNotifierItem host comes first
  * (it works on Wayland too, and draws a proper item on KDE / GNOME-AppIndicator), AWT's XEmbed tray
- * is the fallback (X11 without a host); elsewhere AWT's `SystemTray`. The decision is logged — the
+ * is the fallback (X11 without a host); elsewhere AWT's `SystemTray`. The decision is logged - the
  * tray's absence in the field is otherwise invisible (a sandboxed probe, a missing host, a
  * headless session all look the same from the user side).
  */
@@ -75,18 +75,18 @@ internal fun isSystemTraySupported(): Boolean = trayBackend != TrayBackend.None
  * middle section; [TrayActions] stays the extension point for contract actions.
  */
 interface TrayAction {
-    /** The menu entry's title (a `the English localization catalogs` id — the house strings rule). */
+    /** The menu entry's title (a `the English localization catalogs` id - the house strings rule). */
     val titleId: org.jetbrains.compose.resources.StringResource
 
     fun onClick()
 }
 
-/** The tray menu's extensible contract actions — none today. */
+/** The tray menu's extensible contract actions - none today. */
 val TrayActions: List<TrayAction> = emptyList()
 
 /**
  * The window's close-button (X) decision (frozen spec): « minimize to tray » only exists where a tray
- * exists — without one closing the window quits the app instead (the setting itself is hidden there,
+ * exists - without one closing the window quits the app instead (the setting itself is hidden there,
  * see the general settings screen).
  */
 fun shouldMinimizeOnClose(behavior: CloseBehavior, traySupported: Boolean): Boolean =
@@ -94,7 +94,7 @@ fun shouldMinimizeOnClose(behavior: CloseBehavior, traySupported: Boolean): Bool
 
 /**
  * The app's system tray: a left click re-shows and focuses the window, a right click opens the
- * app-styled menu ([TrayMenuWindow]) — « Open » / the active app shortcuts (the phone's launcher
+ * app-styled menu ([TrayMenuWindow]) - « Open » / the active app shortcuts (the phone's launcher
  * shortcuts, configured in the general settings) / « Quit ». Lives at the APPLICATION level (not
  * window content). Where the platform has no tray nothing is created: the close decision then falls
  * back to quitting through [shouldMinimizeOnClose].
@@ -109,11 +109,11 @@ fun ApplicationScope.TraySetup(
     if (backend == TrayBackend.None) return
 
     val title = stringResource(Res.string.tray_tooltip)
-    // The tray shows the app icon the player screen uses (`ic_launcher_monochrome` — the "material"
+    // The tray shows the app icon the player screen uses (`ic_launcher_monochrome` - the "material"
     // look): the tray icon AND the tray menu's « Open » row (a full-color logo would stand out
 
     // against the monochrome menu icons). The full-color in-app tile (`app_icon`) is the WINDOWS
-    // taskbar's icon instead: the dconf-based tint is Linux-only (there is no dconf on Windows —
+    // taskbar's icon instead: the dconf-based tint is Linux-only (there is no dconf on Windows -
 
     // the white monochrome glyph would be invisible on a light taskbar), so Windows keeps the
     // full-color untinted glyph (no regression to the AWT path). `ic_launcher` (the full-color
@@ -132,7 +132,7 @@ fun ApplicationScope.TraySetup(
     val model = key(appliedLanguage) {
         TrayMenuModel(
             title = title,
-            // Stable ids (the native DBusMenu's host recycles its items by id — TrayMenuEntry)
+            // Stable ids (the native DBusMenu's host recycles its items by id - TrayMenuEntry)
             top = listOf(TrayMenuEntry(TRAY_MENU_ID_OPEN, stringResource(Res.string.tray_open), Res.drawable.ic_launcher_monochrome, onClick = windowController::showAndFocus)) +
                 TrayActions.mapIndexed { index, action -> TrayMenuEntry(TRAY_MENU_ID_TOP_ACTION_BASE + index, stringResource(action.titleId), null, onClick = action::onClick) },
             shortcuts = shortcuts.map { shortcut ->
@@ -147,7 +147,7 @@ fun ApplicationScope.TraySetup(
     }
 
     // The session's monochrome tint ([menuIconTint]): resolved once before the UI exists
-    // ([primeMenuTint] from `main()`) — the composition itself never touches the disk. Linux-only
+    // ([primeMenuTint] from `main()`) - the composition itself never touches the disk. Linux-only
 
     // by construction (see [primeMenuTint]).
     val menuTint = menuIconTint()
@@ -163,7 +163,7 @@ fun ApplicationScope.TraySetup(
         )
         TrayBackend.StatusNotifier -> {
             // The native DBusMenu's icons: each distinct row icon rendered once as a tinted
-            // `icon-data` (a PNG in memory — the host draws it without any icon theme). Linux-only
+            // `icon-data` (a PNG in memory - the host draws it without any icon theme). Linux-only
 
             // work: the AWT backend never consumes the PNGs, so they are not rendered there
             val iconData = rememberIconData((model.top + model.shortcuts + model.bottom).mapNotNull { it.icon }.distinct(), menuTint)
@@ -171,7 +171,7 @@ fun ApplicationScope.TraySetup(
             // The SNI registration can still fail at runtime (no watcher on the host side, or the
             // static bus name taken by another instance): the AWT tray then takes over where the
 
-            // platform supports it (X11 — never on a Wayland-only session).
+            // platform supports it (X11 - never on a Wayland-only session).
             var sniUnavailable by remember { mutableStateOf(false) }
             StatusNotifierItem(
                 iconPainter,
@@ -181,7 +181,7 @@ fun ApplicationScope.TraySetup(
                 onMenu = openMenu,
                 menuRows = menuRows,
                 onUnavailable = {
-                    Logger.getLogger("TraySetup").info("Tray: the SNI registration failed — the AWT tray takes over (if supported)")
+                    Logger.getLogger("TraySetup").info("Tray: the SNI registration failed - the AWT tray takes over (if supported)")
                     SwingUtilities.invokeLater { sniUnavailable = true }
                 },
             )
@@ -197,8 +197,8 @@ fun ApplicationScope.TraySetup(
 
 /** The tray icon image: the app icon rendered at [px] * [TRAY_ICON_PADDING_SCALE], centered (the trays
  * scale it to their own size; the icon is full-bleed, so the margin keeps it from looking oversized
- * next to the other panel icons — live feedback 2026-10-12), tinted [tint] when non-null (the
- * panel's text color — the tray draws the pixmap as-is, see [menuIconTint]; null = the untinted
+ * next to the other panel icons - live feedback 2026-10-12), tinted [tint] when non-null (the
+ * panel's text color - the tray draws the pixmap as-is, see [menuIconTint]; null = the untinted
  * full-color icon, the Windows taskbar). */
 private fun Painter.trayImage(px: Int, tint: Color?): BufferedImage {
     val size = (px * TRAY_ICON_PADDING_SCALE).roundToInt()
@@ -219,7 +219,7 @@ internal fun padTrayImage(icon: Image, px: Int): BufferedImage =
 
 /**
  * AWT's tray icon WITHOUT a native popup menu: the right click opens the app's own menu. The popup
- * trigger is the release on Windows and the press on X11 — both are listened to, the first one wins.
+ * trigger is the release on Windows and the press on X11 - both are listened to, the first one wins.
  */
 @Composable
 private fun AwtTray(iconPainter: Painter, tint: Color?, title: String, onActivate: () -> Unit, onMenu: (TrayAnchor) -> Unit) {
@@ -271,7 +271,7 @@ private fun StatusNotifierItem(iconPainter: Painter, tint: Color, title: String,
             // The GNOME AppIndicator extension races the menu proxy's name-owner discovery with the
             // first GetLayout: when the owner is found afterward, it re-fetches the layout but drops
 
-            // the `ready-changed` that would run the attach — the right-click menu stays empty. The
+            // the `ready-changed` that would run the attach - the right-click menu stays empty. The
             // delayed Menu announcement makes it rebuild the menu client on solid name-owner state
 
             // (live-verified 2026-10-12; StatusNotifierTray.announceMenu documents the rest).
@@ -283,13 +283,13 @@ private fun StatusNotifierItem(iconPainter: Painter, tint: Color, title: String,
             scope.launch { newItem.stop() }
         }
     }
-    // The settings changed (the shortcut list or its order) — the native menu follows live: the
+    // The settings changed (the shortcut list or its order) - the native menu follows live: the
     // LayoutUpdated signal makes the host re-fetch the layout (right away when it is open, on the
 
     // next open otherwise). The first run is a no-op: the rows equal the constructor's, and
     // DBusMenu.updateRows guards the signal on the visible content.
 
-    // The `LayoutUpdated` signal is a D-Bus call — off the EDT, as every other call of the tray
+    // The `LayoutUpdated` signal is a D-Bus call - off the EDT, as every other call of the tray
     // (the LaunchedEffect body runs on the composition thread)
     LaunchedEffect(menuRows) {
         val tray = item ?: return@LaunchedEffect
@@ -302,7 +302,7 @@ private var menuTintValue: Color = Color.WHITE
 
 /**
  * Resolves the tray/menu icon tint before the UI exists (called from `Main.main()` on the startup
- * thread — the run's one small synchronous read: the composition itself never touches the disk).
+ * thread - the run's one small synchronous read: the composition itself never touches the disk).
  * Linux-only: there is no dconf on Windows, and its AWT taskbar keeps the full-color untinted app
  * icon (the `TraySetup` composable decides the icon per backend).
  */
@@ -314,13 +314,13 @@ internal fun primeMenuTint() {
 /**
  * The tray icon's (the SNI `IconPixmap`) and the native menu rows' icons' (the DBusMenu
  * `icon-data`) monochrome tint, as resolved by [primeMenuTint] (the white default until it runs).
- * The shell draws both AS-IS (no icon theme, no host tint — a themed symbolic `IconName` would
+ * The shell draws both AS-IS (no icon theme, no host tint - a themed symbolic `IconName` would
  * adapt on its own, but the host-side shell cannot see a flatpak app's `/app`, so a custom icon
  * file never resolves from the sandbox), so the icons must match the menu/panel's text color. The
- * session's `org.gnome.desktop.interface` `color-scheme` setting decides — read from the HOST's
+ * session's `org.gnome.desktop.interface` `color-scheme` setting decides - read from the HOST's
  * dconf user DB ([HostDconf]) because every probe from inside the sandbox (gsettings, the dconf
  * daemon's D-Bus API, the DConf/Settings portals) answers the schema defaults, not the host's
- * value — `prefer-light` → dark icons on the light menu/panel, anything else (dark, the default,
+ * value - `prefer-light` → dark icons on the light menu/panel, anything else (dark, the default,
  * no value, a failed read) → white, the color of the dark menus/panels this targets.
  */
 internal fun menuIconTint(): Color = menuTintValue
@@ -331,7 +331,7 @@ internal fun menuIconTintFor(colorScheme: String?): Color =
 
 /**
  * The menu rows' icon data for the native DBusMenu: each distinct [icons] resource rendered once as
- * a [tint]-tinted PNG and cached for the run ([iconPng] is the `icon-data` property's bytes — the
+ * a [tint]-tinted PNG and cached for the run ([iconPng] is the `icon-data` property's bytes - the
  * host draws it without any icon theme). A failed render leaves the row text-only (the host then
  * shows no icon).
  */
@@ -350,15 +350,15 @@ private fun rememberIconData(icons: List<DrawableResource>, tint: Color): Map<Dr
     return cache
 }
 
-/** [painter] rendered as a [tint]-tinted PNG — the tray menu's `icon-data` ([MENU_ICON_PX]: the
- * shell's menus show ~16–24 px icons, so 48 px stays crisp at 200 % scaling). The row icons get
- * the SAME margin as the tray icon ([TRAY_ICON_PADDING_SCALE] — full-bleed glyphs look oversized
+/** [painter] rendered as a [tint]-tinted PNG - the tray menu's `icon-data` ([MENU_ICON_PX]: the
+ * shell's menus show ~16-24 px icons, so 48 px stays crisp at 200 % scaling). The row icons get
+ * the SAME margin as the tray icon ([TRAY_ICON_PADDING_SCALE] - full-bleed glyphs look oversized
  * next to the menu text, the way Discord insets its tray icons). */
 private fun iconPng(painter: Painter, tint: Color): ByteArray {
-    // `toAwtImage` returns a Compose `PainterImage` — an AWT `Image` that is NOT a `RenderedImage`
+    // `toAwtImage` returns a Compose `PainterImage` - an AWT `Image` that is NOT a `RenderedImage`
     // (Compose 1.13.0-alpha01): `ImageIO` needs a `RenderedImage`, so encode through a
 
-    // `BufferedImage` canvas (the tray icon's own path — [padTrayImage])
+    // `BufferedImage` canvas (the tray icon's own path - [padTrayImage])
     val size = (MENU_ICON_PX * TRAY_ICON_PADDING_SCALE).roundToInt()
     val icon = painter.toAwtImage(Density(1f), LayoutDirection.Ltr, Size(size.toFloat(), size.toFloat()))
     val canvas = padTrayImage(icon, MENU_ICON_PX)
@@ -368,13 +368,13 @@ private fun iconPng(painter: Painter, tint: Color): ByteArray {
 
 /**
  * Tints [image] with [tint] pixel by pixel, preserving each pixel's alpha (a pixel-by-pixel replace
- * — an AWT composite like `SrcAtop` would blend the edge pixels instead of replacing them) — the
+ * - an AWT composite like `SrcAtop` would blend the edge pixels instead of replacing them) - the
  * tray icon and the native menu's row icons are monochrome glyphs (the host draws them as-is, so
- * the tint is baked into the pixmap/PNG — see [menuIconTint]).
+ * the tint is baked into the pixmap/PNG - see [menuIconTint]).
  */
 internal fun tintImage(image: BufferedImage, tint: Color) {
     // the tint's own alpha byte (Color.getRGB carries it as 0xFF) must not ride into the pixels'
-    // alpha — mask it, keep each pixel's own
+    // alpha - mask it, keep each pixel's own
     val rgb = tint.rgb and 0x00FFFFFF
     for (y in 0 until image.height) {
         for (x in 0 until image.width) {
@@ -390,11 +390,11 @@ private const val TRAY_ICON_PX = 64
 /** The icon's scale within its canvas: the margin around a full-bleed icon (the panels are not full-bleed). */
 private const val TRAY_ICON_PADDING_SCALE = 0.8f
 
-/** How long after the SNI registration the `Menu` property is re-announced (the GNOME extension's menu-client rebuild — the app's own registration + the host's indicator setup fit well inside). */
+/** How long after the SNI registration the `Menu` property is re-announced (the GNOME extension's menu-client rebuild - the app's own registration + the host's indicator setup fit well inside). */
 private const val MENU_ANNOUNCE_DELAY_MS = 1500L
 
 /** The menu rows' icon render size (px) for the DBusMenu's `icon-data` (see [iconPng]). */
 private const val MENU_ICON_PX = 48
 
-/** The row icons' tint on a LIGHT menu (the dark menu's is `Color.WHITE` — [menuIconTint]). */
+/** The row icons' tint on a LIGHT menu (the dark menu's is `Color.WHITE` - [menuIconTint]). */
 private const val MENU_ICON_LIGHT_TINT = 0xFF241F1F.toInt()

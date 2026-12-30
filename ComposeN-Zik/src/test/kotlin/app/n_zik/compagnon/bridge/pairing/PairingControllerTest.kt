@@ -102,7 +102,7 @@ class PairingControllerTest {
     private fun offer(requestId: String = "rid-1") =
         PairingOffer(1, requestId, "K7M2QX", listOf("192.168.1.14"), 42420, "Pixel 8")
 
-    /** Polls on the test thread until [condition] holds (real time — no virtual clock). */
+    /** Polls on the test thread until [condition] holds (real time - no virtual clock). */
     private fun waitFor(what: String, condition: () -> Boolean) {
         val deadline = System.currentTimeMillis() + 5_000
         while (System.currentTimeMillis() < deadline) {
@@ -436,7 +436,7 @@ class PairingControllerTest {
         // releases the user's manual submit and the listener's offer simultaneously while the
 
         // state is still `Unpaired` (a shared latch), so the crossing is real, not a decided
-        // order — repeated, so a single lucky interleaving cannot carry the test.
+        // order - repeated, so a single lucky interleaving cannot carry the test.
         val threads = Executors.newFixedThreadPool(2)
         val scope = CoroutineScope(SupervisorJob() + threads.asCoroutineDispatcher())
         try {
@@ -485,7 +485,7 @@ class PairingControllerTest {
                     release.await()
                     listener.onOffer!!.invoke(offer())
                     // The `updateUnpaired` race: while the operation is held in flight on
-                    // `Validating`, emit a request update through the listener's flow — a late
+                    // `Validating`, emit a request update through the listener's flow - a late
 
                     // update must never touch a state that is no longer `Unpaired`.
                     waitFor("the operation to be held on Validating") {

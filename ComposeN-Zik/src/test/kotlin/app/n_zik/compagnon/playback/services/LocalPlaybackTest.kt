@@ -216,9 +216,9 @@ class LocalPlaybackTest {
     /**
      * Waits until the engine has received [expectedCalls] play call(s) (real-time pump:
      * [runCurrent] + a real-time breath for the data-dispatcher hop, like [settle]). Unlike
-     * [settle] this is condition-based — it returns as soon as the expected count is reached,
+     * [settle] this is condition-based - it returns as soon as the expected count is reached,
      * and FAILS EXPLICITLY at the budget expiry (the missing play, not a misleading late
-     * assertion on the last call — spec `spec-arch-binary-package-release`, loop 2 G15).
+     * assertion on the last call - spec `spec-arch-binary-package-release`, loop 2 G15).
      */
     private fun TestScope.awaitPlay(expectedCalls: Int, budgetMs: Long = 300) {
         val deadline = System.currentTimeMillis() + budgetMs
@@ -227,7 +227,7 @@ class LocalPlaybackTest {
             Thread.sleep(10)
             if (System.currentTimeMillis() > deadline) {
                 // The budget is exhausted before the expected play call(s) arrive: fail the test explicitly
-                // (a late, misleading assertion on the last call would hide the missing play — spec
+                // (a late, misleading assertion on the last call would hide the missing play - spec
 
                 // `spec-arch-binary-package-release`, loop 2 G15)
                 throw AssertionFailedError("awaitPlay: expected $expectedCalls play call(s), got ${engine.playCalls().size} (calls: ${engine.calls})")

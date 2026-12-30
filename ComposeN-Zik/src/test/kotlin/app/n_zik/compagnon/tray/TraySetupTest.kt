@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test
 
 /**
  * The window's close-button (X) decision (frozen spec `spec-tray-taskbar-media-controls`, matrix rows
- * `CLOSE_MINIMIZE` / `CLOSE_QUIT`): "minimize to tray" wins only with a supported tray — on Wayland
+ * `CLOSE_MINIMIZE` / `CLOSE_QUIT`): "minimize to tray" wins only with a supported tray - on Wayland
  * the setting is hidden and the X quits the app no matter what the setting says. Plus the forward
  * tolerance of the persisted wire value (unknown / missing → the default).
  */
@@ -39,7 +39,7 @@ class TraySetupTest {
 
     @Test
     fun `the tray icon keeps a transparent margin around itself`() {
-        // the monochrome icon is full-bleed — the margin keeps it from looking oversized next to
+        // the monochrome icon is full-bleed - the margin keeps it from looking oversized next to
         // the other panel icons (live feedback 2026-10-12)
         val padded = padTrayImage(BufferedImage(30, 30, BufferedImage.TYPE_INT_RGB), 64)
         assertEquals(64, padded.width)
@@ -78,7 +78,7 @@ class TraySetupTest {
     @Test
     fun `the resolved menu tint is one of the two session colors`() {
         // [primeMenuTint] runs off the UI thread (from main()): on Linux it reads the host dconf
-        // color-scheme, on Windows it is a no-op (no dconf — the AWT taskbar keeps the full-color
+        // color-scheme, on Windows it is a no-op (no dconf - the AWT taskbar keeps the full-color
 
         // untinted app icon) and the tint stays the white default. Either way the tint is one of
         // the two session colors, never a third.

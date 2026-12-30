@@ -13,25 +13,25 @@ import org.jetbrains.compose.resources.DrawableResource
 import javax.swing.SwingUtilities
 import java.util.concurrent.atomic.AtomicLong
 
-/** The `com.canonical.dbusmenu` interface name — the tray menu the host renders itself. */
+/** The `com.canonical.dbusmenu` interface name - the tray menu the host renders itself. */
 const val DBUS_MENU_IFACE = "com.canonical.dbusmenu"
 
 /**
  * The DBusMenu's object path, on the SNI item's OWN bus name (same service, different object). This
  * is the value of the SNI `Menu` property. The GNOME AppIndicator extension gates the TRAY ICON on
- * it — its `_checkIfReady` only fires (`isReady = hasNameOwner && id && menuPath`) when `Menu` is a
+ * it - its `_checkIfReady` only fires (`isReady = hasNameOwner && id && menuPath`) when `Menu` is a
  * non-empty object path, and builds its menu client as `(busName = the SNI bus name, path = Menu)`.
  * A host that sees an empty `Menu` shows only the fallback icon and no menu.
  */
 const val DBUS_MENU_PATH = "/com/canonical/menu"
 
 /**
- * The `GetLayout` reply — the two return values of the wire tuple `(u, (ia{sv}av))`: the [revision]
+ * The `GetLayout` reply - the two return values of the wire tuple `(u, (ia{sv}av))`: the [revision]
  * counter and the tree's root [layout] node. It is a PARAMETERIZED [Tuple] on purpose: dbus-java
  * flattens a [Tuple] return into the method's return tuple, while a plain [Struct] return would be
- * wrapped as `((u(ia{sv}av)))` — the GNOME extension's GDBus proxy type-checks the reply and drops
+ * wrapped as `((u(ia{sv}av)))` - the GNOME extension's GDBus proxy type-checks the reply and drops
  * the call (journal: "a renvoyé le type « ((u(ia{sv}av))) », mais « (u(ia{sv}av)) » était attendu"),
- * leaving the menu client empty (live-verified 2026-10-12). [revision] is a wire `u` — dbus-java's
+ * leaving the menu client empty (live-verified 2026-10-12). [revision] is a wire `u` - dbus-java's
  * [UInt32] (the incoming `Event` `timestamp` is matched the same way: the host's call dispatches on
  * the exact wire signature `isvu`).
  */
@@ -58,15 +58,15 @@ class DBusMenuLayoutNode(
 ) : Struct()
 
 /**
- * The `com.canonical.dbusmenu` interface — served to the host that reads the SNI `Menu` path (GNOME's
+ * The `com.canonical.dbusmenu` interface - served to the host that reads the SNI `Menu` path (GNOME's
  * AppIndicator extension; KDE Plasma uses the same `Menu` property). Only the members the client
  * actually calls are served, matched to the extension's own `interfaces-xml/DBusMenu.xml`:
- * `GetLayout`, `GetGroupProperties`, `Event`, `AboutToShow` — plus the four read-only properties
+ * `GetLayout`, `GetGroupProperties`, `Event`, `AboutToShow` - plus the four read-only properties
  * (the client does not load them; they ride for spec conformance).
  *
  * Wire types the host expects: `GetLayout(ii,as) → (u,(ia{sv}av))`, `GetGroupProperties(ai,as) →
- * a(ia{sv})`, `Event(isvu)`, `AboutToShow(i) → b`. The method SIGNATURES must match exactly —
- * dbus-java dispatches on `(name, signature)` — so the `u` members use [UInt32].
+ * a(ia{sv})`, `Event(isvu)`, `AboutToShow(i) → b`. The method SIGNATURES must match exactly -
+ * dbus-java dispatches on `(name, signature)` - so the `u` members use [UInt32].
  */
 @DBusInterfaceName(DBUS_MENU_IFACE)
 interface DBusMenuIface : DBusInterface {
@@ -98,9 +98,9 @@ interface DBusMenuIface : DBusInterface {
 }
 
 /**
- * One row the DBusMenu serves: [id] its STABLE DBusMenu id (the host reuses its items by id — see
+ * One row the DBusMenu serves: [id] its STABLE DBusMenu id (the host reuses its items by id - see
  * [TrayMenuEntry]), [label] the item's text, [onClick] its action, [separator] a divider (no
- * label, empty action), [icon] the item's icon as `icon-data` (a PNG in memory — the host draws it
+ * label, empty action), [icon] the item's icon as `icon-data` (a PNG in memory - the host draws it
  * without any icon theme; `null` for a text-only row). The rows sit under the root (id 0) in
  * display order, keeping their own ids.
  */
@@ -109,7 +109,7 @@ data class DBusMenuRow(val id: Int, val label: String, val onClick: () -> Unit, 
 /** The stable id of the « Open » row (the first top action, always present). */
 internal const val TRAY_MENU_ID_OPEN = 1
 
-/** The stable ids of the [TrayActions] rows (the top actions after « Open » — none today). */
+/** The stable ids of the [TrayActions] rows (the top actions after « Open » - none today). */
 internal const val TRAY_MENU_ID_TOP_ACTION_BASE = 100
 
 /** The stable id of the separator before the shortcuts (present only while a shortcut is active). */
@@ -126,10 +126,10 @@ internal const val TRAY_MENU_ID_QUIT = 400
 
 /**
  * The [TrayMenuModel] as the DBusMenu's flat rows: the top actions, then the app shortcuts, then the
- * bottom actions — with the same separators as the app's styled menu ([TrayMenuWindow]). Every row
- * carries its STABLE id ([TrayMenuEntry.id] — the host's item recycling depends on it), its label
+ * bottom actions - with the same separators as the app's styled menu ([TrayMenuWindow]). Every row
+ * carries its STABLE id ([TrayMenuEntry.id] - the host's item recycling depends on it), its label
  * the host-facing one ([nativeRow]) and its icon the `icon-data` PNG. [iconData] resolves a row's
- * icon resource to its `icon-data` PNG (the native menu's icons) — the default `null` keeps the rows
+ * icon resource to its `icon-data` PNG (the native menu's icons) - the default `null` keeps the rows
  * text-only (the pure callers and the tests).
  */
 internal fun TrayMenuModel.toMenuRows(iconData: (DrawableResource?) -> ByteArray? = { null }): List<DBusMenuRow> = buildList {
@@ -147,7 +147,7 @@ internal fun TrayMenuModel.toMenuRows(iconData: (DrawableResource?) -> ByteArray
 /**
  * One native row for [entry]: the [TrayMenuEntry.label] with the host's icon-gap trailing space
  * ([NATIVE_MENU_LABEL_TRAILING_SPACE]) and the row's `icon-data`. The styled menu ([TrayMenuWindow])
- * keeps the plain label — it owns its own layout.
+ * keeps the plain label - it owns its own layout.
  */
 private fun nativeRow(entry: TrayMenuEntry, iconData: (DrawableResource?) -> ByteArray?): DBusMenuRow =
     DBusMenuRow(entry.id, entry.label + NATIVE_MENU_LABEL_TRAILING_SPACE, entry.onClick, icon = iconData(entry.icon))
@@ -160,15 +160,15 @@ private fun nativeRow(entry: TrayMenuEntry, iconData: (DrawableResource?) -> Byt
  */
 private const val NATIVE_MENU_LABEL_TRAILING_SPACE = " "
 
-/** The separator row's (unused) label — a separator carries no text. */
+/** The separator row's (unused) label - a separator carries no text. */
 private const val SEPARATOR_LABEL = ""
 
 /**
  * The exported `com.canonical.dbusmenu` object: it serves the FLAT tray menu to the host that reads
  * the SNI `Menu` path. `GetLayout` always returns the whole tree (the client requests `parentId 0`,
- * `recursionDepth -1`); `Event` `clicked` is forwarded — through [onEdt] — to the row's
+ * `recursionDepth -1`); `Event` `clicked` is forwarded - through [onEdt] - to the row's
  * [DBusMenuRow.onClick]. The rows are LIVE: [updateRows] replaces them when the settings change and
- * returns the new [revision] — the caller announces it with the `LayoutUpdated` signal, so the host
+ * returns the new [revision] - the caller announces it with the `LayoutUpdated` signal, so the host
  * re-fetches the layout (right away when its menu is open, on the next open otherwise).
  */
 class DBusMenu(
@@ -185,12 +185,12 @@ class DBusMenu(
     @Volatile
     private var actions: Map<Int, () -> Unit> = rows.toActions()
 
-    /** The `GetLayout` [revision] counter — bumped by [updateRows] and echoed in the reply. */
+    /** The `GetLayout` [revision] counter - bumped by [updateRows] and echoed in the reply. */
     private val revision = AtomicLong(0)
 
     /**
-     * Replaces the rows live (the settings changed — the shortcut list or its order). Returns the
-     * new [revision] for the `LayoutUpdated` signal, or `null` when the visible menu is unchanged —
+     * Replaces the rows live (the settings changed - the shortcut list or its order). Returns the
+     * new [revision] for the `LayoutUpdated` signal, or `null` when the visible menu is unchanged -
      * the host view only depends on the labels, the separators and the icon data, not on the row
      * actions (which the host never sees).
      */
@@ -219,7 +219,7 @@ class DBusMenu(
         if (eventId != EVENT_CLICKED) return
         val action = actions[id] ?: return
         // `event` lands on dbus-java's receiving thread; the row's actions touch the Compose window
-        // (show/focus, quit) — hop them to the AWT event thread, as the tray's own callbacks do
+        // (show/focus, quit) - hop them to the AWT event thread, as the tray's own callbacks do
         onEdt { action() }
     }
 
@@ -247,7 +247,7 @@ class DBusMenu(
                 put("label", Variant(label))
                 put("enabled", Variant(true))
                 put("visible", Variant(true))
-                // The item's icon (the `icon-data` property — a PNG in memory: the GNOME extension
+                // The item's icon (the `icon-data` property - a PNG in memory: the GNOME extension
                 // decodes it straight to a pixbuf, no icon theme or file needed)
                 icon?.let { put("icon-data", Variant(it, ICON_DATA_SIG)) }
             }
@@ -264,9 +264,9 @@ class DBusMenu(
         const val ROOT_ID = 0
         const val EVENT_CLICKED = "clicked"
         const val DBUS_MENU_VERSION = 3
-        /** The `icon-data` wire type — a PNG byte array (`ay`). */
+        /** The `icon-data` wire type - a PNG byte array (`ay`). */
         const val ICON_DATA_SIG = "ay"
-        /** The `GetLayout` node type `(ia{sv}av)` — the recursion forces the explicit sig. */
+        /** The `GetLayout` node type `(ia{sv}av)` - the recursion forces the explicit sig. */
         const val LAYOUT_NODE_SIG = "(ia{sv}av)"
     }
 }
