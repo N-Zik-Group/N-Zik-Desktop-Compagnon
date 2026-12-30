@@ -39,7 +39,7 @@ import app.n_zik.compagnon.utils.semiBold
  * Port of the phone's `VerticalNavigationBar` (`app/it/fast4x/rimusic/ui/components/navigation/nav/
  * VerticalNavigationBar.kt`, with `AbstractNavigationBar.kt`), in its `UiType.RiMusic` flavour (no
  * back, search, settings or statistics button) and the phone's portrait layout (its `isLandscape`
- * branch is not ported — a desktop window is never in the phone's mobile landscape). A 50 dp wide
+ * branch is not ported - a desktop window is never in the phone's mobile landscape). A 50 dp wide
  * rail, vertically scrollable, stacking the tab entries from the top (the phone's plain `Column`,
  * no arrangement); the selected icon is `text`, the others `textDisabled`, the colour animated:
  * - [NavigationBarType.IconOnly]: the 24 dp icon, 12 dp of vertical padding.

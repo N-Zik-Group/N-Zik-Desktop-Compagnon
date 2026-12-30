@@ -72,7 +72,7 @@ enum class AudioDeviceType(val output: AudioOutput, val icon: DrawableResource) 
 /**
  * A hardware output of the phone as the phone lists it (its `AudioDeviceMenu.kt` 161-170): the PC port
  * of that device-list entry, for the inert phone list (spec `spec-fill-pc-ui-gaps-menus` #28). The
- * contract carries no phone hardware device (1.12.0), so this list is never fed — the entries are
+ * contract carries no phone hardware device (1.12.0), so this list is never fed - the entries are
  * rendered only when the list is non-empty, i.e. never for now (TODO: the contract would have to carry
  * the phone's devices for this list to show).
  */
@@ -107,15 +107,15 @@ enum class PhoneAudioDeviceType {
  * - "Volume": the PC's playback volume only (local, persisted, contract §8.5), in the phone's `VolumeRow`.
  * - "Audio Quality": the quality asked when the PC forges an audio URL.
  * Ported inert (spec `spec-fill-pc-ui-gaps-menus` #28-#29): the phone's hardware device list (its
- * `AudioDeviceMenu.kt` 451-533 — [PhoneDeviceEntry], the [PhoneAudioDevice] model with
+ * `AudioDeviceMenu.kt` 451-533 - [PhoneDeviceEntry], the [PhoneAudioDevice] model with
  * [PhoneAudioDeviceType], the icons and name heuristics of its `AudioDeviceUtils.kt`) and its
- * discovery error state (its 406-439 — [PhoneDiscoveryError]). Neither is rendered for now: the
+ * discovery error state (its 406-439 - [PhoneDiscoveryError]). Neither is rendered for now: the
  * contract carries no phone hardware device (1.12.0), so the list stays empty and the discovery
  * error can never happen (its message state is never set). Dropped: the discovery itself
  * (Bluetooth, car, broadcasts, permission), the loading state that comes with it, the device volume
  * (it is the host's volume; ported inert in `PlaybackSettingsMenu`, spec #21) and the grid style
  * (deferred, served by `ui.settings` since 1.10.0, not read).
- * Écart 2 (spec): no behaviour change — this menu's volume and the audio quality apply to the PC, not
+ * Écart 2 (spec): no behaviour change - this menu's volume and the audio quality apply to the PC, not
  * to the phone; the phone keeps its own.
  */
 @Composable
@@ -220,7 +220,7 @@ fun AudioDeviceMenu(onDismiss: () -> Unit, phoneName: String) {
         // [phoneDevices] is empty (TODO: the contract would have to carry the phone's devices for this
         // list to show) and [phoneDiscoveryError] is never set (the phone's discovery never runs here
 
-        // and cannot fail) — neither is rendered for now
+        // and cannot fail) - neither is rendered for now
         val phoneDevices = emptyList<PhoneAudioDevice>()
         var phoneDiscoveryError by remember { mutableStateOf<String?>(null) }
         // A local snapshot: the delegated property cannot be smart-cast
@@ -292,10 +292,10 @@ fun AudioDeviceMenu(onDismiss: () -> Unit, phoneName: String) {
 
 /**
  * The phone's discovery error state (its `AudioDeviceMenu.kt` 406-439): a 48 dp error icon in a
- * tone-keyed red, the message, a Retry button — ported with its condition (the message state, never
+ * tone-keyed red, the message, a Retry button - ported with its condition (the message state, never
  * set here: the contract carries no phone devices, so the phone's discovery never runs and cannot
  * fail; spec `spec-fill-pc-ui-gaps-menus` #29). [Res.drawable.alert] is the phone's
- * `Icons.Outlined.Error` glyph; the Retry button is inert (`onClick = {}`) — nothing to re-discover.
+ * `Icons.Outlined.Error` glyph; the Retry button is inert (`onClick = {}`) - nothing to re-discover.
  */
 @Composable
 private fun PhoneDiscoveryError(errorMessage: String) {
@@ -329,7 +329,7 @@ private fun PhoneDiscoveryError(errorMessage: String) {
 /**
  * One phone hardware device of the phone's list (its `AudioDeviceMenu.kt` 451-533), radio style: the
  * icon box (32 dp, the phone's icon at 18 dp, [phoneDeviceIcon]), the name, the phone's battery
- * subtitle (its 486) for a device with a level, the trailing radio when active — inert
+ * subtitle (its 486) for a device with a level, the trailing radio when active - inert
  * (`onClick = {}`), the contract has no route to select a phone device (spec
  * `spec-fill-pc-ui-gaps-menus` #28).
  */
@@ -382,7 +382,7 @@ private fun PhoneDeviceEntry(dev: PhoneAudioDevice) {
     )
 }
 
-/** Port of the phone's device-name heuristics (`AudioDeviceUtils.kt` 55-102): buds / speaker / car, matched on the lowercased name — used by [phoneDeviceIcon] for the inert phone device list (spec `spec-fill-pc-ui-gaps-menus` #28). */
+/** Port of the phone's device-name heuristics (`AudioDeviceUtils.kt` 55-102): buds / speaker / car, matched on the lowercased name - used by [phoneDeviceIcon] for the inert phone device list (spec `spec-fill-pc-ui-gaps-menus` #28). */
 private fun isBuds(name: String?): Boolean {
     if (name == null) return false
     val lowerName = name.lowercase()
@@ -428,7 +428,7 @@ private fun isCar(name: String?): Boolean {
 
 /**
  * The phone's bottom-sheet device icon (its `getBottomSheetDeviceIcon`, `AudioDeviceUtils.kt` 145-169),
- * ported onto the PC's drawables — material icons are not available on the PC, so: BT buds →
+ * ported onto the PC's drawables - material icons are not available on the PC, so: BT buds →
  * [Res.drawable.buds] (the phone's own drawable), BT speaker → [Res.drawable.speaker] (the phone's
  * `SpeakerGroup`), BT car → [Res.drawable.car] (the phone's own drawable), BT other →
  * [Res.drawable.bluetooth] (the phone's `Bluetooth`), WIRED_HEADPHONES → [Res.drawable.headphones]
@@ -456,7 +456,7 @@ private fun phoneDeviceIcon(type: PhoneAudioDeviceType, name: String?, isCarForc
     }
 }
 
-/** Port of the phone's `VolumeRow` (`AudioDeviceMenu.kt` 711-772); here the PC's playback volume (0–1). */
+/** Port of the phone's `VolumeRow` (`AudioDeviceMenu.kt` 711-772); here the PC's playback volume (0-1). */
 @Composable
 private fun VolumeRow(
     currentVolume: Float,

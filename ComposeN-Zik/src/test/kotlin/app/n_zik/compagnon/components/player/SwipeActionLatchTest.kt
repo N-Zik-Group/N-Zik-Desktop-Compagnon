@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test
 
 /**
  * The swipe's once-per-gesture guard ([SwipeActionLatch]): [SwipeActionLatch.tryFire] answers true
- * exactly once, then false until [SwipeActionLatch.release] rearms it — so a `confirmValueChange`
+ * exactly once, then false until [SwipeActionLatch.release] rearms it - so a `confirmValueChange`
  * re-invoked on every drag delta runs its action once per gesture (issue #818 on the phone).
  */
 class SwipeActionLatchTest {

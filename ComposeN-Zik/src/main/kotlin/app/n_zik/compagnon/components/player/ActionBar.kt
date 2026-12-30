@@ -120,7 +120,7 @@ fun ActionBar(
                     onClick = {},
                     modifier = Modifier.size(24.dp),
                 )
-                // "download": the phone's `DownloadStateIconButton` — its wavy ring while the track downloads
+                // "download": the phone's `DownloadStateIconButton` - its wavy ring while the track downloads
                 // or is queued (the progress once it advances), else the downloaded / download icon
                 val current = state.currentTrack
                 val isDownloaded = current?.let { it.isDownloaded || it.source == TrackSource.Local } == true
@@ -200,7 +200,7 @@ fun ActionBar(
                     modifier = Modifier.size(24.dp),
                 )
                 // "menu" (last of the phone's default order): always shown in landscape, where the top
-                // bar and its ⋮ are gone — the phone's `PlayerMenu`, its icon turned 90° (`ActionBar.kt` 775-805)
+                // bar and its ⋮ are gone - the phone's `PlayerMenu`, its icon turned 90° (`ActionBar.kt` 775-805)
                 if (isLandscape) {
                     val menuState = LocalMenuState.current
                     IconButton(

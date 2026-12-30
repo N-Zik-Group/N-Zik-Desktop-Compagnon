@@ -127,7 +127,7 @@ private fun OutlinedText(text: String, outlineColor: Color) {
  * `TimelineLabels.displayedTimeRemainingOf`, PR #886).
  *
  * The elapsed label floors the position to the second (`formatAsDuration` drops the ms); a
- * remaining label computed as `duration - position` then floors at a DIFFERENT boundary —
+ * remaining label computed as `duration - position` then floors at a DIFFERENT boundary -
  * offset by the duration's ms part (247 441 ms → the two labels tick 441 ms apart). Flooring
  * both values first makes the two labels tick on the same frame and keeps
  * elapsed + remaining == the displayed duration.
@@ -219,8 +219,8 @@ fun DurationIndicator(
 
 /**
  * The phone's skip-button target (`DurationIndicator.kt` 96-112): [base] moved by [adjustment], bounded by
- * [valueSelector] against [comparedValue] (the duration, `TIME_UNSET` while it loads). A negative target —
- * the forward tap while the duration is still unknown — sends nothing (`null`), as the phone's
+ * [valueSelector] against [comparedValue] (the duration, `TIME_UNSET` while it loads). A negative target -
+ * the forward tap while the duration is still unknown - sends nothing (`null`), as the phone's
  * `if (newPosition < 0) return`.
  */
 internal fun skipTarget(

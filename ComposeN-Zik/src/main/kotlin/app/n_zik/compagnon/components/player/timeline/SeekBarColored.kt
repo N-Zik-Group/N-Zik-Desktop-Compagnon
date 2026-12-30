@@ -28,7 +28,7 @@ import kotlin.math.roundToLong
 
 /**
  * Port of `SeekBarColored` (phone's `app/it/fast4x/rimusic/ui/components/SeekBarColored.kt`
- * 32-167): the [app.n_zik.compagnon.enums.PlayerTimelineType.ColoredBar] timeline — the bar and its
+ * 32-167): the [app.n_zik.compagnon.enums.PlayerTimelineType.ColoredBar] timeline - the bar and its
  * scrubber are tinted by quintile of the playback position (text, background0, textDisabled,
  * background2, accent). The colors are inverted versus the other bars: the full-width bar is
  * [barColor] and the played part is [backgroundColor]. Dropped: the try / catch of a detached

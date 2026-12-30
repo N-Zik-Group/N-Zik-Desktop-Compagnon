@@ -49,7 +49,7 @@ import org.jetbrains.compose.resources.stringResource
  * The icons follow the phone's `playerInfoShowIcons` (since contract 1.10.0, `ui.settings`). Adaptation: they
  * are shown like the phone's navigable case (text colour) but have no action, and the phone's
  * `logo_youtube` / `textDisabled` branches (no album / artist id) and its `artistIds.size` count cannot be
- * decided — the contract's `Track` carries no album or artist ids (the artist icon counts the comma-separated
+ * decided - the contract's `Track` carries no album or artist ids (the artist icon counts the comma-separated
  * names instead). The title and artists carry the phone's text outline (`textoutline`, since 1.10.0
  * `ui.settings`). Dropped: the like button (`Modern` controls only, not the default).
  */

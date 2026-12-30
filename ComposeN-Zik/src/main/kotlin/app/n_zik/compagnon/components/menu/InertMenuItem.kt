@@ -10,11 +10,11 @@ import org.jetbrains.compose.resources.stringResource
  * A menu entry of the phone that has no contract route (story 11c): shown in its section with the phone's
  * icon and label (plus [suffix], e.g. the artist of "More of"), clickable, without effect. Like the phone's
  * entries it is `Descriptive`: a long press / right click shows its description ([descriptionId], the title
- * by default — the phone's `messageId`; `null` where the phone's entry has an empty long press).
+ * by default - the phone's `messageId`; `null` where the phone's entry has an empty long press).
  *
  * [onOpen] (default: no-op) is called on a short click when the entry opens a sub-menu that exists on the
  * PC (`PlaylistsMenu` for the phone's "Add to playlist" sheet, `ListenTogetherMenu` for the phone's room
- * page — spec `spec-fill-pc-ui-gaps-menus` #47/#48): the short click is still inert otherwise, no contract
+ * page - spec `spec-fill-pc-ui-gaps-menus` #47/#48): the short click is still inert otherwise, no contract
  * route is called.
  */
 class InertMenuItem(
@@ -40,8 +40,8 @@ class InertMenuItem(
 
 /**
  * Port of `String?.splitArtistNames` (phone's `app/it/fast4x/rimusic/utils/Utils.kt` 195-211): split on
- * `&`, `,` and the localized [conjunctions] — the phone's `ArtistConjunctions`, its `R.string.and`
- * (`MainApplication.kt` 214), read by the caller from `Res.string.common_artist_conjunction_and` — matched as whole words,
+ * `&`, `,` and the localized [conjunctions] - the phone's `ArtistConjunctions`, its `R.string.and`
+ * (`MainApplication.kt` 214), read by the caller from `Res.string.common_artist_conjunction_and` - matched as whole words,
  * case-insensitively ("and" inside "Grand" never splits).
  */
 internal fun splitArtistNames(artists: String?, conjunctions: List<String> = emptyList()): List<String> {

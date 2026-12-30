@@ -28,28 +28,28 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * The phone's default `serverLabel` (its `ListenTogetherMenu.kt` 252, the `selectedServer` of its
- * `ListenTogetherServers.kt` 20-38 — the default server "The Meowery — Poland"): a data value of the
- * phone's code, not a string resource — shown as-is on the Server URL entry.
+ * `ListenTogetherServers.kt` 20-38 - the default server "The Meowery - Poland"): a data value of the
+ * phone's code, not a string resource - shown as-is on the Server URL entry.
  */
-private const val DEFAULT_SERVER_LABEL = "The Meowery — Poland"
+private const val DEFAULT_SERVER_LABEL = "The Meowery - Poland"
 
 /**
  * Port of `ListenTogetherMenu` (phone's
  * `app/n_zik/android/components/ui/screens/listentogether/ListenTogetherMenu.kt`, list rendering
- * 473-690, the disconnected state: § Connection 478-483, § Room 609-624, § Settings 635-689) — the
+ * 473-690, the disconnected state: § Connection 478-483, § Room 609-624, § Settings 635-689) - the
  * phone's room page, opened by the `listen_together` entries of the song menu (spec
  * `spec-fill-pc-ui-gaps-menus` #48).
  *
  * The phone's Listen Together is a phone-side network feature: the contract has no route, the PC is
  * never connected. Only the phone's disconnected state is rendered (disconnected, no room code, no
- * waiting) and everything is inert — every entry keeps the phone's icon, title and subtitle (the
+ * waiting) and everything is inert - every entry keeps the phone's icon, title and subtitle (the
  * phone's default-state static values) with a no-op click, like the phone's own rows.
  *
  * Dropped against the phone: the trailing [ToggleSwitch]es of its four toggle entries (its 653, 661,
- * 668, 675) — an inert switch would show a state nothing reads; and its connected / waiting states
- * (room code, connected users, join requests, leave room, loading rows) — unreachable on the PC.
+ * 668, 675) - an inert switch would show a state nothing reads; and its connected / waiting states
+ * (room code, connected users, join requests, leave room, loading rows) - unreachable on the PC.
  *
- * Note: the spec counts "7 entrées" in § Settings; the phone's code (its 635-689) renders 8 — server
+ * Note: the spec counts "7 entrées" in § Settings; the phone's code (its 635-689) renders 8 - server
  * URL, username, the two auto-approvals, the volume sync, the history, the logs and the blocked
  * users. The phone's code is ported as-is, all eight.
  */
@@ -103,7 +103,7 @@ fun ListenTogetherMenu() {
                 color = palette.textDisabled,
             )
         }
-        // The phone's Connect entry (its 483-487): inert — no contract route, the PC never connects
+        // The phone's Connect entry (its 483-487): inert - no contract route, the PC never connects
         ListMenu.Entry(
             text = stringResource(Res.string.listen_together_connect),
             icon = { SettingIcon(Res.drawable.link) },

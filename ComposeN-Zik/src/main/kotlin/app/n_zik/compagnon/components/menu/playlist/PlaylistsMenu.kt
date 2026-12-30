@@ -40,18 +40,18 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * Port of `PlaylistsMenu` (phone's `app/it/fast4x/rimusic/ui/components/themed/PlaylistsMenu.kt`
- * 130-258: the cards 130-162, the rendering 199-258, its header 199-228) — the phone's "Add to
+ * 130-258: the cards 130-162, the rendering 199-258, its header 199-228) - the phone's "Add to
  * playlist" sheet, opened by every `add_to_playlist` entry (spec `spec-fill-pc-ui-gaps-menus` #47).
  *
  * The phone adds the chosen song to the tapped playlist in its own database (its `onAdd`, 98-107):
  * contract §10.2 has no add-to-playlist route, so a playlist tap is inert here. The playlists are the
  * list the PC already reads (`playlists`), pinned first (the phone's `PINNED_PREFIX` section, its 182-184,
- * 230-242) then the rest — the phone's generated rewind and legacy `monthly:` playlists are never
- * add-to targets (its 185-190) — in the phone's card design (name, "N songs", its `ytmusic` badge on a
+ * 230-242) then the rest - the phone's generated rewind and legacy `monthly:` playlists are never
+ * add-to targets (its 185-190) - in the phone's card design (name, "N songs", its `ytmusic` badge on a
  * bookmarked playlist, its "open" button).
  *
- * Wired: only the header's back (the phone's 206-213) — [MenuState.pop]. Inert (spec #47, no contract
- * route): the search toggle (the phone's 214-221 — its client-side name filter is not ported, the list
+ * Wired: only the header's back (the phone's 206-213) - [MenuState.pop]. Inert (spec #47, no contract
+ * route): the search toggle (the phone's 214-221 - its client-side name filter is not ported, the list
  * is always the whole read list), "New playlist" (the phone's `NewPlaylistDialog` toolbar button, its
  * 196-197, 227) and every card's click and "open" button (the phone's 137-139, 151-159).
  *
@@ -88,7 +88,7 @@ fun PlaylistsMenu() {
                     .padding(all = 4.dp)
                     .size(20.dp),
             )
-            // Spec #47: the phone's search toggle (its 214-221): inert — the phone's client-side name
+            // Spec #47: the phone's search toggle (its 214-221): inert - the phone's client-side name
             // filter is not ported, a click does nothing
             IconButton(
                 onClick = {},
@@ -104,7 +104,7 @@ fun PlaylistsMenu() {
                 modifier = Modifier.weight(1f).padding(start = 8.dp),
             )
             // Spec #47: the phone's "New playlist" toolbar button (its `NewPlaylistDialog`, 196-197,
-            // 227): inert — no playlist creation on the PC, no contract route
+            // 227): inert - no playlist creation on the PC, no contract route
             IconButton(
                 onClick = {},
                 icon = Res.drawable.add_in_playlist,
@@ -128,10 +128,10 @@ fun PlaylistsMenu() {
 }
 
 /**
- * The phone's split (its `PlaylistsMenu.kt` 182-190): the pinned section (its 182-184 — the phone's
+ * The phone's split (its `PlaylistsMenu.kt` 182-190): the pinned section (its 182-184 - the phone's
  * name-prefix check, carried on the wire as [Playlist.isPinned] since 1.7) first, then the rest
  * minus the generated rewind and legacy `monthly:` playlists, which are never add-to targets (its
- * 185-190) — extracted as a pure function so the sub-menu's list is testable (spec
+ * 185-190) - extracted as a pure function so the sub-menu's list is testable (spec
  * `spec-fill-pc-ui-gaps-menus` #47, matrix row "Sous-menu Ajouter à une playlist").
  */
 internal fun playlistsAddToSections(playlists: List<Playlist>): Pair<List<Playlist>, List<Playlist>> {
@@ -145,7 +145,7 @@ internal fun playlistsAddToSections(playlists: List<Playlist>): Pair<List<Playli
 /**
  * The phone's `PlaylistCard` (its 130-162): the name (the `pinned:` prefix stripped, its 134), the
  * phone's `SettingIcon` of `add_in_playlist`, "N songs", and trailing the phone's `ytmusic` badge on a
- * bookmarked playlist (its 141-150) and its "open" button (its 151-159) — the card's click and the
+ * bookmarked playlist (its 141-150) and its "open" button (its 151-159) - the card's click and the
  * "open" button are inert (spec #47, no contract route).
  */
 @Composable
@@ -154,7 +154,7 @@ private fun PlaylistCard(playlist: Playlist) {
         text = playlist.name.substringAfter(PINNED_PREFIX, playlist.name),
         icon = { PlaylistSettingIcon() },
         subtitle = pluralStringResource(Res.plurals.library_song_count, playlist.trackCount, formatDecimal(playlist.trackCount, 0)),
-        // Spec #47: inert — the phone adds the song in its own database (its `onAdd`, 98-107), no
+        // Spec #47: inert - the phone adds the song in its own database (its `onAdd`, 98-107), no
         // contract route
         onClick = {},
         trailingContent = {
@@ -169,7 +169,7 @@ private fun PlaylistCard(playlist: Playlist) {
                     modifier = Modifier.size(18.dp),
                 )
             }
-            // The phone's "open" button (its 151-159): inert — the PC has no playlist page to open to
+            // The phone's "open" button (its 151-159): inert - the PC has no playlist page to open to
             IconButton(
                 onClick = {},
                 icon = Res.drawable.open,
@@ -204,7 +204,7 @@ private fun PlaylistSettingIcon() {
 /**
  * The phone's generated `rewind-*` playlists (the phone's `RewindPlaylists.isRewind`, its 185-190):
  * since 1.7.1 the contract's [PlaylistOrigin] carries the phone's name-based check (monthly, yearly or
- * all-time, plus the legacy `Rewind` fallback of a phone before 1.7.1) — never add-to targets.
+ * all-time, plus the legacy `Rewind` fallback of a phone before 1.7.1) - never add-to targets.
  */
 private val REWIND_ORIGINS = setOf(
     PlaylistOrigin.Rewind,

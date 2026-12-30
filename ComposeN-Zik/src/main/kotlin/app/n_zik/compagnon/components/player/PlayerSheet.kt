@@ -48,7 +48,7 @@ internal fun playerContentFade(progress: Float): Float =
 
 /**
  * Fade-out progress of the mini-player (1 = visible, 0 = hidden). Starts fading as soon as the deploy
- * begins and is fully transparent at 0.45 — right when the player fade-in starts. Port of the phone's
+ * begins and is fully transparent at 0.45 - right when the player fade-in starts. Port of the phone's
  * `miniPlayerFade` (`CustomBottomSheet.kt` 144).
  */
 internal fun miniPlayerFade(progress: Float): Float =
@@ -107,7 +107,7 @@ private class CardClipShape(private val geometry: CardGeometry) : Shape {
  * mini-player sits [bottomPadding] above the parent's bottom edge. The box's card background (the
  * mini-player's `background2`) deploys from the collapsed card to the full screen while the [Player]
  * content fades in from [PLAYER_SHEET_HANDOVER_PROGRESS] (0.45), right when the mini-player is fully
- * faded out — the hand-over has no pop, no overlap and no empty gap. The card background is kept all the
+ * faded out - the hand-over has no pop, no overlap and no empty gap. The card background is kept all the
  * way to fully expanded (the phone's issue #855): the [Player] background's transparent regions would
  * otherwise expose the screen behind the sheet.
  *
@@ -188,7 +188,7 @@ fun PlayerSheet(
                 }
             },
     ) {
-        // Player content — always in composition; the draw is skipped below the alpha threshold instead
+        // Player content - always in composition; the draw is skipped below the alpha threshold instead
         // of just setting alpha = 0 (progress is read in draw phase only, never in composition: a
 
         // composition read would recompose the whole sheet on every frame, the phone's note)
@@ -206,7 +206,7 @@ fun PlayerSheet(
             Player(onDismiss = { onShowPlayer(false) })
         }
 
-        // Mini-player — at the top edge of the box; fades out to 0.45, out of composition once fully
+        // Mini-player - at the top edge of the box; fades out to 0.45, out of composition once fully
         // expanded (the boolean flips only at the crossing, so there is no per-frame recomposition)
         if (progress < 0.99f) {
             Box(

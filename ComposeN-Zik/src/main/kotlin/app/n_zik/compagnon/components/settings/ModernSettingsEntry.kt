@@ -33,10 +33,10 @@ import org.jetbrains.compose.resources.painterResource
  * 1136-1198): a clickable row (4 dp vertical padding, 12 dp inner, UI roundness) on a plain
  * transparent row: the 32 dp accent badge with its 18 dp icon, the title (xs.semiBold, 2 dp
  * bottom gap) and its description (xxs, `textSecondary`), the 16 dp chevron. Unlike
- * [OtherSettingsEntry] there is NO press scale — the phone's `ModernSettingsEntry` is a bare
+ * [OtherSettingsEntry] there is NO press scale - the phone's `ModernSettingsEntry` is a bare
  * `Row`, and neither is the desktop's port (the About screen's troubleshooting rows use it).
  * [onLongClick] is the PC's inert-entry convention: the call site toasts the phone's description
- * (`Toaster.i`) — the phone has no long-press on this row.
+ * (`Toaster.i`) - the phone has no long-press on this row.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable

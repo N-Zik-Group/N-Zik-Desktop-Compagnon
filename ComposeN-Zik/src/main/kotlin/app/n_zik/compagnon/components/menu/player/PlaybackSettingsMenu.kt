@@ -56,15 +56,15 @@ import org.jetbrains.compose.resources.stringResource
  * Device volume (226-242) after the playback volume in the "Volume" section, and the "Player Effects"
  * (245, 248-262: the Blur effect) and "Audio Effects" (265, 268-280: Bass boost, 284-300: Loudness base
  * gain, 304-320: the boost level) sections. They are rendered disabled (`isEnabled = false`) with the
- * phone's defaults and ranges: the values are local (`remember`), never sent and never persisted — contract
+ * phone's defaults and ranges: the values are local (`remember`), never sent and never persisted - contract
  * v1 has no such command and there is nothing to apply them to on the PC (the device volume slider starts
  * at 0, the PC cannot read the host's volume); the icon's long click resets the local value to the
  * phone's default. The grid style is deferred (served by `ui.settings` since 1.10.0, not read).
- * Écart 2 (spec): no behaviour change — the PC's own settings (the "Playback volume" slider, the audio
+ * Écart 2 (spec): no behaviour change - the PC's own settings (the "Playback volume" slider, the audio
  * output of `AudioDeviceMenu`, the audio quality) apply to the PC, not to the phone; the phone keeps its
  * own.
- * The speed slider has the phone's range (0.1–10, story 11c); the command stays bounded to the contract's
- * 0.25–4.0 (§9), so a value outside is sent at the nearest bound. PC only: the speed is sent when the slider
+ * The speed slider has the phone's range (0.1-10, story 11c); the command stays bounded to the contract's
+ * 0.25-4.0 (§9), so a value outside is sent at the nearest bound. PC only: the speed is sent when the slider
  * is released (the phone applies each step to its own player); while dragging, the slider shows the dragged
  * value, then follows the phone again.
  */
@@ -116,7 +116,7 @@ class PlaybackSettingsMenu private constructor(
                 onReset = { onSpeed(1f) },
             )
 
-            // Pitch (spec #19, the phone's 163-183): inert — local value, never sent
+            // Pitch (spec #19, the phone's 163-183): inert - local value, never sent
             var pitch by remember { mutableStateOf(1f) }
             ListSliderMenuItem(
                 icon = Res.drawable.equalizer,
@@ -132,7 +132,7 @@ class PlaybackSettingsMenu private constructor(
                 onReset = { pitch = 1f },
             )
 
-            // Medley duration (spec #20, the phone's 186-197): inert — local value, never sent
+            // Medley duration (spec #20, the phone's 186-197): inert - local value, never sent
             var medley by remember { mutableStateOf(0f) }
             ListSliderMenuItem(
                 icon = Res.drawable.playbackduration,
@@ -173,7 +173,7 @@ class PlaybackSettingsMenu private constructor(
                 onReset = { preferences?.update { it.copy(playbackVolume = 1f) } },
             )
 
-            // Device volume (spec #21, the phone's 226-242): inert — local value, never sent; the PC
+            // Device volume (spec #21, the phone's 226-242): inert - local value, never sent; the PC
             // cannot read the host's volume, so it starts at 0
             var deviceVolume by remember { mutableStateOf(0f) }
             ListSliderMenuItem(
@@ -191,7 +191,7 @@ class PlaybackSettingsMenu private constructor(
             // Section: Player Effects (spec #22, the phone's 245)
             SectionTitle(stringResource(Res.string.player_effects))
 
-            // Blur effect (spec #23, the phone's 248-262): inert — local value, never sent
+            // Blur effect (spec #23, the phone's 248-262): inert - local value, never sent
             var blur by remember { mutableStateOf(25f) }
             ListSliderMenuItem(
                 icon = Res.drawable.droplet,
@@ -210,7 +210,7 @@ class PlaybackSettingsMenu private constructor(
             // Section: Audio Effects (spec #24, the phone's 265)
             SectionTitle(stringResource(Res.string.audio_effects))
 
-            // Bass boost (spec #25, the phone's 268-280): inert — local value, never sent
+            // Bass boost (spec #25, the phone's 268-280): inert - local value, never sent
             var bass by remember { mutableStateOf(0f) }
             ListSliderMenuItem(
                 icon = Res.drawable.musical_notes,
@@ -226,7 +226,7 @@ class PlaybackSettingsMenu private constructor(
                 onReset = { bass = 0f },
             )
 
-            // Loudness base gain (spec #26, the phone's 284-300): inert — local value, never sent
+            // Loudness base gain (spec #26, the phone's 284-300): inert - local value, never sent
             var loudnessBase by remember { mutableStateOf(0f) }
             ListSliderMenuItem(
                 icon = Res.drawable.volume_up,
@@ -242,7 +242,7 @@ class PlaybackSettingsMenu private constructor(
                 onReset = { loudnessBase = 0f },
             )
 
-            // Volume boost level (spec #27, the phone's 304-320): inert — local value, never sent
+            // Volume boost level (spec #27, the phone's 304-320): inert - local value, never sent
             var boost by remember { mutableStateOf(0f) }
             ListSliderMenuItem(
                 icon = Res.drawable.volume_up,
@@ -363,6 +363,6 @@ class PlaybackSettingsMenu private constructor(
     }
 }
 
-/** The phone's playback-speed slider range (`PlaybackSettingsMenu.kt`: 0.1–10). */
+/** The phone's playback-speed slider range (`PlaybackSettingsMenu.kt`: 0.1-10). */
 internal const val PHONE_SPEED_MIN = 0.1f
 internal const val PHONE_SPEED_MAX = 10f

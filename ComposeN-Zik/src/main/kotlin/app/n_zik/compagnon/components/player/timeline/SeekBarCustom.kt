@@ -28,7 +28,7 @@ import kotlin.math.roundToLong
 
 /**
  * Port of `SeekBarCustom` (phone's `app/it/fast4x/rimusic/ui/components/SeekBarCustom.kt` 30-202): the
- * [PlayerTimelineType.PinBar] / [PlayerTimelineType.BodiedBar] timelines — the 15 dp progress bar over a
+ * [PlayerTimelineType.PinBar] / [PlayerTimelineType.BodiedBar] timelines - the 15 dp progress bar over a
  * 3 dp back bar (PinBar) or a full 15 dp back bar (BodiedBar), no scrubber at rest, an 8 dp scrubber
  * while dragging. Dropped: the try / catch of a detached Android view.
  */

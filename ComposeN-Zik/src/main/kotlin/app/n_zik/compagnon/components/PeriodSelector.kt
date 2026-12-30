@@ -49,7 +49,7 @@ val TopPeriod.labelId: StringResource
 
 /**
  * Port of the phone's `PeriodSelector` (`app/n_zik/android/components/song/PeriodSelector.kt`): the sort
- * slot of the Songs "Top" chip — a menu of the phone's `StatisticsType` periods (contract §10, since
+ * slot of the Songs "Top" chip - a menu of the phone's `StatisticsType` periods (contract §10, since
  * 1.6: the chosen period travels as `period` of `/library/songs?filter=top`), the button titled
  * `statistics` (its `Descriptive` message, shown on a right click), the menu titled "Top N of …" (the
  * phone's `header_view_top_of` with its `MaxTopPlaylistItems`, read through `ui.settings` since 1.10.0)
@@ -76,7 +76,7 @@ class PeriodSelector(
 
     /**
      * The menu title, the phone's "Top N of …" (`PeriodSelector.kt` 169-176) with its `MaxTopPlaylistItems`
-     * setting — read from the phone since contract 1.10.0 (`ui.settings`, `topN`, `null` = unlimited); the
+     * setting - read from the phone since contract 1.10.0 (`ui.settings`, `topN`, `null` = unlimited); the
      * phone's default (10) without it.
      */
     @Composable

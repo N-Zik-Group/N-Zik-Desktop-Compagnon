@@ -64,12 +64,12 @@ internal fun audioWaveAmplitudes(mediaId: String): List<Int> {
 
 /**
  * Port of `SeekBarStaticAudioWaves` (phone's
- * `app/n_zik/android/extensions/audiobar/views/SeekBarStaticAudioWaves.kt`) — the
+ * `app/n_zik/android/extensions/audiobar/views/SeekBarStaticAudioWaves.kt`) - the
  * [app.n_zik.compagnon.enums.PlayerTimelineType.AudioWaves] timeline: 150 rounded bars across the
  * width, played bars in the accent, the rest faded, a 300 ms amplitude ramp on play / pause, and a
  * 2 dp position thumb while paused. The phone draws real extracted waveform amplitudes when it has
  * them and falls back to deterministic per-track bars otherwise; the PC renders only the fallback
- * branch (the spec allows no waveform computation on the PC — the bars are seeded by the track id
+ * branch (the spec allows no waveform computation on the PC - the bars are seeded by the track id
  * via [audioWaveAmplitudes]). The phone's audio session provider is dropped with it.
  */
 @Composable

@@ -144,9 +144,9 @@ fun showsPlaylistIndicator(setting: Boolean, showOnScreen: Boolean, inPlaylist: 
  * Port of `SongItem` (phone's `app/n_zik/android/components/SongItem.kt` 186).
  *
  * Kept: the 54 dp thumbnail, the now-playing animation and highlight, the 12 dp heart at -8 dp
- * bottom-left — the like state since contract 1.7: `heart` in `favoritesIcon` when liked, the
+ * bottom-left (the like state since contract 1.7: `heart` in `favoritesIcon` when liked, the
  * phone's `heart_dislike` in red when disliked, nothing when neutral (the phone's row heart is a
- * two-state indicator) —, title /
+ * two-state indicator)), title /
  * artists with marquee, the duration or `--:--`, the download state of an online track since 1.7.1
  * (`downloaded` in `text`, `download` in `textDisabled`, the phone's `download_progress` while queued,
  * the phone's 18 dp wavy ring with its progress while downloading), the 18 dp explicit [SongIndicator]
@@ -231,7 +231,7 @@ fun SongItem(
             // The like tri-state (contract 1.7): a liked heart in `favoritesIcon`, the phone's
             // `heart_dislike` in red for a disliked song, nothing for neutral
 
-            // The phone's other heart styles are dropped — the contract carries no style
+            // The phone's other heart styles are dropped - the contract carries no style
 
             // The row's heart is an indicator only (as on the phone): the action lives in the menu
             // and the player
@@ -367,8 +367,8 @@ fun SongItem(
 
 /**
  * The phone's song-row overlay of the listening sorts (phone's `HomeSongs.kt` 600-632 and
- * `LocalPlaylistSongs.kt` 1524-1551, since 1.7.1): [text] at the bottom center in `xxs` — the play
- * count of the `PlayCount` sort, the total play time of the `PlayTime` / `RelativePlayTime` sorts —
+ * `LocalPlaylistSongs.kt` 1524-1551, since 1.7.1): [text] at the bottom center in `xxs` - the play
+ * count of the `PlayCount` sort, the total play time of the `PlayTime` / `RelativePlayTime` sorts -
  * or the phone's [rank] of the Top chip, in `m` at the center; over the thumbnail, in the phone's
  * overlay. Neither given: no overlay.
  */
@@ -400,9 +400,9 @@ fun songSortOverlay(text: String?, rank: Int?) {
 
 /**
  * Port of `SongItemPlaceholder` (phone's `app/it/fast4x/rimusic/ui/items/SongItem.kt` 734-802): the
- * radio's loading row — a shimmering thumbnail, a shimmering title and artist, the "0:00" duration
+ * radio's loading row - a shimmering thumbnail, a shimmering title and artist, the "0:00" duration
  * and a disabled `download` icon. Dropped: the phone's `DownloadedStateMedia` state (no download on
- * the PC — the disabled `download` icon is the phone's `NOT_CACHED_OR_DOWNLOADED` one).
+ * the PC - the disabled `download` icon is the phone's `NOT_CACHED_OR_DOWNLOADED` one).
  */
 @Composable
 fun SongItemPlaceholder(

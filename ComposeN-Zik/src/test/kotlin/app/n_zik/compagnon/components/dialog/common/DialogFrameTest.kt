@@ -10,13 +10,13 @@ import org.junit.jupiter.api.Test
 
 /**
  * The pure decisions of the [DialogFrame] (the PC port of the phone's
- * `app/n_zik/android/components/dialog/common/DialogFrame.kt`, issue #896): a fixed max width —
- * 560 dp default, 420 dp for the two updater dialogs — plus the 80 %-of-the-window height cap
- * (the phone's monitor-ratio bounds are NOT the PC semantics — on a desktop, `fillMaxWidth`
+ * `app/n_zik/android/components/dialog/common/DialogFrame.kt`, issue #896): a fixed max width -
+ * 560 dp default, 420 dp for the two updater dialogs - plus the 80 %-of-the-window height cap
+ * (the phone's monitor-ratio bounds are NOT the PC semantics - on a desktop, `fillMaxWidth`
  * content would grow to 95 % of a 1920 px window), and the pitch-black card-color branch
  * (`0xFF1A1A1A` vs the palette's `background1`).
  *
- * This repo has no Compose UI test harness (no Robolectric / `createComposeRule` — a new
+ * This repo has no Compose UI test harness (no Robolectric / `createComposeRule` - a new
  * dependency), so the frame's pure decisions are unit-tested here (extracted as
  * [dialogFrameBounds] and [dialogFrameCardColor]) and the shared frame contract is pinned by
  * [DialogFrameworkSharedSourceTest].

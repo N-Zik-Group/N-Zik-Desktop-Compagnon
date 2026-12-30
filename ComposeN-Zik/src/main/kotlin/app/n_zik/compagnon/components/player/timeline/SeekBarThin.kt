@@ -24,7 +24,7 @@ import kotlin.math.roundToLong
 
 /**
  * Port of `SeekBarThin` (phone's `app/it/fast4x/rimusic/ui/components/SeekBar.kt` 176-306): the
- * [app.n_zik.compagnon.enums.PlayerTimelineType.ThinBar] timeline — a plain 4 dp bar with no
+ * [app.n_zik.compagnon.enums.PlayerTimelineType.ThinBar] timeline - a plain 4 dp bar with no
  * scrubber circle; the `scrubberColor` / `scrubberRadius` parameters size the optional step dots
  * from the current value to the end (the phone's `drawSteps`). Dropped: the try / catch of a
  * detached Android view.
@@ -46,7 +46,7 @@ fun SeekBarThin(
     shape: Shape = RectangleShape,
     drawSteps: Boolean = false,
 ) {
-    // The phone keeps this drag state on SeekBarThin although it drives no animation there —
+    // The phone keeps this drag state on SeekBarThin although it drives no animation there -
     // kept for parity with the phone component.
     val isDragging = remember {
         MutableTransitionState(false)

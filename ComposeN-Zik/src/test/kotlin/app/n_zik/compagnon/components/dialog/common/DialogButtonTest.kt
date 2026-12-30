@@ -17,7 +17,7 @@ import org.junit.jupiter.api.Test
  * surface-fill (primary → `accent`, danger → `red`, else `background2`) and the icon-only
  * decision (icon + empty text → the centered wrap-content pill WITHOUT the marquee).
  *
- * This repo has no Compose UI test harness (no Robolectric / `createComposeRule` — a new
+ * This repo has no Compose UI test harness (no Robolectric / `createComposeRule` - a new
  * dependency), so the brick's pure decisions are unit-tested here and its rendering contract
  * (the continuous marquee) is pinned by [DialogFrameworkSharedSourceTest].
  */

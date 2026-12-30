@@ -36,7 +36,7 @@ import kotlin.random.Random
  * background, `AnimatedGradient.M3EMorphingCover`): 20 shapes in the cover's colours drifting and morphing
  * behind the player while it plays, exploding on a track change.
  * The phone's shake perturbation is ported as the inert `shakeShapes` (its factor 1.2, its
- * `AnimatedM3EBackground.kt` 152-155); it is never triggered on the PC — no accelerometer, and the
+ * `AnimatedM3EBackground.kt` 152-155); it is never triggered on the PC - no accelerometer, and the
  * phone's `shakeSensitivityTheme` has no PC setting entry (spec `spec-fill-pc-ui-gaps-player`). The
  * Android `Morph.toPath` / `Matrix` drawing is rebuilt on a Compose `Path` from the same cubics
  * (`pathFromCubics`).
@@ -131,7 +131,7 @@ fun Modifier.animatedM3EBackground(
 
     /**
      * The phone's shake perturbation (its `AnimatedM3EBackground.kt` 152-155): the same kick as
-     * [explodeShapes] with its factor 1.2. Inert on the PC — the phone's accelerometer listener is not
+     * [explodeShapes] with its factor 1.2. Inert on the PC - the phone's accelerometer listener is not
      * registered (no accelerometer, no `shakeSensitivityTheme` setting entry).
      */
     @Suppress("unused")

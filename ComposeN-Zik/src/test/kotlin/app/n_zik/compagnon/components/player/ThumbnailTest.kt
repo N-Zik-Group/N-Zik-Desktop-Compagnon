@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test
 
 /**
  * The pure decision of the player's cover horizontal swipe ([coverSwipeAction]): the accumulated drag
- * distance in px against the sensitivity threshold — right = previous, left = next, nothing in between
+ * distance in px against the sensitivity threshold - right = previous, left = next, nothing in between
  * (the phone's `Player.kt` 1229-1234: strictly beyond the threshold, `delta > threshold` / `delta < -threshold`).
  */
 class ThumbnailTest {

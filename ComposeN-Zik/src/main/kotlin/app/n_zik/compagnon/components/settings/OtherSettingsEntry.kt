@@ -42,7 +42,7 @@ import org.jetbrains.compose.resources.painterResource
  * with its 18 dp icon, the title (s.semiBold) and its text (xs, `textSecondary`), an optional trailing
  * content, the 16 dp chevron. Its press scale (0.95 over 150 ms) is ported as on the phone, where nothing
  * sets the pressed state. [onLongClick] is the PC's inert-entry convention: the call site toasts the
- * phone's description (`Toaster.i`) — the phone has no long-press on this row.
+ * phone's description (`Toaster.i`) - the phone has no long-press on this row.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable

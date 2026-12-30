@@ -32,10 +32,10 @@ import org.jetbrains.compose.resources.painterResource
 
 /**
  * One pill button for [ButtonRow] (port of the phone's
- * `app/n_zik/android/components/dialog/common/ButtonRow.kt` — PC: [icon] is a Compose-resources
+ * `app/n_zik/android/components/dialog/common/ButtonRow.kt` - PC: [icon] is a Compose-resources
  * [DrawableResource] instead of the phone's `Int` res id, drawn fixed-size before the label).
  *
- * [text] renders on a single line — a label wider than its cell is bounded to it and scrolled
+ * [text] renders on a single line - a label wider than its cell is bounded to it and scrolled
  * with a continuous marquee (it may be empty for icon-only pills); [primary] / [danger] pick the
  * accent and the red cancel pill; a disabled [enabled] pill stays visible
  * ([ColorPalette.textDisabled] text) but does not fire [onClick]; [textColor] overrides the
@@ -60,7 +60,7 @@ data class DialogButton(
 internal fun isIconOnly(button: DialogButton): Boolean = button.icon != null && button.text.isEmpty()
 
 /**
- * Overflow-safe row of pill buttons — the single source of every PC dialog button (port of the
+ * Overflow-safe row of pill buttons - the single source of every PC dialog button (port of the
  * phone's `ButtonRow`, issue #896).
  *
  * Every present button gets an equally weighted cell (the phone's `ConfirmDialog` distribution,

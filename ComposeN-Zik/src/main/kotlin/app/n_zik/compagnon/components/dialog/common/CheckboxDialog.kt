@@ -36,10 +36,10 @@ import org.jetbrains.compose.resources.stringResource
  * Port of the phone's `CheckboxDialog` (`app/n_zik/android/components/dialog/common/CheckboxDialog.kt`)
  * with its bases `Dialog` / `InteractiveDialog` / `ConfirmDialog` (the phone's `dialog/common/
  * Dialog.kt`, `InteractiveDialog.kt`, `ConfirmDialog.kt`): a wrap-content card on the shared
- * [DialogFrame] (the PC window bounds — a fixed 560 dp max width, 80 % of the window height — in
+ * [DialogFrame] (the PC window bounds - a fixed 560 dp max width, 80 % of the window height - in
  * place of the phone's screen ratios, `background1`, 8 dp elevation, UI roundness) with the
  * centred `l` semi-bold title, 20 dp, the body (a column of checkable [items], 80 % wide, the
- * phone's [Item.SELECT_ALL] semantics), 20 dp, then the two pills of the shared [ButtonRow] —
+ * phone's [Item.SELECT_ALL] semantics), 20 dp, then the two pills of the shared [ButtonRow] -
  * Cancel (the red `danger`) and Confirm (the accent `primary`, the phone's `ConfirmDialog` roles).
  * Confirm runs [onConfirm] only (the implementation closes the dialog, as on the phone). The base
  * of the phone's `UpdateSongDialog`.

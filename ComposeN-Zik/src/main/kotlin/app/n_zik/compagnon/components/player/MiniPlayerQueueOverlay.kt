@@ -55,7 +55,7 @@ fun MiniPlayerQueueOverlay(
     showSheet: Boolean,
     onDismiss: () -> Unit,
 ) {
-    // Inline resizable queue panel — exact copy of the player's
+    // Inline resizable queue panel - exact copy of the player's
     val queuePanelHeightFraction = remember { Animatable(0f) }
     var isQueuePanelVisible by remember { mutableStateOf(false) }
     val queuePanelCoroutineScope = rememberCoroutineScope()
@@ -128,7 +128,7 @@ internal fun BoxScope.QueuePanel(
 ) {
     val density = LocalDensity.current
 
-    // Scrim — read fraction inside graphicsLayer to avoid recomposition
+    // Scrim - read fraction inside graphicsLayer to avoid recomposition
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -142,7 +142,7 @@ internal fun BoxScope.QueuePanel(
             ) { onDismiss() },
     )
 
-    // Queue panel — height controlled via Modifier.layout to avoid recomposition
+    // Queue panel - height controlled via Modifier.layout to avoid recomposition
     // QueueType.Modern: transparent panel
     val queuePanelBackground = Color.Transparent
     Box(
@@ -222,7 +222,7 @@ internal fun BoxScope.QueuePanel(
             )
         }
 
-        // QueueToolBar at bottom of panel — slides down and fades out when closing.
+        // QueueToolBar at bottom of panel - slides down and fades out when closing.
         // PC (story 11c, the mini-player hidden at 65 %): on the desktop an alpha below 1 renders the layer
 
         // offscreen, clipped to the toolbar's 60 dp, and the mini-player it draws 72 dp above was cut away

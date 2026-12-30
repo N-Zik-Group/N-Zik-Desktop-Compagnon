@@ -19,8 +19,8 @@ import kotlinx.coroutines.launch
 
 /**
  * Port of `MusicAnimation` (phone's `app/it/fast4x/rimusic/ui/components/MusicAnimations.kt` 41) with the
- * phone's `nowPlayingIndicator` (`MusicAnimationType`, served by `ui.settings` since 1.10.0: Bubbles —
- * its default —, Bars, CrazyBars, CrazyPoints; Disabled draws nothing). [isPlaying] is the contract's
+ * phone's `nowPlayingIndicator` (`MusicAnimationType`, served by `ui.settings` since 1.10.0: Bubbles
+ * (its default), Bars, CrazyBars, CrazyPoints; Disabled draws nothing). [isPlaying] is the contract's
  * `isPlaying` (the phone's `onIsPlayingChanged`: false while paused or buffering) instead of a local
  * player listener.
  */

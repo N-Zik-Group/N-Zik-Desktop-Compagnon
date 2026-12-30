@@ -111,7 +111,7 @@ const val MINIPLAYER_APPEAR_FADE_SKIPPED_FRAMES = 2
  * 8 dp shadow, UI roundness), `background2`, the progress drawn under the content in `favoritesOverlay`
  * (`BackgroundProgress.MiniPlayer`), `Monochrome` controls, the scrolling texts (dropped when the
  * "Disable scrolling text" setting is on, the phone's `MiniPlayer.kt` 518, 685, 695), the default buttons
- * (previous, play / pause in its 42 dp box, next, audio output — discover and visualizer are off by
+ * (previous, play / pause in its 42 dp box, next, audio output - discover and visualizer are off by
  * default on the PC too, user decision 2026-10-11: the default row is the transport controls plus the
  * audio output only).
  *
@@ -123,7 +123,7 @@ const val MINIPLAYER_APPEAR_FADE_SKIPPED_FRAMES = 2
  * phone's queue route intercepted into its overlay).
  * The buffering ring (contract 1.4: `currentState.isBuffering`) replaces the play / pause icon while the
  * phone buffers (phone's 727-737: `CircularWavyProgressIndicator` in accent over the text track, 24 dp,
- * stroke 2 dp, with the phone's `&& shouldBePlaying`: the contract 1.10.0 `playWhenReady` — a seek while
+ * stroke 2 dp, with the phone's `&& shouldBePlaying`: the contract 1.10.0 `playWhenReady` - a seek while
  * paused buffers without the ring; an older phone sends no `playWhenReady`, every buffering shows it).
  * Kept as a drag: the phone's swipe-down (its `MainActivity.kt` 2298-2306) stops the phone's playback
  * (`stopRadio + clearMediaItems + stopService`) and the player auto-closes in its 400 ms grace; here
@@ -133,14 +133,14 @@ const val MINIPLAYER_APPEAR_FADE_SKIPPED_FRAMES = 2
  * the pointer frame by frame) and the 250 ms pop back (its `MiniPlayerAutoExpand.kt` tween). The bar
  * also keeps its last track so it stays rendered through the sheet's appear fade (300 ms, 2 heavy
  * frames skipped) and its animated leave (the phone's `dismiss()`, slide + fade, removed once
- * settled) — both at the sheet level in `MainActivity`, as on the phone. The phone's
+ * settled) - both at the sheet level in `MainActivity`, as on the phone. The phone's
  * `disableClosingPlayerSwipingDown` setting is outside the contract, so the PC's bar always answers
  * the drag. The horizontal swipe (phone's `MiniPlayer.kt` 425-489, 525-583 +
- * `MiniPlayerSwipeAction.kt`: a `SwipeToDismissBox` over the bar, the action icon — the like heart
- * for the right swipe (by the track's like state), `play_skip_forward` for the left — revealed on
+ * `MiniPlayerSwipeAction.kt`: a `SwipeToDismissBox` over the bar, the action icon - the like heart
+ * for the right swipe (by the track's like state), `play_skip_forward` for the left - revealed on
  * the `background1` background behind the content, always snap-back (the phone's
  * `confirmValueChange = false`), one action per gesture through the ported [SwipeActionLatch],
- * material3's default positional threshold, no haptics, no doubled touch slop — the phone's
+ * material3's default positional threshold, no haptics, no doubled touch slop - the phone's
  * `WithDoubledTouchSlop` sheet competition does not exist on the PC's mouse) coexists with the
  * vertical dismiss drag: right → the like of the current track (the phone's
  * `rotateSongLikeState`, ported as [rotateTrackLike]: rotation, a no-op without `library.write`),
@@ -153,8 +153,8 @@ const val MINIPLAYER_APPEAR_FADE_SKIPPED_FRAMES = 2
  * device's icon when the sound leaves its default output: here when it plays on this PC. Hidden without the
  * phone's `audio.output` feature (a 1.1 phone).
  * The "discover" and "visualizer" buttons (phone's `MiniPlayer.kt` 1080-1100, 1129-1151) have no contract
- * route: shown, without action (the phone's toggle states — `discover` accented while on, the
- * visualizer accented while active, the discover alpha 0.4 while its radio / auto-fill are off — are
+ * route: shown, without action (the phone's toggle states - `discover` accented while on, the
+ * visualizer accented while active, the discover alpha 0.4 while its radio / auto-fill are off - are
  * phone-side state the wire does not serve); the discover's long press keeps the phone's
  * `discoverinfo` toast.
  * Outside a `Live` session the buttons are dimmed and do nothing.
@@ -187,7 +187,7 @@ fun MiniPlayer(
     // The bar keeps its last track (the phone's mini-player port, its commit 765d811): while the media
     // is gone, the sheet plays its animated leave (its `dismiss()`, in `MainActivity`) and the bar must
 
-    // keep rendering through the whole slide + fade — the phone's 400 ms media grace keeps it composed
+    // keep rendering through the whole slide + fade - the phone's 400 ms media grace keeps it composed
     // that long
     val lastTrack = remember { mutableStateOf<Track?>(null) }
     LaunchedEffect(currentTrack?.id) { currentTrack?.let { lastTrack.value = it } }
@@ -318,7 +318,7 @@ fun MiniPlayer(
         label = "miniPlayerDrag",
     )
     // The phone's `miniPlayerDismissAlpha` (its `MiniPlayerDismissFade.kt`): 1 at rest, fading to 0 as
-    // the bar travels its dismissed distance, linear in between — it follows the pointer on a dismiss
+    // the bar travels its dismissed distance, linear in between - it follows the pointer on a dismiss
 
     // drag (the depop) and fades back in on the pop
     val dismissAlpha = (1f - animatedDragY / slideDistance).coerceIn(0f, 1f)
@@ -332,7 +332,7 @@ fun MiniPlayer(
         SwipeToDismissBox(
             modifier = Modifier
                 .padding(horizontal = 16.dp)
-                // The phone's 528: the 8 dp shadow with its floating navigation bar — the bar the PC always draws
+                // The phone's 528: the 8 dp shadow with its floating navigation bar - the bar the PC always draws
                 .shadow(elevation = 8.dp, shape = shape)
                 .clip(shape),
             state = swipeDismissState,
@@ -466,7 +466,7 @@ fun MiniPlayer(
                         // The like tri-state indicator (contract 1.7, phone's `MiniPlayer.kt` 565-568):
                         // nothing for neutral, `heart` in `favoritesIcon` when liked, the phone's
 
-                        // `heart_dislike` in red when disliked. Information only — the action lives
+                        // `heart_dislike` in red when disliked. Information only - the action lives
                         // in the player's controls and the song's menu.
                         val like = mediaItem.displayedLike
                         if (like != TrackLike.Neutral) {
@@ -613,7 +613,7 @@ fun MiniPlayer(
                             )
                         }
 
-                        // MiniPlayerButton.Discover (phone's 1129-1151): no contract route — shown,
+                        // MiniPlayerButton.Discover (phone's 1129-1151): no contract route - shown,
                         // without action; the phone's on-state icon / accent and its alpha 0.4 while
 
                         // its radio / auto-fill are off are phone-side state the wire does not serve.
@@ -628,7 +628,7 @@ fun MiniPlayer(
                             )
                         }
 
-                        // MiniPlayerButton.Visualizer (phone's 1080-1100): no contract route — shown,
+                        // MiniPlayerButton.Visualizer (phone's 1080-1100): no contract route - shown,
                         // without action (the phone's visualizer overlay and its accent while active
 
                         // are phone-side state the wire does not serve)

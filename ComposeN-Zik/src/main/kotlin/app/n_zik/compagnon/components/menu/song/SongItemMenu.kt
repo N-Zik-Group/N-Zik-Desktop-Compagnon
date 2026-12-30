@@ -61,31 +61,31 @@ import org.jetbrains.compose.resources.stringResource
  *
  * The header: drag handle, the song's `SongItem` on `background1` with its trailing column (`TOOLBAR_ICON_SIZE`
  * wide: the like heart, 20 dp with 4 dp of padding, `heart` in `favoritesIcon` when liked, the phone's
- * `heart_dislike` in red when disliked (since 1.7.1, read from the track's live list — a confirmed like
+ * `heart_dislike` in red when disliked (since 1.7.1, read from the track's live list - a confirmed like
  * write patches it, as on the phone) or `heart_outline` in text when neutral, then the share icon for an
  * online song, 700-760), the divider.
  * The sections in the phone's order (148-240):
  * - online song: Information (information), Playback (start radio, play next, enqueue), Listen Together
  *   (the room entry, then "Suggest to host"), Management (change title / authors / cover, album / artist
- *   browse ids, add to favorites / to a playlist, update, delete, export cached — since 1.7.2 only with
- *   the phone's `library.ffmpeg` — then the waveform refresh), Navigation (go to album, "More of" each
+ *   browse ids, add to favorites / to a playlist, update, delete, export cached - since 1.7.2 only with
+ *   the phone's `library.ffmpeg` - then the waveform refresh), Navigation (go to album, "More of" each
  *   artist), Last.fm (love, unlove);
- * - local song: Information, Management (edit metadata — since 1.7.2 only with the phone's `library.ffmpeg`),
+ * - local song: Information, Management (edit metadata - since 1.7.2 only with the phone's `library.ffmpeg`),
  *   Playback (start radio, play next, enqueue, add to favorites / to a playlist, then the waveform
  *   refresh), export cached (same gate).
  * Wired to the contract: play next and enqueue (`queue/add` `next` / `end`), and since 1.7 the header's
  * like heart (the phone's rotation, `POST /library/songs/{id}/like`) and "Add to favorites" (an explicit
  * `liked` write) when the phone has `library.write`. The others have no contract route: shown, without
  * action. Ported inert (spec `spec-fill-pc-ui-gaps-menus`):
- * - "Update waveform" (the phone's `refreshBtn`, its `SongItemMenu.kt` 354-389) — spec #1, #3, #7, #9:
+ * - "Update waveform" (the phone's `refreshBtn`, its `SongItemMenu.kt` 354-389) - spec #1, #3, #7, #9:
  *   inert, the waveform cache lives on the phone and the contract has no route for it;
- * - "Suggest to host" (`listen_together_suggest`, its `SongItemMenu.kt` 497-532, remote songs only) —
+ * - "Suggest to host" (`listen_together_suggest`, its `SongItemMenu.kt` 497-532, remote songs only) -
  *   spec #2, #8: inert, there is no Listen Together contract route and the PC is never a guest;
- * - the Last.fm section (love / unlove, its `SongItemMenu.kt` 637-662, remote songs only) — spec #4-#6,
+ * - the Last.fm section (love / unlove, its `SongItemMenu.kt` 637-662, remote songs only) - spec #4-#6,
  *   #10-#12: inert, scrobbling is a phone-side network feature with no contract route; the phone gates
  *   it on its scrobbling settings while the spec's "entrées visibles et inertes" shows it unconditionally;
  * - "Add to a playlist" and the "Listen Together" room entry open their sub-menus ([PlaylistsMenu],
- *   [ListenTogetherMenu] — spec #47, #48), PC ports of the phone's sheets, inert in turn.
+ *   [ListenTogetherMenu] - spec #47, #48), PC ports of the phone's sheets, inert in turn.
  * PC only: in the queue, [onRemoveFromQueue] adds "Remove from queue" (`queue/remove`) at the end of
  * Playback, the phone's swipe having no desktop equivalent. The header's share copies the phone's link
  * (`music.youtube.com/watch?v=<id>`) to the clipboard (the desktop's stand-in for the share sheet).
@@ -126,17 +126,17 @@ class SongItemMenu(
         val addToPlaylist = InertMenuItem(Res.drawable.add_in_playlist, Res.string.playlist_action_add) {
             menuState.display { PlaylistsMenu() }
         }
-        // Spec #1, #3, #7, #9: the phone's waveform refresh (`SongItemMenu.kt` 354-389), inert — the
+        // Spec #1, #3, #7, #9: the phone's waveform refresh (`SongItemMenu.kt` 354-389), inert - the
         // waveform cache lives on the phone, no contract route
         val updateWaveform = InertMenuItem(Res.drawable.playing_indicator, Res.string.audio_waveform_action_refresh)
         // Spec #2, #8: the phone's "Suggest to host" (`SongItemMenu.kt` 497-532), remote songs only,
-        // inert — no Listen Together contract route, the PC is never a guest
+        // inert - no Listen Together contract route, the PC is never a guest
         val suggestToHost = InertMenuItem(Res.drawable.musical_notes, Res.string.listen_together_suggest)
         // Spec #48: the room entry opens the phone's room page, ported as [ListenTogetherMenu] (inert in turn)
         val listenTogetherEntry = InertMenuItem(Res.drawable.people, Res.string.listen_together_title, descriptionId = null) {
             menuState.display { ListenTogetherMenu() }
         }
-        // Spec #4-#6, #10-#12: the phone's Last.fm entries (`SongItemMenu.kt` 637-662), inert — scrobbling
+        // Spec #4-#6, #10-#12: the phone's Last.fm entries (`SongItemMenu.kt` 637-662), inert - scrobbling
         // is a phone-side network feature, no contract route
         val lastFmLove = InertMenuItem(Res.drawable.heart, Res.string.lastfm_love)
         val lastFmUnlove = InertMenuItem(Res.drawable.heart_dislike, Res.string.lastfm_unlove)
@@ -305,10 +305,10 @@ class SongItemMenu(
                             // (neutral → liked → disliked → neutral, its default `excludeDislikedSongs`)
 
                             // without closing the sheet; here it writes the phone's target state. Since
-                            // 1.7.1 the state follows the track's live list — the menu collects it (a
+                            // 1.7.1 the state follows the track's live list - the menu collects it (a
 
                             // confirmed write patches it, recomposing the menu, as on the phone, where
-                            // the menu reads the track's own row live) — and the menu's own tap (a local
+                            // the menu reads the track's own row live) - and the menu's own tap (a local
 
                             // optimistic update: as on the phone, the track keeps its new state in the
                             // DB even when the write drops it from the list, a chip its new state no

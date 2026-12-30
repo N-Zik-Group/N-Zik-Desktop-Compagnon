@@ -61,21 +61,21 @@ internal fun dialogFrameCardColor(palette: ColorPalette, isPitchBlack: Boolean):
 
 /**
  * Port of the phone's `DialogFrame` (the phone's
- * `app/n_zik/android/components/dialog/common/DialogFrame.kt`) — the canonical n_zik frame (issue
+ * `app/n_zik/android/components/dialog/common/DialogFrame.kt`) - the canonical n_zik frame (issue
  * #896): a card of [uiRoundnessShape] on the pitch-black-branch `0xFF1A1A1A` / the palette's
  * `background1`, 8 dp elevation, 16 dp card + 24 dp body padding, an optional `l` semi-bold title
  * and a `testTag("dialogFrameCard")` seam.
  *
- * Every PC dialog — themed, updater, ad-hoc, checkbox — must render through this frame, and
+ * Every PC dialog - themed, updater, ad-hoc, checkbox - must render through this frame, and
  * [ButtonRow] is the single source of its action pills: no dialog re-declares its own card or
  * button style.
  *
- * PC deviation (the phone's bounds are monitor ratios — 0.95/0.6/0.8 x `LocalConfiguration` x
+ * PC deviation (the phone's bounds are monitor ratios - 0.95/0.6/0.8 x `LocalConfiguration` x
  * `isLandscape`; on a desktop, `fillMaxWidth` content would grow to 95 % of a 1920 px window):
  * the fixed [maxWidth] cap + the 80 %-of-the-window height cap, via the `LocalWindowInfo` idiom
  * [CheckboxDialog] already uses.
  *
- * As on the phone, the card is the window's root and its body column is NOT scrollable — tall
+ * As on the phone, the card is the window's root and its body column is NOT scrollable - tall
  * content scrolls in an inner column (the [DefaultDialog] idiom); a scrollable body would
  * collapse in `Modifier.weight(1f, fill = false)`.
  */
@@ -91,7 +91,7 @@ fun DialogFrame(
     val palette = colorPalette()
     // The pitch-black setting (a composition read, hoisted out of the card-color decision)
     val isPitchBlack = LocalUiSettings.current.isPitchBlack
-    // The PC window bounds (the `LocalWindowInfo` idiom — the dialog window stands in for the
+    // The PC window bounds (the `LocalWindowInfo` idiom - the dialog window stands in for the
     // phone's screen, as [CheckboxDialog]): fixed [maxWidth] + 80 % of the window's height
     val window = LocalWindowInfo.current.containerSize
     val windowHeightDp = with(LocalDensity.current) { window.height.toDp() }

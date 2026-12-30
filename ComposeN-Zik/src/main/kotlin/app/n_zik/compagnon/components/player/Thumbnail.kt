@@ -80,7 +80,7 @@ enum class CoverSwipeDirection {
     Next,
 }
 
-/** The phone's swipe decision (its `Player.kt` 1229-1234): the accumulated drag distance [deltaX] against [threshold] px — right = [CoverSwipeDirection.Previous], left = [CoverSwipeDirection.Next], nothing in between. */
+/** The phone's swipe decision (its `Player.kt` 1229-1234): the accumulated drag distance [deltaX] against [threshold] px - right = [CoverSwipeDirection.Previous], left = [CoverSwipeDirection.Next], nothing in between. */
 fun coverSwipeAction(deltaX: Float, threshold: Float): CoverSwipeDirection? = when {
     deltaX > threshold -> CoverSwipeDirection.Previous
     deltaX < -threshold -> CoverSwipeDirection.Next
@@ -129,7 +129,7 @@ fun Modifier.playerCoverSwipe(
  *   0.85; [SwipeAnimationNoThumbnail.Fade] slides + fades without scaling;
  *   [SwipeAnimationNoThumbnail.Scale] scales 0.85 only; [SwipeAnimationNoThumbnail.Carousel] and
  *   [SwipeAnimationNoThumbnail.Circle] add the phone's per-variant alpha and scale (its
- *   `Player.kt` 1743-1950) — Circle also clips the cover to a circle with the phone's 20 shadow. The
+ *   `Player.kt` 1743-1950) - Circle also clips the cover to a circle with the phone's 20 shadow. The
  *   phone's 20 blur on Carousel's dragged pages has no enter/exit counterpart in this Compose version.
  * - [coverAnimationEnabled] (the phone's `showCoverThumbnailAnimation`) renders the cover through
  *   [RotateThumbnailCover] in the [coverStyle] disc style and rotates it while it plays
@@ -229,7 +229,7 @@ fun Thumbnail(
                     sizeTransform = SizeTransform(clip = false),
                 )
                 // Carousel: slide + the phone's alpha (2 - startOffset) / 2 (0.5 on an adjacent page)
-                // + its scale 1 - 0.1 * offset (0.9) — its 20 blur has no enter/exit counterpart here
+                // + its scale 1 - 0.1 * offset (0.9) - its 20 blur has no enter/exit counterpart here
                 SwipeAnimationNoThumbnail.Carousel -> ContentTransform(
                     targetContentEnter = slideIntoContainer(
                         towards = slideDirection,
@@ -254,7 +254,7 @@ fun Thumbnail(
                     sizeTransform = SizeTransform(clip = false),
                 )
                 // Circle: slide + the phone's scale 1 + 0.4 * |offset| (1.4) + its alpha (2 - startOffset)
-                // / 2 — the circular clip and the 20 shadow are applied to the content below
+                // / 2 - the circular clip and the 20 shadow are applied to the content below
                 SwipeAnimationNoThumbnail.Circle -> ContentTransform(
                     targetContentEnter = slideIntoContainer(
                         towards = slideDirection,
@@ -357,13 +357,13 @@ fun Thumbnail(
 
 /**
  * Port of `RotateThumbnailCover` (phone's `app/it/fast4x/rimusic/ui/components/themed/
- * RotateThumbnailCover.kt` 47-142): the cover on its disc — the `vinyl_background` / `cd` background
+ * RotateThumbnailCover.kt` 47-142): the cover on its disc - the `vinyl_background` / `cd` background
  * drawable, then the cover on top for [ThumbnailCoverType.Vinyl] (at [imageCoverSize] % of 0.01) and
  * [ThumbnailCoverType.CDwithCover] (85 %); a plain [ThumbnailCoverType.CD] shows the disc only. The
  * CD-with-cover's hub: three centered boxes (the 0.3 ring border, the 0.2 grey disc, the 0.1 black dot).
  *
- * The phone's ring shape computes `p3 = p1 - p2` (the donut) but returns `Outline.Generic(p1)` — the
- * plain outer oval — verbatim; ported as-is with the unused ring kept.
+ * The phone's ring shape computes `p3 = p1 - p2` (the donut) but returns `Outline.Generic(p1)` - the
+ * plain outer oval - verbatim; ported as-is with the unused ring kept.
  */
 @Composable
 private fun RotateThumbnailCover(
@@ -468,7 +468,7 @@ private fun RotateThumbnailCover(
 
 /**
  * Port of `RotateThumbnailCoverAnimation` (the phone's `RotateThumbnailCover.kt` 145-191): the cover
- * turns while it plays — 8000 ms per revolution, linear, forever; on pause it settles with an extra
+ * turns while it plays - 8000 ms per revolution, linear, forever; on pause it settles with an extra
  * 50° over 1250 ms (only once it already turned).
  */
 @Composable

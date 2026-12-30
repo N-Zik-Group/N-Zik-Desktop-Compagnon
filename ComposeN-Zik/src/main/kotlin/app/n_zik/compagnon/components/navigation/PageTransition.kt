@@ -23,7 +23,7 @@ import app.n_zik.compagnon.bridge.state.TransitionEffect
 /**
  * The phone's page transitions (`AppNavigation.kt` 183-230): its `transitionEffect` setting (read since
  * contract 1.10.0, `ui.settings`; `Fade` by default), 350 ms. Forward ([isBack] `false`): its enter / exit
- * transitions. Back ([isBack] `true`, a page closed): its pop transitions — `None` enter and an exit
+ * transitions. Back ([isBack] `true`, a page closed): its pop transitions - `None` enter and an exit
  * sliding Down / Right for the two slides, the same scale / fade / expand otherwise.
  */
 fun <S> AnimatedContentTransitionScope<S>.pageTransition(effect: TransitionEffect, isBack: Boolean = false): ContentTransform {

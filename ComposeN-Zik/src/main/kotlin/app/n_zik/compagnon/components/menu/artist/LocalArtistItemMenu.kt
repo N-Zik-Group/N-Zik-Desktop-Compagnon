@@ -70,9 +70,9 @@ import org.jetbrains.compose.resources.stringResource
  * column of the bookmark and share icons, divider), the Playback section ("Play all local songs" =
  * `queue/play` from the first track, Shuffle) and the Management section (change title, cover, artist
  * browse id: no contract route, shown without action; 94-105). Since 1.7, the bookmark icon (and its
- * thumbnail badge) show the like tri-state (the phone's `likeState`, its 182-196 and 242-252) —
+ * thumbnail badge) show the like tri-state (the phone's `likeState`, its 182-196 and 242-252) -
  * `bookmark` in favoritesIcon when followed, the phone's `bookmark_slash` in red when disliked,
- * `bookmark_outline` in text when neutral — and a tap rotates it (neutral → followed → disliked →
+ * `bookmark_outline` in text when neutral - and a tap rotates it (neutral → followed → disliked →
  * neutral, the phone's `rotateLikeState`) and writes the phone's target state (`library.write`);
  * without the feature it stays an inert indicator (no icon change, no toast). Since 1.7.2 (the lists' `dislikeMode`):
  * the phone's "disliked" mode off makes the tap a binary toggle (followed → neutral, otherwise →
@@ -109,7 +109,7 @@ class LocalArtistItemMenu(
         }
         ListMenu.SectionTitle(stringResource(Res.string.common_playback_section_title))
         // Spec #13: the phone's online artist "Start radio" (`OnlineArtistItemMenu.kt` 385-417,
-        // `start_radio`, empty long press), ported at the head of Playback: inert — the radio is a
+        // `start_radio`, empty long press), ported at the head of Playback: inert - the radio is a
 
         // phone-side playback feature, no contract route
         InertMenuItem(Res.drawable.radio, Res.string.radio_action_start).ListMenuItem()

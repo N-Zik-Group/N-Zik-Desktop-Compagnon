@@ -36,7 +36,7 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * Port of `BlurredCover` (phone's `app/kreate/android/screens/player/background/BlurredCover.kt` 32-129): the
  * current cover, fitted in a square of the screen's longest side, scaled to its diagonal, blurred by the
- * phone's `BlurAdjuster` strength when the cover is shown (`showthumbnail`) or `noblur` is off — the phone's
+ * phone's `BlurAdjuster` strength when the cover is shown (`showthumbnail`) or `noblur` is off - the phone's
  * `showThumbnail || !noBlur` rule, no blur otherwise (lyrics and visualizer are not ported), turning in 30 s
  * when its rotating
  * cover is on, then the black backdrop. Since contract 1.10.0 (`ui.settings`) the adjuster is the phone's

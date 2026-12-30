@@ -68,34 +68,34 @@ import org.jetbrains.compose.resources.stringResource
  * Port of `LocalPlaylistItemMenu` (phone's `app/n_zik/android/components/menu/playlist/LocalPlaylistItemMenu.kt`),
  * list style.
  *
- * Kept: the header (`PlaylistItemDisplay`: drag handle, 64 dp thumbnail — library icon, single image or
- * 2×2 grid —, name, "N Songs", the 48 dp trailing column with the "open" icon, divider) and, in the
+ * Kept: the header (`PlaylistItemDisplay`: drag handle, 64 dp thumbnail (library icon, single image or
+ * 2×2 grid), name, "N Songs", the 48 dp trailing column with the "open" icon, divider) and, in the
  * phone's order, "Playback" (Shuffle, Play next) and "Management" (Enqueue, download, remove all
  * downloaded songs, rename, delete). Wired to the contract: shuffle, play next, enqueue (on an empty
  * playlist, the phone's `no_song_found` error with the menu kept open, its 392-423). No Pin entry:
  * the phone's pin lives only in its `PlaylistsItemGridMenu` / toolbar (audit 2026-10-09, zone 4, fixed).
  * The header's "open" (the phone's 306-317): a playlist without a browse id opens its local page
- * ([onOpen]); a YouTube one opens the phone's online playlist route — NOT LINKED (no contract data), no
+ * ([onOpen]); a YouTube one opens the phone's online playlist route - NOT LINKED (no contract data), no
  * action. The other entries have no contract route: shown, without action.
  * The phone's show conditions (its 479-488): rename off on the rewind playlists (their language-neutral
  * name) and on the non-editable playlists, change id and delete off on the non-editable playlists.
  * Since 1.7.2 (the wire's `browseId`): the header's bookmark toggle (the phone's `canBeBookmarked`: a
- * playlist whose browse id is not the `modified:` prefix — its `POST /library/playlists/{id}/bookmark`;
+ * playlist whose browse id is not the `modified:` prefix - its `POST /library/playlists/{id}/bookmark`;
  * the icon and badge follow a local state flipped on the tap, rolled back on a failure, the phone's toast
  * after the confirmed write, its 429, 557-581; inert without `library.write`. As on the phone, the
- * header has no "special playlists" refusal: only its toolbar / grid entry refuses `LM` / `SE` — the
+ * header has no "special playlists" refusal: only its toolbar / grid entry refuses `LM` / `SE` - the
  * contract §1.1 lists the refusal for the write route, see the audit), the change-id
  * entry (the phone's 484-486: a bookmarked YouTube playlist or a browse id starting with its
- * `modified:` / `VL` prefix, inert — no contract route) and the custom cover over the thumbnail.
- * The Navigation section of a YouTube playlist: "More of" (the phone's channel entry, no suffix — spec
+ * `modified:` / `VL` prefix, inert - no contract route) and the custom cover over the thumbnail.
+ * The Navigation section of a YouTube playlist: "More of" (the phone's channel entry, no suffix - spec
  * #18, its `OnlinePlaylistItemMenu.kt` 482-493; no channel name on the PC), "Listen on YouTube" (opens its
  * page in the desktop browser, the phone's 510-525). Not shown: the per-playlist auto-sync toggle (spec
- * #14, the phone's `LocalPlaylistItemMenu.kt` 529-545) — the phone gates it on its YouTube sync, which
+ * #14, the phone's `LocalPlaylistItemMenu.kt` 529-545) - the phone gates it on its YouTube sync, which
  * the PC never has (as the "Filter by" chip and the toolbars' sync buttons).
  * Ported inert from the phone's online playlist menu (its `OnlinePlaylistItemMenu.kt`, spec #15-#17):
- * "Add to a playlist" (#16, 386-398 — opens [PlaylistsMenu], spec #47) and "Import playlist" (#17,
+ * "Add to a playlist" (#16, 386-398 - opens [PlaylistsMenu], spec #47) and "Import playlist" (#17,
  * 448-462, icon `add_in_playlist`) at the end of Management, and the header's share (#15, 292-306) at the
- * end of the trailing column — inert, no contract route.
+ * end of the trailing column - inert, no contract route.
  * The entries without a contract route show the phone's help on a right click, except the ones whose phone long
  * press is empty (download, remove all downloaded songs, rename, delete, listen on YouTube, add to a
  * playlist, import, more of, share).
@@ -127,10 +127,10 @@ class LocalPlaylistItemMenu(
                 InertMenuItem(Res.drawable.title_edit, Res.string.playlist_rename_dialog_title, descriptionId = null).ListMenuItem()
             }
             // Since 1.7.2: change id on a YouTube playlist (the wire's `isBookmarked` IS the phone's
-            // `isYoutubePlaylist` column, `LibraryMapping.kt` 166 — the audit's "isBookmarked instead of
+            // `isYoutubePlaylist` column, `LibraryMapping.kt` 166 - the audit's "isBookmarked instead of
 
             // isYoutubePlaylist" was checked: same condition) or one whose browse id starts
-            // with the phone's "modified:" / "VL" prefix (its 484-486); inert — no contract route
+            // with the phone's "modified:" / "VL" prefix (its 484-486); inert - no contract route
             if (playlist.isBookmarked ||
                 playlist.browseId?.startsWith("modified:") == true ||
                 playlist.browseId?.startsWith("VL") == true
@@ -140,7 +140,7 @@ class LocalPlaylistItemMenu(
             InertMenuItem(Res.drawable.trash, Res.string.common_action_delete, descriptionId = null).ListMenuItem()
         }
         // Spec #16-#17: the phone's online playlist entries (`OnlinePlaylistItemMenu.kt` 386-398,
-        // 448-462), at the end of Management, phone order (add to a playlist, then import): inert — no
+        // 448-462), at the end of Management, phone order (add to a playlist, then import): inert - no
 
         // contract route; "Add to a playlist" opens [PlaylistsMenu] (spec #47)
         InertMenuItem(Res.drawable.add_in_playlist, Res.string.playlist_action_add) {
@@ -148,16 +148,16 @@ class LocalPlaylistItemMenu(
         }.ListMenuItem()
         InertMenuItem(Res.drawable.add_in_playlist, Res.string.playlist_action_import).ListMenuItem()
 
-        // Section: Navigation — a YouTube playlist (the wire's `isBookmarked` = the phone's
+        // Section: Navigation - a YouTube playlist (the wire's `isBookmarked` = the phone's
         // `isYoutubePlaylist`): "Listen on YouTube" opens its `music.youtube.com` page (the phone's 510-525)
         val browseId = playlist.browseId
         if (playlist.isBookmarked) {
             ListMenu.SectionTitle(stringResource(Res.string.common_navigation_section_title))
             // Spec #18: the phone's channel "More of" (its `OnlinePlaylistItemMenu.kt` 482-493), no suffix
-            // — no channel name on the PC; inert, no contract route
+            // - no channel name on the PC; inert, no contract route
             InertMenuItem(Res.drawable.people, Res.string.artist_more_from).ListMenuItem()
             ListenOnYouTube(browseId).ListMenuItem()
-            // Spec #14: no per-playlist auto-sync toggle — the phone gates it on `isYouTubeSyncEnabled()` (its
+            // Spec #14: no per-playlist auto-sync toggle - the phone gates it on `isYouTubeSyncEnabled()` (its
             // `LocalPlaylistItemMenu.kt` 529-545), never true on the PC (no YouTube sync), like the filter chip
 
             // and the toolbars' sync buttons
@@ -179,7 +179,7 @@ class LocalPlaylistItemMenu(
     /**
      * The phone's header bookmark (its `LocalPlaylistItemMenu.kt` 557-581, the 1.7.2 write): no "special
      * playlists" refusal there (only its toolbar / grid entry has one); the local state flips at once,
-     * the phone's toast follows the confirmed write, a failure rolls the state back — inert without
+     * the phone's toast follows the confirmed write, a failure rolls the state back - inert without
      * `library.write`.
      */
     private fun onBookmarkToggle(writes: LibraryActions?, current: Boolean, onState: (Boolean) -> Unit) {
@@ -201,7 +201,7 @@ class LocalPlaylistItemMenu(
         val marquee: Modifier = if (settings.disableScrollingText) Modifier else Modifier.basicMarquee(iterations = Int.MAX_VALUE)
 
         // The phone's `canBeBookmarked` (its `Playlist.kt` 28): a playlist whose browse id is not the
-        // "modified:" prefix (`null` counts — the header bookmark of a local playlist)
+        // "modified:" prefix (`null` counts - the header bookmark of a local playlist)
         val canBookmark = playlist.browseId?.startsWith("modified:") == false
 
         // The §10.2 writes (since 1.7.2), resolved here (the click callback is not composable)
@@ -361,7 +361,7 @@ class LocalPlaylistItemMenu(
                     )
 
                     // Spec #15: the phone's online playlist header share (its
-                    // `OnlinePlaylistItemMenu.kt` 292-306), inert — the share sheet has no desktop
+                    // `OnlinePlaylistItemMenu.kt` 292-306), inert - the share sheet has no desktop
 
                     // equivalent here, no contract route
                     IconButton(

@@ -77,7 +77,7 @@ class PaletteFadeModel {
  * while the global palette switches in a single step.
  *
  * Only the wrapped subtree (player / mini-player) recomposes during the
- * transition — the rest of the app applies the new palette instantly, which
+ * transition - the rest of the app applies the new palette instantly, which
  * keeps track changes cheap.
  */
 @Composable

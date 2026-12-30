@@ -112,7 +112,7 @@ internal val VIOLET_ACCENT = Color(0.54509807f, 0.36078432f, 0.9647059f)
  * `UserSettings` with the phone's defaults, so the default render is the phone's
  * `PlayerBackgroundColors.AnimatedGradient` with `AnimatedGradient.M3EMorphingCover`.
  *
- * - Background: the phone's six modes (`Player.kt` 906-1184) — blurred cover, palette, cover colour, theme
+ * - Background: the phone's six modes (`Player.kt` 906-1184) - blurred cover, palette, cover colour, theme
  *   colour, the two gradients and the animated gradient (its 17 styles: the fluid / M3E brush rotations,
  *   the 30 s linear rotation and the phone's HypnoticCanvas shaders).
  * - Top bar (90 % wide, 30 dp): the chevron that closes the player, the app logo (closes it too, the phone
@@ -136,9 +136,9 @@ internal val VIOLET_ACCENT = Color(0.54509807f, 0.36078432f, 0.9647059f)
  * next, the phone's `playerSwipeSensitivity`, its `Player.kt` 942-974, 1218-1241) beside the double tap.
  * Not in `UserSettings` (the phone's keys, off by default): `bottomGradient` / `blackgradient` (the PC
  * renders their false branches) and `shakeSensitivityTheme` (its shape perturbation is ported in
- * [shakeShapes], never triggered — no accelerometer on a PC).
+ * [shakeShapes], never triggered - no accelerometer on a PC).
  * Not linked (audit 2026-10-10 pass 5): a click on the title / artists (the phone's `Modern.kt`
- * 172-180, 333-345: its album / artist route) does nothing — the open page needs the album / artist
+ * 172-180, 333-345: its album / artist route) does nothing - the open page needs the album / artist
  * header the player state does not carry; only the icons' routes are documented above.
  */
 @Composable
@@ -187,7 +187,7 @@ fun Player(
     @Suppress("VARIABLE_WITH_REDUNDANT_INITIALIZER")
     var coverSwatchesLoaded by remember { mutableStateOf(false) }
 
-    // The phone's `lightTheme` (`Player.kt`): `Light`, or `System` on a light desktop — its
+    // The phone's `lightTheme` (`Player.kt`): `Light`, or `System` on a light desktop - its
     // `colorPaletteMode`, read since contract 1.10.0 (`ui.settings`; `Dark` by default)
     val uiSettings = LocalUiSettings.current
     val systemDark = androidx.compose.foundation.isSystemInDarkTheme()
@@ -266,7 +266,7 @@ fun Player(
         )
 
         // The phone's `valueGrad` / `tempGradient` (its `Player.kt` 883-902): `Random` picks a style per
-        // track — its indices 2..13 (`M3EMorphingTheme`..`Stage`), never a fluid gradient nor another `Random`
+        // track - its indices 2..13 (`M3EMorphingTheme`..`Stage`), never a fluid gradient nor another `Random`
         var valueGrad by remember { mutableStateOf(2) }
         var tempGradient by remember { mutableStateOf(AnimatedGradient.Linear) }
         if (animatedGradient == AnimatedGradient.Random) {

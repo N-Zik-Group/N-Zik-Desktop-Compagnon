@@ -31,11 +31,11 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * Port of the toolbar toggle of the phone's `ItemSelector` (`app/n_zik/android/components/tab/ItemSelector.kt`):
- * a click hides the open menu and flips [isActive] — `checked_filled` / "Deselect" while active,
+ * a click hides the open menu and flips [isActive] - `checked_filled` / "Deselect" while active,
  * `unchecked_outline` / "Select" otherwise. While active, the lists show an unchecked box on each row or
  * card ([SongRowSelectionBox], [CardSelectionBox]).
  *
- * Adaptation: no item can be checked — the PC has no group action, so the boxes stay unchecked and a click
+ * Adaptation: no item can be checked - the PC has no group action, so the boxes stay unchecked and a click
  * on one does nothing; the row or card click keeps its own action. The state is the screen's own
  * (`remember`, [rememberItemSelector]), never persisted.
  */

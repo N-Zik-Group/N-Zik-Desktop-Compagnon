@@ -76,7 +76,7 @@ fun playlistThumbnails(firstTracks: List<Track>?, artworkTrackId: String?, sizeP
 
 /**
  * Port of `ThumbnailRenderer` (`PlaylistItem.kt` 97): a 2×2 mosaic from 4 thumbnails, else the first
- * one. All decorative — no `contentDescription` (the playlist's name is the adjacent readable label;
+ * one. All decorative - no `contentDescription` (the playlist's name is the adjacent readable label;
  * the phone's legacy tokens `corner.toString()` / "fullSizeRender" were developer leftovers, not
  * accessibility text).
  */
@@ -109,12 +109,12 @@ fun BoxWithConstraintsScope.ThumbnailRenderer(
  *
  * The origin icon at the top start, 40 dp with 5 dp of padding (`PlaylistItem.kt` 301-340), since 1.7
  * from the contract's [isPinned] and [origin], with the phone's own assets: the pinned playlists
- * (the `pinned:` name prefix) show the pin in accent with priority, then the origin — `ic_launcher` in
+ * (the `pinned:` name prefix) show the pin in accent with priority, then the origin - `ic_launcher` in
  * its own colours (local), `stat_month` / `stat_year` in accent (the monthly / yearly rewind, since
  * 1.7.1), `musical_notes` in accent (the all-time rewind, and the legacy 1.7 `rewind` wire value),
  * `ytmusic` in red (YouTube Music), `spotify` and `riplay` in their own colours. The lock badge
- * (`Playlist.kt` 101-114, since 1.7.1) — the phone's themed card only: the grid cards of the phone's
- * playlists tab carry no lock badge — is drawn when [lockBadge] is `true`: `locked` in red, 18 dp at
+ * (`Playlist.kt` 101-114, since 1.7.1) - the phone's themed card only: the grid cards of the phone's
+ * playlists tab carry no lock badge - is drawn when [lockBadge] is `true`: `locked` in red, 18 dp at
  * the bottom start. The bookmark badge of a bookmarked YouTube playlist
  * (`PlaylistItem.kt` 362-371): 12 dp in `favoritesIcon` at the bottom start, outside the clip,
  * like on the phone. The name honours the "Disable scrolling text" setting (the phone's
@@ -135,7 +135,7 @@ fun PlaylistItem(
     /** Since 1.7: a bookmarked YouTube playlist, for its bookmark badge. */
     isBookmarked: Boolean = false,
     /**
-     * Since 1.7.1: the phone's themed-card lock badge (`Playlist.kt` 101-114) — the grid cards of the
+     * Since 1.7.1: the phone's themed-card lock badge (`Playlist.kt` 101-114) - the grid cards of the
      * phone's playlists tab carry no lock badge, so it is `false` there.
      */
     lockBadge: Boolean = false,
@@ -226,7 +226,7 @@ fun PlaylistItem(
                     }
 
                     // The lock badge (contract 1.7.1, phone's `Playlist.kt` 101-114): the themed card of a
-                    // non-editable YouTube playlist — the red `locked` icon in an `text` circle, 18 dp, at
+                    // non-editable YouTube playlist - the red `locked` icon in an `text` circle, 18 dp, at
 
                     // the bottom start, inside the thumbnail clip, like on the phone
                     if (lockBadge) {
@@ -247,7 +247,7 @@ fun PlaylistItem(
             }
 
             // The bookmark badge (contract 1.7, phone's `PlaylistItem.kt` 362-371): a bookmarked YouTube
-            // playlist, 12 dp in `favoritesIcon` at the bottom start — outside the clip, like on the phone
+            // playlist, 12 dp in `favoritesIcon` at the bottom start - outside the clip, like on the phone
             if (isBookmarked) {
                 HeaderIconButton(
                     onClick = {},

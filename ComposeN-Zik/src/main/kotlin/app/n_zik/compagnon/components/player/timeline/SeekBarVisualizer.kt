@@ -81,7 +81,7 @@ fun interface WaveInteraction {
 
 /**
  * Port of `SeekBarVisualizer` (phone's
- * `app/n_zik/android/extensions/audiobar/views/SeekBarVisualizer.kt` 65-286) — the
+ * `app/n_zik/android/extensions/audiobar/views/SeekBarVisualizer.kt` 65-286) - the
  * [app.n_zik.compagnon.enums.PlayerTimelineType.VisualizerBar] timeline: pill waves across the
  * width, played pills in the accent, a 2 dp thumb while paused, tap / drag seeking. The phone
  * drives the pill heights from a live mic FFT snapshot when the permission is granted; the PC

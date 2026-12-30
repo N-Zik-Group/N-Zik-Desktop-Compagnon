@@ -13,7 +13,7 @@ class SeekBarWavedTest {
         assertEquals(5f, WAVE_STROKE.value)
         assertEquals(5f, WAVE_LENGTH.value)
 
-        // The dp to px resolution itself — the mechanism behind the desktop bug — at the
+        // The dp to px resolution itself - the mechanism behind the desktop bug - at the
         // desktop (1x) and the phone's (~3x) densities.
         with(Density(1f, 1f)) {
             assertEquals(5f, WAVE_STROKE.toPx())

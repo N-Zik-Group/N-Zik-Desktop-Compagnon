@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test
 
 /**
  * The deterministic fallback amplitudes of the AudioWaves timeline ([audioWaveAmplitudes]): the same
- * media id always yields the same 150 bars (seeded by the track id — the PC never decodes audio), a
+ * media id always yields the same 150 bars (seeded by the track id - the PC never decodes audio), a
  * different id a different pattern, every bar mapped to 5-100.
  */
 class SeekBarStaticAudioWavesTest {

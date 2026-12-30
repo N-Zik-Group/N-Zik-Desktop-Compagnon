@@ -51,7 +51,7 @@ import kotlinx.coroutines.launch
 
 /**
  * Port of `MenuState` (phone's `app/it/fast4x/rimusic/ui/components/Menu.kt` 32-70): the menu sheet's content
- * stack — [display] pushes a menu (a sub-menu over the open one, a fresh stack when closed), [pop] goes back
+ * stack - [display] pushes a menu (a sub-menu over the open one, a fresh stack when closed), [pop] goes back
  * to the previous one or closes, [transitionKey] drives the horizontal slide (forward on a push, backward
  * on a pop).
  */
@@ -126,7 +126,7 @@ internal fun menuSheetSnapFraction(fraction: Float): Float? = when {
  * 2268-2300): a 48 dp zone along the top edge (the same zone as the queue's handle) moves the sheet
  * between the partial half and the full height; on release it snaps to the full above
  * [MENU_SHEET_FULL_THRESHOLD], closes below [MENU_SHEET_CLOSE_THRESHOLD] and back to the half in
- * between — the drag gesture only consumes moved pointers, so the menus' clicks (handle bar, header
+ * between - the drag gesture only consumes moved pointers, so the menus' clicks (handle bar, header
  * icons) pass through the zone unchanged. A new content slides in horizontally (`AnimatedContent`,
  * 300 ms, `MainActivity.kt` 2423-2438).
  */
@@ -200,7 +200,7 @@ fun BottomSheetMenu(state: MenuState, modifier: Modifier = Modifier) {
                     }
                 }
 
-                // Drag zone — the ported sheet drag (see the KDoc): 48 dp along the top edge, over the
+                // Drag zone - the ported sheet drag (see the KDoc): 48 dp along the top edge, over the
                 // menus' own drag handle. A click is not a drag, so it passes through to the content
                 Box(
                     modifier = Modifier

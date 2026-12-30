@@ -76,14 +76,14 @@ const val MENU_THUMBNAIL_SIZE_PX = 128
  * `spec-fill-pc-ui-gaps-menus` #47): the playlists already read, everything inert there. Since 1.7.2,
  * the bookmark icon is the phone's tri-state (its
  * `AlbumItemMenu.kt` 332-399: `bookmark` in `favoritesIcon` when bookmarked, the phone's
- * `bookmark_slash` in red when disliked, `bookmark_outline` in text when neutral — with the phone's
+ * `bookmark_slash` in red when disliked, `bookmark_outline` in text when neutral - with the phone's
  * 12 dp badge of a non-neutral album on the thumbnail): a tap rotates the state (neutral → bookmarked
  * → disliked → neutral, the phone's `rotateLikeState`) or, with the phone's "disliked" mode off
  * (feature `library.dislikeMode`), toggles it, and writes the phone's target state (`POST
  * /library/albums/{id}/like`, with the phone's toasts); a phone before 1.7.2 keeps its 1.7 binary
  * route; without the `library.write` feature it stays an inert indicator (no icon change, no toast).
  * The share icon copies the phone's fallback link (`music.youtube.com/browse/<id>`, its 405-414: the
- * album's `shareUrl` is not in the contract) to the clipboard — the desktop's share.
+ * album's `shareUrl` is not in the contract) to the clipboard - the desktop's share.
  */
 class AlbumItemMenu(
     private val album: Album,
@@ -199,7 +199,7 @@ class AlbumItemMenu(
                     }
 
                     // The phone's badge (its `AlbumItemMenu.kt` 261-275): 12 dp at the bottom start of a
-                    // non-neutral album — `bookmark` in `favoritesIcon` when bookmarked, the phone's
+                    // non-neutral album - `bookmark` in `favoritesIcon` when bookmarked, the phone's
 
                     // `bookmark_slash` in red when disliked
                     if (likeState != AlbumLike.Neutral) {

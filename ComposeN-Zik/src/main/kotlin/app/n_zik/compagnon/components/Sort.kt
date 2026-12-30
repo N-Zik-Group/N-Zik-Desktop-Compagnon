@@ -38,7 +38,7 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-/** An entry of a sort menu: the label and the icon of one value of the phone's sort enum, and the value it selects — or `null` when the option has no contract route (it is shown like on the phone, but a click does nothing). */
+/** An entry of a sort menu: the label and the icon of one value of the phone's sort enum, and the value it selects - or `null` when the option has no contract route (it is shown like on the phone, but a click does nothing). */
 data class SortOption<T>(
     val labelId: StringResource,
     val iconId: DrawableResource,
@@ -63,7 +63,7 @@ val songSortOptions = listOf(
 
 /**
  * The songs options on a phone without `library.sort` (contract < 1.6): the same 12 entries, but only
- * Title, Artist and PlayTime have a contract route — the rest are shown like on the phone, without effect.
+ * Title, Artist and PlayTime have a contract route - the rest are shown like on the phone, without effect.
  */
 val legacySongSortOptions: List<SortOption<SongSort>> = listOf(
     SortOption(Res.string.library_sort_title, Res.drawable.text, SongSort.Title),

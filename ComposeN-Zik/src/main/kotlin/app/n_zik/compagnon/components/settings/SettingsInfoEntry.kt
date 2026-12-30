@@ -29,7 +29,7 @@ import org.jetbrains.compose.resources.painterResource
 
 /**
  * Port of the phone's `OtherInfoSettingsEntry` (phone's
- * `app/it/fast4x/rimusic/ui/screens/settings/SettingsScreen.kt` 971-1036): the read-only settings row —
+ * `app/it/fast4x/rimusic/ui/screens/settings/SettingsScreen.kt` 971-1036): the read-only settings row -
  * the same 32 dp accent badge with its 18 dp icon, the title (s.semiBold) and its text (xs,
  * `textSecondary`) as [OtherSettingsEntry], but with NO chevron and NO click: it only displays its
  * information (the network-status and maintenance-status rows of the PC settings).

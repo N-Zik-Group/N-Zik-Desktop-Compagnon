@@ -7,8 +7,8 @@ import org.junit.jupiter.api.Test
 
 /**
  * Pins the shared dialog framework (spec `spec-dialog-framework-port`, issue #896): every PC
- * dialog surface renders through the single shared [DialogFrame] (one card chrome — the pitch
- * black branch, the 8 dp elevation, the 560 / 420 dp width cap + the 80 % height cap — with no
+ * dialog surface renders through the single shared [DialogFrame] (one card chrome - the pitch
+ * black branch, the 8 dp elevation, the 560 / 420 dp width cap + the 80 % height cap - with no
  * per-dialog card re-declaration) and the shared [ButtonRow] (one pill language, the phone's
  * roles); the gen-1 `DialogTextButton` is gone; the two updater dialogs no longer re-declare
  * their off-pattern 420 dp / elevation-4 chrome.
@@ -47,11 +47,11 @@ class DialogFrameworkSharedSourceTest {
             val text = file.readText()
             assertFalse(
                 text.contains("import androidx.compose.material3.Card"),
-                "$file imports material3 Card — the frame is the single card chrome",
+                "$file imports material3 Card - the frame is the single card chrome",
             )
             assertFalse(
                 text.contains("CardDefaults.cardElevation"),
-                "$file re-declares its own Card elevation — the frame is the single card chrome",
+                "$file re-declares its own Card elevation - the frame is the single card chrome",
             )
         }
     }
@@ -62,11 +62,11 @@ class DialogFrameworkSharedSourceTest {
             val text = file.readText()
             assertFalse(
                 text.contains("import androidx.compose.ui.window.Dialog"),
-                "$file opens its own raw Dialog window — the shared DialogFrame owns the window",
+                "$file opens its own raw Dialog window - the shared DialogFrame owns the window",
             )
             assertFalse(
                 text.contains("import androidx.compose.ui.window.DialogProperties"),
-                "$file imports DialogProperties for its own window — the shared DialogFrame owns the window",
+                "$file imports DialogProperties for its own window - the shared DialogFrame owns the window",
             )
         }
     }
@@ -84,7 +84,7 @@ class DialogFrameworkSharedSourceTest {
     fun `the gen-1 dialog text button is gone`() {
         assertFalse(
             File("src/main/kotlin/app/n_zik/compagnon/components/themed/DialogTextButton.kt").exists(),
-            "DialogTextButton.kt must be deleted — ButtonRow is the single source of every dialog button",
+            "DialogTextButton.kt must be deleted - ButtonRow is the single source of every dialog button",
         )
     }
 
@@ -98,11 +98,11 @@ class DialogFrameworkSharedSourceTest {
             val text = file.readText()
             assertFalse(
                 text.contains("widthIn(max = 4"),
-                "$file re-declares the 420 dp chrome — the frame carries the width cap (maxWidth = 420.dp)",
+                "$file re-declares the 420 dp chrome - the frame carries the width cap (maxWidth = 420.dp)",
             )
             assertFalse(
                 text.contains("defaultElevation = 4"),
-                "$file re-declares the elevation-4 cards — the frame carries the card chrome (8 dp elevation)",
+                "$file re-declares the elevation-4 cards - the frame carries the card chrome (8 dp elevation)",
             )
         }
     }

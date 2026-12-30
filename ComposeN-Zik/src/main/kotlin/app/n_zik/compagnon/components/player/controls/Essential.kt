@@ -75,8 +75,8 @@ import org.jetbrains.compose.resources.stringResource
  * long press (a right click too) opening [onShowSpeedPlayerDialog], the speed shown in the button when it is not
  * 1.0x, next, the repeat button (`off` → `one` → `all`, `player/repeat`).
  * The 26 dp like button comes first (phone's 442-470: `heart` in `favoritesIcon` when the track is liked,
- * `heart_outline` otherwise). Since contract 1.7 it shows the tri-state — the phone's `heart_dislike` in
- * red when disliked — and writes the phone's rotation (`library.write`): without the feature it stays an
+ * `heart_outline` otherwise). Since contract 1.7 it shows the tri-state - the phone's `heart_dislike` in
+ * red when disliked - and writes the phone's rotation (`library.write`): without the feature it stays an
  * inert indicator, as in contract v1. Since 1.7.2 (`library.dislikeMode`): the phone's "disliked" mode off
  * makes the tap a binary toggle, as its own player button does, with the phone's toast of the result.
  * The buffering ring (contract 1.4: `isBuffering`) replaces the play / pause icon while the phone buffers

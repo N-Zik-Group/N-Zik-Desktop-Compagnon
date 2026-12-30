@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test
 
 /**
  * The "Add to playlist" sub-menu's list (spec `spec-fill-pc-ui-gaps-menus` #47, matrix row
- * "Sous-menu Ajouter à une playlist"): the phone's split (its `PlaylistsMenu.kt` 182-190) — the
+ * "Sous-menu Ajouter à une playlist"): the phone's split (its `PlaylistsMenu.kt` 182-190) - the
  * pinned section first (a pure pin check, even for a generated playlist), the rest minus the
  * generated rewind and legacy `monthly:` playlists, which are never add-to targets.
  */

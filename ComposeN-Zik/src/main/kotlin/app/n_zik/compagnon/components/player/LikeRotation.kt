@@ -13,15 +13,15 @@ import org.jetbrains.compose.resources.StringResource
 
 /**
  * The phone's `YouTubeSync.rotateSongLikeState` (`YouTubeSync.kt` 44-116, 174-183), shared by the player's
- * heart and the cover's double tap (the phone's `Player.kt` 1205-1215): the next state — the rotation
- * neutral → liked → disliked → neutral, or with the phone's "disliked" mode off the binary toggle — is
+ * heart and the cover's double tap (the phone's `Player.kt` 1205-1215): the next state - the rotation
+ * neutral → liked → disliked → neutral, or with the phone's "disliked" mode off the binary toggle - is
  * written (`library.write`) and, once the phone confirmed it (the phone toasts after its DB write), the
- * phone's toast of the resulting state — `rotateSongLikeState`'s three messages in both modes (its toggle
- * branch toasts `removed_from_dislikes` too) — the title and artists cleaned of the phone's prefixes as
+ * phone's toast of the resulting state - `rotateSongLikeState`'s three messages in both modes (its toggle
+ * branch toasts `removed_from_dislikes` too) - the title and artists cleaned of the phone's prefixes as
  * its `cleanPrefix` does.
  * Not ported (the phone's side effects of the same call): `insertIgnore` of a track absent from its
  * database (the PC's write answers `404` "not found" instead), `downloadOnLike`, the YouTube Music push
- * and its `songs_liked_yt*` toasts — phone-only sync settings the contract does not serve.
+ * and its `songs_liked_yt*` toasts - phone-only sync settings the contract does not serve.
  */
 fun rotateTrackLike(track: Track, writes: LibraryActions?, rotationEnabled: Boolean) {
     // Without `library.write` nothing is written: no success toast either (the heart is an indicator)

@@ -11,12 +11,12 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * A toolbar button of the phone that has no contract route (story 11c): drawn exactly like the phone's
  * (same icon, size, colour, ripple), and its click has no effect. Its title is the phone's own (the
- * button's `Descriptive.messageId`), so the [EllipsisMenuComponent] lists it like the phone's buttons —
- * labelled — when it overflows the row. Its right click shows that title as the phone's long-click
+ * button's `Descriptive.messageId`), so the [EllipsisMenuComponent] lists it like the phone's buttons -
+ * labelled - when it overflows the row. Its right click shows that title as the phone's long-click
  * description (`Descriptive`).
  *
  * [onOpen] (default: no-op) is called on a short click when the button opens a sub-menu that exists on the
- * PC (`PlaylistsMenu` for the phone's "Add to playlist" sheet — spec `spec-fill-pc-ui-gaps-menus` #47):
+ * PC (`PlaylistsMenu` for the phone's "Add to playlist" sheet - spec `spec-fill-pc-ui-gaps-menus` #47):
  * the short click is still inert otherwise, no contract route is called.
  */
 class InertButton(
