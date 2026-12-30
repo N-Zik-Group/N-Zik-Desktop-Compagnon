@@ -5,6 +5,9 @@ on:
   schedule:
     - cron: '0 0 * * *'  # Every day at 0AM
 
+permissions:
+  contents: read
+
 concurrency:
   group: 'dev-deploy'
   cancel-in-progress: false
@@ -46,6 +49,7 @@ jobs:
         run: python3 .github/scripts/dev_build_guard.py changes --profile desktop
 
   build_time:
+    permissions: {}
     name: Capture current time
     needs: [check-changes]
     if: needs.check-changes.outputs.changed == 'true'
@@ -490,6 +494,7 @@ jobs:
             }
 
   notify-discord:
+    permissions: {}
     needs: [build_time, versioning, upload-to-release]
     runs-on: ubuntu-latest
     steps:

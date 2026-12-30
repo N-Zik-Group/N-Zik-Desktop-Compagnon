@@ -5,12 +5,16 @@ on:
     - cron: '0 0 * * 0'  # Every Sunday at 0AM
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: 'stable-deploy'
   cancel-in-progress: false
 
 jobs:
   build_time:
+    permissions: {}
     name: Capture current time
     runs-on: ubuntu-latest
     outputs:
@@ -473,6 +477,7 @@ jobs:
             The ticket will be reopened if needed.
 
   notify-discord:
+    permissions: {}
     needs: [upload-to-release, versioning]
     runs-on: ubuntu-latest
     steps:

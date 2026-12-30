@@ -3,12 +3,16 @@ name: Build Beta
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: 'beta-deploy'
   cancel-in-progress: false
 
 jobs:
   build_time:
+    permissions: {}
     name: Capture current time
     runs-on: ubuntu-latest
     outputs:
@@ -461,6 +465,7 @@ jobs:
             }
 
   notify-discord:
+    permissions: {}
     needs: [upload-to-release, versioning]
     runs-on: ubuntu-latest
     steps:

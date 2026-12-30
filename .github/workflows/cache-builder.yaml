@@ -21,6 +21,9 @@ on:
   # Allows manual triggering
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 # A push-triggered warm-up and the weekly schedule must not save the same
 # cache key at the same time.
 concurrency:

@@ -28,6 +28,9 @@ name: Build Test (stable dry run)
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build-linux:
     name: Build the Linux packages (stable, dry run)
