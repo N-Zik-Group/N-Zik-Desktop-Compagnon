@@ -33,17 +33,17 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * The per-install-mode install gesture card (spec `spec-updater` AD-4, loop 2 — extracted from
+ * The per-install-mode install gesture card (spec `spec-updater` AD-4, loop 2 - extracted from
  * the update dialog and shared with the update page, AD-9/AD-10): the saved file path + the
- * EXACT command of this install mode (never auto-run on the privileged package-managed modes —
+ * EXACT command of this install mode (never auto-run on the privileged package-managed modes -
  * the command is shown, the user runs it) + the copy / open-folder actions.
  *
- * @param packageManager the package manager of the package-managed install — `null` while the
+ * @param packageManager the package manager of the package-managed install - `null` while the
  *   probe is still running (the command hint waits for it, the rest of the card shows).
  */
 @Composable
 fun InstallStep(filePath: String, installMode: InstallMode, packageManager: PackageManager?) {
-    // The exact command of this install mode (`null` = no command to show or copy — the
+    // The exact command of this install mode (`null` = no command to show or copy - the
     // manual-replacement modes and the probe-failed package-managed fallback)
     val command = installCommand(installMode, packageManager, filePath)
     Card(
@@ -70,8 +70,8 @@ fun InstallStep(filePath: String, installMode: InstallMode, packageManager: Pack
                     // The interactive in-place install runs on the "Install" click (the caller
                     // quits the app, the detached helper launches the NSIS installer with
 
-                    // /UPDATE — no silent flag, the user sees the installer pages and can
-                    // cancel — and the installer relaunches the app on success; nothing else
+                    // /UPDATE - no silent flag, the user sees the installer pages and can
+                    // cancel - and the installer relaunches the app on success; nothing else
 
                     // to show here)
                 }
@@ -98,7 +98,7 @@ fun InstallStep(filePath: String, installMode: InstallMode, packageManager: Pack
                         )
                     }
 
-                    // pacman + the release marker: the downloaded file is the binary package —
+                    // pacman + the release marker: the downloaded file is the binary package -
                     // the upgrade command (shown, NEVER auto-run, spec
 
                     // `spec-arch-binary-package-release`). An AUR install (no marker) is blocked
@@ -137,7 +137,7 @@ fun InstallStep(filePath: String, installMode: InstallMode, packageManager: Pack
             }
             Spacer(modifier = Modifier.height(12.dp))
             // The copy action mirrors the command hint: when the mode has an exact command the
-            // card offers to COPY THE COMMAND (the user runs it in their terminal — it is never
+            // card offers to COPY THE COMMAND (the user runs it in their terminal - it is never
 
             // auto-run, privilege), otherwise the file path (the manual modes)
             Row(
@@ -187,14 +187,14 @@ fun CommandHint(label: String, command: String) {
 
 /** The current executable's path (the "old install" shown for the manual-replacement modes). */
 fun oldInstallPath(): String =
-    // `ProcessHandle.info().command()` is an Optional<String> — flattened through runCatching
+    // `ProcessHandle.info().command()` is an Optional<String> - flattened through runCatching
     runCatching { ProcessHandle.current().info().command().orElse("") }.getOrDefault("")
         .ifEmpty { AppVersion.versionName }
 
 /**
  * The exact install command of [installMode] for [filePath], or `null` when the mode has no
  * command to show or copy (the Windows interactive install, the manual-replacement modes, and
- * the probe-failed package-managed fallback — the card shows the manual hint instead). The
+ * the probe-failed package-managed fallback - the card shows the manual hint instead). The
  * command is shown and copied, NEVER auto-run (the privileged package-managed modes, spec
  * `spec-arch-binary-package-release`).
  */
@@ -216,7 +216,7 @@ fun installCommand(installMode: InstallMode, packageManager: PackageManager?, fi
         InstallMode.PORTABLE -> null
     }
 
-/** Copies [text] to the clipboard (the desktop's "Copy" — a toast confirms it). */
+/** Copies [text] to the clipboard (the desktop's "Copy" - a toast confirms it). */
 fun copyToClipboard(text: String, copiedResource: StringResource = Res.string.path_copied) {
     runCatching {
         Toolkit.getDefaultToolkit().systemClipboard.setContents(StringSelection(text), null)

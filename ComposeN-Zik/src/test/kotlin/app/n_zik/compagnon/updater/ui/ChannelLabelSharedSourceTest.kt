@@ -5,10 +5,10 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Test
 
 /**
- * Pins the single shared source of the channel label (spec `spec-updater-parity-fixes` — the
+ * Pins the single shared source of the channel label (spec `spec-updater-parity-fixes` - the
  * drift this spec fixes): both call sites render it through the shared `channelLabel` in
  * `ChannelLabel.kt`, so neither may declare its own local copy (a `fun` / `val` named
- * `channelLabel`) — re-adding one would drift the dialog's label from the page's (the missing
+ * `channelLabel`) - re-adding one would drift the dialog's label from the page's (the missing
  * `debug` branch, again) with every behavior test green. The source-text idiom is
  * `InstallerContractTest`'s (the tests' working dir is the `ComposeN-Zik/` module dir, so the
  * files are read relative to it).
@@ -31,7 +31,7 @@ class ChannelLabelSharedSourceTest {
                 .any { it.matches(Regex("(?:private |internal )?(?:fun|val) channelLabel\\b")) }
             assertFalse(
                 localDeclaration,
-                "$file declares a local channelLabel copy — the shared source is ChannelLabel.kt (spec `spec-updater-parity-fixes`)",
+                "$file declares a local channelLabel copy - the shared source is ChannelLabel.kt (spec `spec-updater-parity-fixes`)",
             )
         }
     }

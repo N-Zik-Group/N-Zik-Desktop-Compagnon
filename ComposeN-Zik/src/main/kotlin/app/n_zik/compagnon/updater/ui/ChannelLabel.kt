@@ -31,7 +31,7 @@ internal fun updateAvailableTitle(channel: String = AppVersion.channel): String 
 internal fun channelLabelOf(title: String): String = title.trim().uppercase(Locale.ROOT)
 
 /**
- * The channel → `*_title` string mapping of [channelLabel] (pure, non-composable — pinned by
+ * The channel → `*_title` string mapping of [channelLabel] (pure, non-composable - pinned by
  * `ChannelLabelTest`, matrix rows LABEL_SCREEN / LABEL_DIALOG of spec `spec-updater-parity-fixes`):
  * the 5-branch superset (beta / stable / dev / git / debug), `null` for an unknown channel
  * (the page renders no prefix, the dialog never renders one for a non-updater channel).

@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test
 /**
  * Pins the changelog URL derivation (spec `spec-updater`, AD-3): the phone's release-body regex
  * (`CHANGELOGS_PATH/<code>.txt`) kept as-is, `dev.txt` for the dev tags, `null` when the body links
- * no changelog — the raw URL is always on the `main` branch of the desktop repo.
+ * no changelog - the raw URL is always on the `main` branch of the desktop repo.
  */
 class ChangelogUrlTest {
 
@@ -23,6 +23,14 @@ class ChangelogUrlTest {
     }
 
     @Test
+    fun `legacy release note separators preserve the linked changelog`() {
+        for (separator in listOf('-', 0x2013.toChar(), 0x2014.toChar())) {
+            val body = "Release notes $separator full changelog: [the changes](Updater/changelogs/2.txt)"
+            assertEquals("$expectedBase/2.txt", Updater.changelogUrlOf(release("v0.0.2", body)))
+        }
+    }
+
+    @Test
     fun `the body regex takes the first link`() {
         val body = "See [Updater/changelogs/3.txt](Updater/changelogs/3.txt) then [Updater/changelogs/2.txt](Updater/changelogs/2.txt)\n"
         assertEquals("3", Updater.changelogVersionCodeOf(body))
@@ -32,7 +40,7 @@ class ChangelogUrlTest {
     fun `a body without a changelog link gives null`() {
         assertNull(Updater.changelogVersionCodeOf("no link at all"))
         assertNull(Updater.changelogVersionCodeOf(""))
-        // The path must be the frozen changelog path — a different path is not a changelog link
+        // The path must be the frozen changelog path - a different path is not a changelog link
         assertNull(Updater.changelogVersionCodeOf("see docs/other/2.txt"))
     }
 

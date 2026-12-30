@@ -35,7 +35,7 @@ class FetchUpdateTest {
 
     @BeforeEach
     fun resetStaticState() {
-        // All the results `fetchUpdate` writes are static on the `Updater` object — reset every
+        // All the results `fetchUpdate` writes are static on the `Updater` object - reset every
         // one so the tests do not leak state across each other (JUnit does not guarantee order)
         Updater.latestChangelog = null
         Updater.latestVersionCode = null
@@ -73,7 +73,7 @@ class FetchUpdateTest {
     private fun releasesJson(vararg tags: String, changelogCode: String? = null): String =
         tags.joinToString(", ", prefix = "[", postfix = "]") { tag ->
             val body = if (tag.startsWith("v0.0.2") && changelogCode != null) {
-                "Release notes — full changelog: [the changes](Updater/changelogs/$changelogCode.txt)"
+                "Release notes - full changelog: [the changes](Updater/changelogs/$changelogCode.txt)"
             } else {
                 "Release notes with no changelog link"
             }
@@ -100,7 +100,7 @@ class FetchUpdateTest {
     /**
      * The staging carrier of the pinned Linux VLC tarball (spec `spec-vlc-tarball-ci`): the
      * prerelease release `vlc-<v>-tarball` with its REAL asset name `vlc-<v>-linux-x64.tar.gz`.
-     * It is not an app release — the channel filter must never select it.
+     * It is not an app release - the channel filter must never select it.
      */
     private fun tarballReleaseJson(version: String = "3.0.24"): String = """
         {
@@ -121,7 +121,7 @@ class FetchUpdateTest {
 
     /**
      * A single release with an explicit asset list (the asset-filter rows need releases that
-     * ship a chosen subset — [releasesJson] gives every release the uniform 7-asset matrix).
+     * ship a chosen subset - [releasesJson] gives every release the uniform 7-asset matrix).
      */
     private fun releaseJson(tag: String, assetNames: List<String>): String = """
         {
@@ -227,7 +227,7 @@ class FetchUpdateTest {
     @Test
     fun `the vlc tarball staging release does not change the channel pick`() = runTest {
         // The tarball prerelease (its real asset name vlc-3.0.24-linux-x64.tar.gz) sits in the
-        // list alongside the app tags — the pick of every checking channel is unchanged (the
+        // list alongside the app tags - the pick of every checking channel is unchanged (the
 
         // filter is tag-based; the prerelease flag is never read by fetchUpdate)
         val expectedPicks = linkedMapOf(
@@ -253,7 +253,7 @@ class FetchUpdateTest {
         // The tarball prerelease is the ONLY release: `findBestRelease` returns null for every
         // channel (the carrier is not same-channel), so `fetchUpdate` maps to the same
 
-        // "no update available" path as an empty list — it throws NoSuchFileException and the
+        // "no update available" path as an empty list - it throws NoSuchFileException and the
         // static state stays untouched (the actual behavior at Updater.fetchUpdate)
         val client = clientFor("[" + tarballReleaseJson() + "]")
         var thrown: NoSuchFileException? = null
@@ -285,7 +285,7 @@ class FetchUpdateTest {
 
     @Test
     fun `the dev release changelog is always dev txt, regardless of the body`() = runTest {
-        // The dev tag links a (wrong) code file in its body — the dev branch still fetches dev.txt
+        // The dev tag links a (wrong) code file in its body - the dev branch still fetches dev.txt
         val client = clientFor(
             releasesJson("v0.0.2-dev-20261001", changelogCode = "99"),
         )
@@ -318,7 +318,7 @@ class FetchUpdateTest {
 
     @Test
     fun `a marked pacman install picks the arch package asset, an aur install picks none`() = runTest {
-        // The Arch package asset (spec `spec-arch-binary-package-release`): the release marker decides —
+        // The Arch package asset (spec `spec-arch-binary-package-release`): the release marker decides -
         // a package-managed install on pacman gets the binary package only when it is a
 
         // release-pkg install; without the marker (an AUR install) no asset is selected (its
@@ -354,13 +354,13 @@ class FetchUpdateTest {
     @Test
     fun `a best release without the install-mode asset throws without publishing the release`() = runTest {
         // The phone's publish ordering (its `fetchUpdate`: resolve the APK first, only then set
-        // `githubRelease` — "Only publish the release once its APK resolved successfully, so a
+        // `githubRelease` - "Only publish the release once its APK resolved successfully, so a
 
         // failed extraction reports 'no update' instead of a stale or undeliverable one"): a
         // same-channel best release that ships no asset for this install mode (a renamed-era
 
         // release) must throw the "no update available" `NoSuchFileException` BEFORE the release
-        // is published — the UI stays clean (no stale release, no "version not found"
+        // is published - the UI stays clean (no stale release, no "version not found"
 
         // half-state, no fallback to the raw release body in place of the changelog) instead of
         // showing a release that cannot be delivered
@@ -404,7 +404,7 @@ class FetchUpdateTest {
     @Test
     fun `a newest release without the install-mode asset falls back to the older one that ships it`() = runTest {
         // The phone's `shipsInstallableAsset` rule (parity audit S1): a release that ships no
-        // asset for this install mode is SKIPPED — the next-best release that ships it becomes
+        // asset for this install mode is SKIPPED - the next-best release that ships it becomes
 
         // the candidate (a newest release without the .exe must not end the whole check in
         // "no update available")
@@ -426,7 +426,7 @@ class FetchUpdateTest {
         } finally {
             client.close()
         }
-        assertEquals("v0.0.1", Updater.githubRelease?.tagName, "v0.0.2 ships no exe — v0.0.1 (which does) wins")
+        assertEquals("v0.0.1", Updater.githubRelease?.tagName, "v0.0.2 ships no exe - v0.0.1 (which does) wins")
         assertEquals(exe, Updater.build?.name)
         assertEquals("v0.0.1", Updater.tagName)
     }
@@ -455,19 +455,19 @@ class FetchUpdateTest {
         } finally {
             client.close()
         }
-        assertNotNull(thrown, "no release ships the exe — the check must report 'no update available'")
+        assertNotNull(thrown, "no release ships the exe - the check must report 'no update available'")
         assertNull(Updater.githubRelease)
         assertNull(Updater.build)
         assertNull(Updater.tagName)
     }
 
-    // spec `spec-updater-parity-fixes`: the pre-fetch cleanup — a failed re-check must
+    // spec `spec-updater-parity-fixes`: the pre-fetch cleanup - a failed re-check must
     // clear the previously fetched release (no stale "update available" left to the UI)
 
     @Test
     fun `a failed re-check clears the previously fetched release`() = runTest {
         // RECHECK_FAILED: a prior successful check left the release state set; a re-check that
-        // fails with an HTTP error must clear it — the stale release (with its working download
+        // fails with an HTTP error must clear it - the stale release (with its working download
 
         // button) must not survive the failed fetch (the phone's pre-fetch cleanup, ported)
         primeReleaseState("v0.0.1", ArtifactNames.exe("0.0.1"))
@@ -489,7 +489,7 @@ class FetchUpdateTest {
     @Test
     fun `a no-release re-check clears the previously fetched release`() = runTest {
         // RECHECK_NO_RELEASE: the re-fetch returns no same-channel release (the
-        // NoSuchFileException path) — the previously fetched release is cleared, the
+        // NoSuchFileException path) - the previously fetched release is cleared, the
 
         // "no update available" mapping keeps its existing behavior
         primeReleaseState("v0.0.1", ArtifactNames.exe("0.0.1"))
@@ -512,7 +512,7 @@ class FetchUpdateTest {
 
     @Test
     fun `a blank 200 body re-check clears the previously fetched release`() = runTest {
-        // The last pre-success exit (HTTP 200 + a blank body — a proxy error page with no
+        // The last pre-success exit (HTTP 200 + a blank body - a proxy error page with no
         // content): the previously fetched release is cleared like the other failure paths
 
         // (the previous changelog is not this seam's: checkForUpdate clears it at the start
@@ -534,7 +534,7 @@ class FetchUpdateTest {
     @Test
     fun `a successful re-check refreshes the previously fetched release`() = runTest {
         // RECHECK_OK (no regression): a re-fetch that succeeds replaces the stale release with
-        // the new result — the pre-fetch cleanup must not make a successful re-check lose the
+        // the new result - the pre-fetch cleanup must not make a successful re-check lose the
 
         // release
         primeReleaseState("v0.0.1", ArtifactNames.exe("0.0.1"))
@@ -558,7 +558,7 @@ class FetchUpdateTest {
     }
 }
 
-/** Minimal JSON string escaper (the canned bodies carry no special characters — kept explicit). */
+/** Minimal JSON string escaper (the canned bodies carry no special characters - kept explicit). */
 private object Json {
     fun quote(s: String): String = "\"${s.replace("\"", "\\\"")}\""
 }

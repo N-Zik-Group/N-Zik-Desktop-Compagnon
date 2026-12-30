@@ -6,9 +6,9 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 
 /**
- * Pins [channelTitleRes] — the channel → `*_title` string mapping of [channelLabel] (spec
+ * Pins [channelTitleRes] - the channel → `*_title` string mapping of [channelLabel] (spec
  * `spec-updater-parity-fixes`, matrix rows LABEL_SCREEN / LABEL_DIALOG): the single shared
- * source both the update page and the update dialog render — the 5-branch superset
+ * source both the update page and the update dialog render - the 5-branch superset
  * (beta / stable / dev / git / debug, incl. the `debug` the dialog's former private copy
  * lacked), `null` for an unknown channel (no prefix, not a blank line).
  */

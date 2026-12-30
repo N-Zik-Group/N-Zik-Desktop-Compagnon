@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test
 
 /**
  * Pins [Updater.isVersionNewer] (spec `spec-updater`, AD-1): the phone's comparison logic,
- * ported UNCHANGED — the numeric base first (padded to the longest), then the dev date suffix
+ * ported UNCHANGED - the numeric base first (padded to the longest), then the dev date suffix
  * ("…-dev-YYYYMMDD") as the tiebreak. The `v` prefix is stripped on both sides.
  */
 class VersionCompareTest {
@@ -33,7 +33,7 @@ class VersionCompareTest {
 
     @Test
     fun `a shorter base is padded with zeros before comparing`() {
-        // 1.0 == 1.0.0, 1.0 < 1.0.1 — the phone's pad-to-maxParts rule
+        // 1.0 == 1.0.0, 1.0 < 1.0.1 - the phone's pad-to-maxParts rule
         assertFalse(Updater.isVersionNewer("1.0", "1.0.0"))
         assertFalse(Updater.isVersionNewer("1.0.0", "1.0"))
         assertFalse(Updater.isVersionNewer("1.0", "1.0.1"))

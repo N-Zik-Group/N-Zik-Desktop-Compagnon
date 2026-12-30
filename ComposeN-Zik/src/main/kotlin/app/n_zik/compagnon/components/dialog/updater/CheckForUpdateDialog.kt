@@ -37,15 +37,15 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * The "ask" startup dialog (port of the phone's `CheckForUpdateDialog` (phone's
  * `app/n_zik/android/components/dialog/updater/CheckForUpdateDialog.kt`), spec `spec-updater`
- * AD-9 — loop 2 closure): shown at startup when the user's check choice is [CheckUpdateState.Ask]
+ * AD-9 - loop 2 closure): shown at startup when the user's check choice is [CheckUpdateState.Ask]
  * (the phone's `Skeleton.kt` call site, here the [app.n_zik.compagnon.App] startup effect).
  * Deliberate deviations (the desktop's conventions, as in [NewUpdateAvailableDialog]):
- * - the phone's `checkBetaUpdates` parameter is gone (the channel is a build-time decision —
+ * - the phone's `checkBetaUpdates` parameter is gone (the channel is a build-time decision -
  *   the check is [Updater.checkForUpdate]'s plain, non-forced one, dialog on result);
  * - the "Turn off" option writes [CheckUpdateState.Off] through [Updater.setCheckUpdateState]
- *   (the desktop's `settings.json` binding — the phone's `rememberPreference` write).
+ *   (the desktop's `settings.json` binding - the phone's `rememberPreference` write).
  *
- * The chrome renders through the shared [DialogFrame] (420 dp cap — the updater width), and the
+ * The chrome renders through the shared [DialogFrame] (420 dp cap - the updater width), and the
  * three option rows are shared [ButtonRow] pills in the phone's roles (spec
  * `spec-dialog-framework-port`): "Check for updates" = the accent `primary`, "Cancel" = the red
  * `danger`, "Turn off" = the gray secondary.
@@ -77,7 +77,7 @@ object CheckForUpdateDialog {
             val colorPalette = colorPalette()
 
             // The header + the three option rows are static content: on a window whose 80 %
-            // height cap falls below the ~460 dp of content, the bottom row would clip — the
+            // height cap falls below the ~460 dp of content, the bottom row would clip - the
 
             // frame body is not scrollable, so the content scrolls in this column bounded to
             // the frame's remaining space (the DefaultDialog idiom)
@@ -124,7 +124,7 @@ object CheckForUpdateDialog {
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Option 1: Check for updates (the non-forced check — the phone's
+                // Option 1: Check for updates (the non-forced check - the phone's
                 // `checkForUpdate(checkBetaUpdates = …)`, its channel replaced by the build-time one)
                 AnimatedVisibility(
                     visible = true,

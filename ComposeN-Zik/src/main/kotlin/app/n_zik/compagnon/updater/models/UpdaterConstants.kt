@@ -7,7 +7,7 @@ package app.n_zik.compagnon.updater.models
  * convention: `{versionCode}.txt` + `dev.txt`, English), on the `main` branch.
  *
  * Deliberate deviation (spec AD-6): the phone's short build-type suffixes (`-f` / `-b` / `-m`)
- * are NOT ported — the desktop channel suffixes are the full `-beta` / `-dev` / `-git`.
+ * are NOT ported - the desktop channel suffixes are the full `-beta` / `-dev` / `-git`.
  */
 object UpdaterConstants {
 
@@ -32,13 +32,13 @@ object UpdaterConstants {
 
     const val REPO = "N-Zik-Group/N-Zik-Desktop-Compagnon"
 
-    /** The browser URL of the desktop repo (the phone's `Repository.REPO_URL` — the update page's GitHub link, the About page's links). */
+    /** The browser URL of the desktop repo (the phone's `Repository.REPO_URL` - the update page's GitHub link, the About page's links). */
     const val REPO_URL = "https://github.com/$REPO"
 
     const val CHANGELOGS_PATH = "Updater/changelogs"
     const val CHANGELOGS_URL = "$GITHUB_RAW/$REPO/main/$CHANGELOGS_PATH"
 
-    // The changelog category keys (port of the phone's `UpdaterConstants.CHANGELOG_*`, verbatim —
+    // The changelog category keys (port of the phone's `UpdaterConstants.CHANGELOG_*`, verbatim -
     // the "What's new" cards parse the release body into these, spec AD-9).
     const val CHANGELOG_ADDED = "added"
     const val CHANGELOG_CHANGED = "changed"

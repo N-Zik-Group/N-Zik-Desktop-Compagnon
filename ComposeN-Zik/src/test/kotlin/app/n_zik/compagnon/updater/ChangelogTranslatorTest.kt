@@ -16,12 +16,12 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 
 /**
- * The "What's new" changelog translation (spec `spec-updater`, AD-9 — [ChangelogTranslator]):
- * translation is a CONVENIENCE, never a blocker — a blank input, a refused / failed request and
+ * The "What's new" changelog translation (spec `spec-updater`, AD-9 - [ChangelogTranslator]):
+ * translation is a CONVENIENCE, never a blocker - a blank input, a refused / failed request and
  * an EMPTY translated body all map to `null` (the card keeps the original English text). The
  * Google endpoint is faked through the [ChangelogTranslator.httpClientFactory] seam: the test
  * client's interceptor answers without the network (the response shape is the library's expected
- * `JsonArray` — the translation segments first, the source-language code third, per the
+ * `JsonArray` - the translation segments first, the source-language code third, per the
  * `Translation` parsing).
  */
 class ChangelogTranslatorTest {
@@ -67,7 +67,7 @@ class ChangelogTranslatorTest {
 
     @Test
     fun `a failed connection is null`() = runBlocking {
-        // The interceptor throws — the library's onFailure path (IOException → TranslationException)
+        // The interceptor throws - the library's onFailure path (IOException → TranslationException)
         ChangelogTranslator.httpClientFactory = {
             OkHttpClient.Builder()
                 .addInterceptor { throw SocketTimeoutException("timeout") }

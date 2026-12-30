@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test
  * dialog button dismisses the dialog and raises the one-shot
  * [NewUpdateAvailableDialog.GoToDownloadRequest] flag, and `MainActivity` consumes it (resets
  * the flag, opens the update page over the current content). The dialog sits above the
- * navigation, so the wiring is a flag + a snapshotFlow — no behavior test observes it without
+ * navigation, so the wiring is a flag + a snapshotFlow - no behavior test observes it without
  * the full navigation, so the source pin (the `UpdateDialogsPairingGateTest` idiom: the tests'
  * working dir is the `ComposeN-Zik/` module dir) keeps BOTH halves: dropping the flag set or
  * the consumer would leave the dialog dismissing WITHOUT opening the update page (the user
@@ -19,7 +19,7 @@ class GoToDownloadWiringTest {
 
     private fun sourceOf(relativePath: String): String {
         val sourceFile = File(relativePath)
-        if (!sourceFile.isFile) error("the source pin needs $sourceFile — run the tests with the ComposeN-Zik module dir as the working directory (cwd=${File(".").absolutePath})")
+        if (!sourceFile.isFile) error("the source pin needs $sourceFile - run the tests with the ComposeN-Zik module dir as the working directory (cwd=${File(".").absolutePath})")
         return sourceFile.readText()
     }
 

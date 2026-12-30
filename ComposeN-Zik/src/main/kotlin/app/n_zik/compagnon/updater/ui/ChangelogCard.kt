@@ -36,7 +36,7 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * Parses the changelog text into sections (port of the phone's `parseChangelogText`,
- * `UpdateScreen.kt` L965-1001 — the de-Androided pure version: the phone's `R.string.other`
+ * `UpdateScreen.kt` L965-1001 - the de-Androided pure version: the phone's `R.string.other`
  * fallback title is a parameter, so the function is unit-testable without a composition).
  *
  *  * a line ending in `:` is a section title (the phone's category keys: added / changed /

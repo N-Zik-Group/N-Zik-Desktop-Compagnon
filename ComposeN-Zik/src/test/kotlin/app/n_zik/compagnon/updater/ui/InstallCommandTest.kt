@@ -7,9 +7,9 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 
 /**
- * Pins [installCommand] — the exact install command per install mode (spec `spec-updater` AD-4,
- * spec `spec-arch-binary-package-release` review loop 3 — L3-VG1): the command is shown and
- * copied, NEVER auto-run, so its exact text is a user-facing contract — a pacman `-U` regressed
+ * Pins [installCommand] - the exact install command per install mode (spec `spec-updater` AD-4,
+ * spec `spec-arch-binary-package-release` review loop 3 - L3-VG1): the command is shown and
+ * copied, NEVER auto-run, so its exact text is a user-facing contract - a pacman `-U` regressed
  * to `-S`, or a broken quoting, would ship green without this pin.
  */
 class InstallCommandTest {
@@ -34,9 +34,9 @@ class InstallCommandTest {
     @Test
     fun `the modes without a command show the manual hint instead`() {
         // The interactive Windows install, the manual-replacement modes (the Linux portable +
-        // the portable-Windows zip — spec `spec-windows-portable-zip`), and the probe-failed
+        // the portable-Windows zip - spec `spec-windows-portable-zip`), and the probe-failed
 
-        // package-managed fallback (no command to show or copy — the card shows the manual hint)
+        // package-managed fallback (no command to show or copy - the card shows the manual hint)
         assertNull(installCommand(InstallMode.WINDOWS, null, filePath))
         assertNull(installCommand(InstallMode.PORTABLE_WINDOWS, null, filePath))
         assertNull(installCommand(InstallMode.PORTABLE, null, filePath))

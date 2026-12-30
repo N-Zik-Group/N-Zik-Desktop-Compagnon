@@ -44,7 +44,7 @@ import org.jetbrains.compose.resources.getString
  * - the asset is not an APK: [ArtifactNames] picks the channel's artifact for the detected
  *   install mode (the phone's `extractBuild` APK-name matching is replaced by it);
  * - the settings live in `settings.json` ([Preferences]) instead of the phone's SharedPreferences
- *   (attached once from the composition root — [attach]).
+ *   (attached once from the composition root - [attach]).
  */
 object Updater {
 
@@ -59,13 +59,13 @@ object Updater {
     var currentChangelog: String? by mutableStateOf(null)
     var latestVersionCode: Int? = null
     var githubRelease: GithubRelease? by mutableStateOf(null)
-    // Loop 2: reactive — a re-check from the update page must refresh the dialog / the page
+    // Loop 2: reactive - a re-check from the update page must refresh the dialog / the page
     // card without recomposing anything by hand (the phone's `build` / `tagName` were plain
 
     // fields because Android re-reads them on rotation; Compose Desktop needs the state).
     var build: GithubRelease.Build? by mutableStateOf(null)
     // `internal` (the test seam, like [fetchUpdate] / [decideCheck]): the pre-fetch cleanup
-    // (spec `spec-updater-parity-fixes`) must be pinnable — a failed re-check clears the tag
+    // (spec `spec-updater-parity-fixes`) must be pinnable - a failed re-check clears the tag
 
     // like [githubRelease] / [build]
     internal var tagName: String? by mutableStateOf(null)
@@ -73,7 +73,7 @@ object Updater {
     /** The app's [Preferences] (`settings.json`), attached once before any check. */
     private var preferences: Preferences? = null
 
-    /** Binds the app's [Preferences] — called once from the composition root (the phone's global `appContext().preferences`). */
+    /** Binds the app's [Preferences] - called once from the composition root (the phone's global `appContext().preferences`). */
     fun attach(preferences: Preferences) {
         this.preferences = preferences
     }
@@ -84,7 +84,7 @@ object Updater {
 
     /**
      * Writes the startup-check choice from the UI (the desktop's equivalent of the phone's
-     * `CheckForUpdateDialog`'s direct `checkUpdateState = CheckUpdateState.Disabled` write —
+     * `CheckForUpdateDialog`'s direct `checkUpdateState = CheckUpdateState.Disabled` write -
      * its `rememberPreference` write, here through the attached [Preferences]): [CheckUpdateState.Off]
      * from the "Turn off" option of the "ask" startup dialog.
      */
@@ -108,7 +108,7 @@ object Updater {
     fun getDisplayVersion(): String {
         val tag = githubRelease?.tagName ?: return AppVersion.versionName
         val suffix = extractVersionSuffix(AppVersion.versionName)
-        // Stable (no suffix) and tags that already carry the channel suffix are shown as-is —
+        // Stable (no suffix) and tags that already carry the channel suffix are shown as-is -
         // no duplication (the phone's `endsWith` guard, here suffix-aware for the full
 
         // desktop suffix names)
@@ -140,7 +140,7 @@ object Updater {
             }
         }
 
-        // Base versions are equal — compare date suffix for dev builds
+        // Base versions are equal - compare date suffix for dev builds
         // Dev tag format: "v7.3.2-dev-20260806", dev versionName: "7.3.2-dev-20260806"
         val date1 = version1.removePrefix(UpdaterConstants.PREFIX_VERSION)
             .split("-").getOrNull(2)?.toIntOrNull() ?: 0
@@ -152,7 +152,7 @@ object Updater {
 
     /**
      * Same-channel eligibility (spec AD-1 / AD-3, port of the phone's channel filter in
-     * `findBestRelease` L342-366 minus its runtime beta toggle): a check never crosses channels —
+     * `findBestRelease` L342-366 minus its runtime beta toggle): a check never crosses channels -
      * stable sees only the plain tags, beta only `-beta`, dev only `-dev-*`; debug / -git never
      * check (their [AppVersion.updaterEnabled] is false). Pure, pinned by `ChannelFilterTest`.
      */
@@ -165,13 +165,13 @@ object Updater {
 
     /**
      * Finds the best release for a channel (port of the phone's `findBestRelease` L342-405:
-     * same base-score normalization + dev date bonus, same null when nothing is eligible —
+     * same base-score normalization + dev date bonus, same null when nothing is eligible -
      * plus the phone's `shipsInstallableAsset` filter, L601-610): a release that ships no
      * asset for this install mode is SKIPPED and the next-best release that does ship it
-     * becomes the candidate (the phone's fallback — a newest release without the user's
+     * becomes the candidate (the phone's fallback - a newest release without the user's
      * artifact must not end the whole check in "no update available"). [assetNameForVersion]
      * maps a release version to the artifact name the install mode needs; `null` (the
-     * manual-command mode — package-managed without a downloadable asset) leaves every
+     * manual-command mode - package-managed without a downloadable asset) leaves every
      * same-channel release eligible.
      */
     internal fun findBestRelease(
@@ -220,7 +220,7 @@ object Updater {
         }
     }
 
-    /** The version code linked in the release body (the phone's regex, kept — spec AD-3: the body carries the raw changelog link `Updater/changelogs/<code>.txt`, written by the release chore). */
+    /** The version code linked in the release body (the phone's regex, kept - spec AD-3: the body carries the raw changelog link `Updater/changelogs/<code>.txt`, written by the release chore). */
     internal fun changelogVersionCodeOf(releaseBody: String): String? =
         Regex("${UpdaterConstants.CHANGELOGS_PATH}/(\\d+)\\.txt").find(releaseBody)?.groupValues?.get(1)
 
@@ -243,7 +243,7 @@ object Updater {
 
     /**
      * Sends out requests to GitHub for the latest release (port of the phone's `fetchUpdate`
-     * L214-286 — OkHttp replaced by Ktor; the beta-toggle parameter replaced by the channel).
+     * L214-286 - OkHttp replaced by Ktor; the beta-toggle parameter replaced by the channel).
      * The releases are filtered by channel and saved to [githubRelease] / [build] / [tagName];
      * the release's changelog is fetched alongside. The [client] is injected so the logic is
      * testable against a Ktor `MockEngine`.
@@ -253,17 +253,17 @@ object Updater {
      * The install mode, the package manager and the release marker (spec
      * `spec-arch-binary-package-release`, loop 2 G14) are injectable with live defaults:
      * the marker decides whether a pacman install gets the binary package asset
-     * (release-pkg install) or none (AUR install — the updater is blocked before it
+     * (release-pkg install) or none (AUR install - the updater is blocked before it
      * reaches a check on that path).
      *
      * @throws NoSuchFileException when no same-channel release exists, or NO same-channel release
-     *   ships an asset for this install mode (the phone's mapping: "no update available" — a
+     *   ships an asset for this install mode (the phone's mapping: "no update available" - a
      *   newest release without the asset falls back to the older one that ships it, the
      *   phone's `shipsInstallableAsset` rule).
      *
-     * **Toasts**: only the forced (explicit user) checks toast — the startup/background check
+     * **Toasts**: only the forced (explicit user) checks toast - the startup/background check
      * is silent (a repo with no release would otherwise toast « No update available » on every
-     * launch — user decision, 2026-10-07).
+     * launch - user decision, 2026-10-07).
      */
     internal suspend fun fetchUpdate(
         client: HttpClient,
@@ -276,7 +276,7 @@ object Updater {
         // Clear any previously found release so a failed fetch or a no-update result never
         // leaves a stale update visible to the UI (the phone's pre-fetch cleanup, ported to the
 
-        // PC's three release states — spec `spec-updater-parity-fixes`: a failed forced
+        // PC's three release states - spec `spec-updater-parity-fixes`: a failed forced
         // re-check must hide the previous release, its download gesture with it; the previous
 
         // changelog is already cleared by checkForUpdate at the start of the check)
@@ -306,7 +306,7 @@ object Updater {
         val releases = releaseJson.decodeFromString<List<GithubRelease>>(resBody)
 
         // Find the best release for this channel, skipping the releases that ship no asset for
-        // this install mode (the phone's `shipsInstallableAsset` rule — a newest release without
+        // this install mode (the phone's `shipsInstallableAsset` rule - a newest release without
 
         // the user's artifact falls back to the older one that ships it)
         val bestRelease = findBestRelease(
@@ -318,7 +318,7 @@ object Updater {
         ) ?: throw NoSuchFileException("")
 
         // The asset of this channel for the detected install mode (the phone's `extractBuild`
-        // APK-name matching, replaced by the channel artifact names; null = no asset — the
+        // APK-name matching, replaced by the channel artifact names; null = no asset - the
 
         // pacman/AUR hint shows instead of a download).
         val releaseVersion = bestRelease.tagName.removePrefix(UpdaterConstants.PREFIX_VERSION)
@@ -333,7 +333,7 @@ object Updater {
             else -> bestRelease.builds.firstOrNull { it.name == assetName } ?: throw NoSuchFileException("")
         }
 
-        // Only publish the release once its asset resolved (the phone's ordering — its
+        // Only publish the release once its asset resolved (the phone's ordering - its
         // `fetchUpdate` resolves the APK first, then sets `githubRelease`: "Only publish the
 
         // release once its APK resolved successfully, so a failed extraction reports 'no update'
@@ -364,8 +364,8 @@ object Updater {
     }
 
     /**
-     * The production path of [fetchUpdate]: the Ktor CIO client, this build's channel — and the
-     * updater is OFF on debug and -git (source builds, anti-downgrade — spec AD-1). [isForced]
+     * The production path of [fetchUpdate]: the Ktor CIO client, this build's channel - and the
+     * updater is OFF on debug and -git (source builds, anti-downgrade - spec AD-1). [isForced]
      * is forwarded so only the explicit user checks toast (see the core [fetchUpdate]).
      */
     suspend fun fetchUpdate(isForced: Boolean = false) {
@@ -433,23 +433,23 @@ object Updater {
     }
 
     /**
-     * The pure skip / result decision of [checkForUpdate] (loop 2 — the skip and reset rules
+     * The pure skip / result decision of [checkForUpdate] (loop 2 - the skip and reset rules
      * extracted so `decideCheckTest` pins them without any network or dialog):
      *
-     *  * [Skip] — the check does not run: the updater is off (debug / -git — anti-downgrade),
+     *  * [Skip] - the check does not run: the updater is off (debug / -git - anti-downgrade),
      *    the updater is BLOCKED BY PROVENANCE (a pacman `/opt` install WITHOUT the release
-     *    marker = an AUR install — the AUR entry owns the update, spec
+     *    marker = an AUR install - the AUR entry owns the update, spec
      *    `spec-arch-binary-package-release`; the block is as absolute as the build gate, a
-     *    FORCED check does NOT bypass it — no update check at all, not even an explicit one),
+     *    FORCED check does NOT bypass it - no update check at all, not even an explicit one),
      *    or a NON-forced check while the dialog-cancellation flag is set (the user's
-     *    "don't check" gesture — the phone's in-memory `NewUpdateAvailableDialog.isCancelled`,
+     *    "don't check" gesture - the phone's in-memory `NewUpdateAvailableDialog.isCancelled`,
      *    re-armed to its default on every launch);
-     *  * [Result] — the check runs, with the outcome of the version comparison: [hasUpdate]
+     *  * [Result] - the check runs, with the outcome of the version comparison: [hasUpdate]
      *    true = the best same-channel release is newer than this build.
      *
      * [updateCancelled] is the IN-MEMORY dialog-cancellation flag only (the phone's `PH-UPD`
      * L417 skip rule): the persisted `updateCancelled` setting is WRITE-ONLY, like on the
-     * phone — written on dialog dismissal and on a no-update result, but never read in the
+     * phone - written on dialog dismissal and on a no-update result, but never read in the
      * skip decision, so a dismissal never suppresses the startup check across launches.
      */
     sealed interface CheckDecision {
@@ -485,12 +485,12 @@ object Updater {
      *   user actions: the settings page's check, the About card's check).
      * @param showDialog whether the startup [NewUpdateAvailableDialog] is raised on an update
      *   (AD-10: the About page's "Check update" forces the check with `showDialog = false`
-     *   and opens the update PAGE instead — the dialog and the page never both show).
-     * @param aurBlocked the provenance block, injectable for the tests (review loop 3 — L3-VG3):
-     *   `null` (the production default) computes it live INSIDE this launch — on the DATA thread
+     *   and opens the update PAGE instead - the dialog and the page never both show).
+     * @param aurBlocked the provenance block, injectable for the tests (review loop 3 - L3-VG3):
+     *   `null` (the production default) computes it live INSIDE this launch - on the DATA thread
      *   where it always ran (the production call sites run on the UI thread, so the live
      *   composition must not be hoisted to a default argument); a forced value bypasses the live
-     *   composition entirely (the test seam — it pins that the block is actually passed to
+     *   composition entirely (the test seam - it pins that the block is actually passed to
      *   [decideCheck]).
      */
     fun checkForUpdate(isForced: Boolean = false, showDialog: Boolean = true, aurBlocked: Boolean? = null) = NzikDispatchers.fireAndForget(NzikDispatchers.DATA).launch {
@@ -504,12 +504,12 @@ object Updater {
             decideCheck(
                 updaterEnabled = AppVersion.updaterEnabled,
                 // The provenance block (spec `spec-arch-binary-package-release`): a pacman /opt
-                // install without the release marker is an AUR install — the AUR entry owns the
+                // install without the release marker is an AUR install - the AUR entry owns the
 
                 // update, so no check at all (not even a forced one). The live composition runs
                 // on the DATA thread (the launch above), off the UI thread (loop 2 G13); the
 
-                // `aurBlocked` seam (review loop 3 — L3-VG3) bypasses it when forced.
+                // `aurBlocked` seam (review loop 3 - L3-VG3) bypasses it when forced.
                 aurBlocked = aurBlocked ?: currentIsAurBlocked(),
                 // The in-memory dialog-cancellation flag only (the phone's skip rule, L417):
                 // the persisted `updateCancelled` setting is write-only, like on the phone
@@ -529,7 +529,7 @@ object Updater {
             val hasUpdate = tagName?.let { isVersionNewer(it, AppVersion.versionName) } ?: false
 
             // The startup dialog is raised only when the caller wants it (the About page's
-            // "Check update" opens the update page instead — AD-10).
+            // "Check update" opens the update page instead - AD-10).
             if (showDialog) {
                 NewUpdateAvailableDialog.isActive = hasUpdate
             }
@@ -539,7 +539,7 @@ object Updater {
                     Toaster.i(Res.string.updates_available)
                 }
                 // If there's an update available, the in-memory cancel flag is cleared (the
-                // persisted one stays — only a forced check may re-arm it).
+                // persisted one stays - only a forced check may re-arm it).
                 NewUpdateAvailableDialog.isCancelled = false
             } else {
                 if (isForced) {
@@ -564,7 +564,7 @@ object Updater {
                 else -> getString(Res.string.updates_check_failed)
             }
 
-            // Use appropriate toast type based on exception — forced checks only: the
+            // Use appropriate toast type based on exception - forced checks only: the
             // startup/background check is silent (see the core [fetchUpdate] KDoc).
             if (isForced) {
                 when (e) {

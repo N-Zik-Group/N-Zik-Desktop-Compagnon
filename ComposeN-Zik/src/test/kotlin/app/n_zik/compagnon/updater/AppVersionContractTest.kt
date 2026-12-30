@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test
 /**
  * The generated [AppVersion] contract (spec `spec-updater`, AD-2): the `generateAppVersion`
  * task writes the in-app identity and the build exposes the same effective values as system
- * properties (`channel`, `appVersion.*`) — this test fails if the generated file drifts from
+ * properties (`channel`, `appVersion.*`) - this test fails if the generated file drifts from
  * the build that produced it (a broken generator would ship the wrong version, channel or
  * updater gate without any other test noticing).
  */

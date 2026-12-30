@@ -35,20 +35,20 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * The new-update dialog (port of the phone's `NewUpdateAvailableDialog` (phone's
  * `app/n_zik/android/components/dialog/updater/NewUpdateAvailableDialog.kt`), spec `spec-updater`
- * AD-6 — 1:1 since the phone-parity rework): the active / cancelled states as on the phone (the
+ * AD-6 - 1:1 since the phone-parity rework): the active / cancelled states as on the phone (the
  * cancel persists in `settings.json` through [Updater.persistUpdateCancelled]), the same header
  * (the phone's `update` icon + the flavor label + "Update available" + the version line + the
- * size line) and the same static button row — Cancel + **Go to download**. The button does NOT
+ * size line) and the same static button row - Cancel + **Go to download**. The button does NOT
  * download in the dialog: it dismisses the dialog and opens the update PAGE (the phone's
  * `onNavigateToUpdater`), where the download (progression) and the per-mode install gesture
- * happen (the UpdateScreen port, its changelog card included) — the phone's flow, unmodified.
+ * happen (the UpdateScreen port, its changelog card included) - the phone's flow, unmodified.
  *
  * The "go to download" navigation is a one-shot request ([GoToDownloadRequest]): the dialog is
  * composed at the app root, above the navigation (the phone's `Skeleton` call site), so it cannot
- * reach the activity's page state directly — `MainActivity` consumes the flag and opens the
+ * reach the activity's page state directly - `MainActivity` consumes the flag and opens the
  * update page.
  *
- * The chrome renders through the shared [DialogFrame] (420 dp cap — the updater width) and the
+ * The chrome renders through the shared [DialogFrame] (420 dp cap - the updater width) and the
  * shared [ButtonRow] (the phone's roles: Cancel = the red `danger` pill, the download action =
  * the accent `primary` pill), spec `spec-dialog-framework-port`.
  */
@@ -60,7 +60,7 @@ object NewUpdateAvailableDialog {
     }
 
     /**
-     * `true` when the dialog is cancelled — it keeps the dialog from showing even when
+     * `true` when the dialog is cancelled - it keeps the dialog from showing even when
      * [isActive] is `true`, until the next check finds no update (which resets it). The initial
      * value is `false` on the updater-enabled channels, `true` on debug / -git (the phone's
      * `!IS_AUTOUPDATE`), so a source build never pops a dialog.
@@ -72,7 +72,7 @@ object NewUpdateAvailableDialog {
     fun onDismiss() {
         isCancelled = true
         isActive = false
-        // Mark update as cancelled when the user cancels (persisted — the phone's
+        // Mark update as cancelled when the user cancels (persisted - the phone's
         // SharedPreferences write, here through settings.json)
         Updater.persistUpdateCancelled(true)
     }
@@ -101,7 +101,7 @@ object NewUpdateAvailableDialog {
                     style = typography().l.bold.copy(color = colorPalette.text),
                 )
                 Spacer(modifier = Modifier.height(4.dp))
-                // The phone's display version (its `getDisplayVersion()` — keeps
+                // The phone's display version (its `getDisplayVersion()` - keeps
                 // the tag's "v", appends the channel suffix when absent)
                 BasicText(
                     text = formatText(
@@ -110,7 +110,7 @@ object NewUpdateAvailableDialog {
                     ),
                     style = typography().xs.copy(color = colorPalette.textSecondary),
                 )
-                // The phone always shows the size line (its L98-101) — the "?" fallback
+                // The phone always shows the size line (its L98-101) - the "?" fallback
                 // when no asset is selected (the desktop's no-asset phase)
                 BasicText(
                     text = formatText(
@@ -123,7 +123,7 @@ object NewUpdateAvailableDialog {
                 // The phone's 16 dp header → actions gap (its L103)
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // The phone's static button row: Cancel + Go to download — the button dismisses
+                // The phone's static button row: Cancel + Go to download - the button dismisses
                 // the dialog and opens the update page (the phone's `onNavigateToUpdater`); the
 
                 // download and the per-mode install gesture happen on the page, not in the dialog

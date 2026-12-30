@@ -10,9 +10,9 @@ import org.junit.jupiter.api.Test
 /**
  * The per-channel artifact names and product names (spec `spec-updater`, AD-8, loop 2 + the
  * 2026-10-09 naming rework): the channel inferred from the version suffix, the per-channel
- * product name ("… BETA" / "… DEV" — the jpackage app name the build sets, mirrored here so the
+ * product name ("… BETA" / "… DEV" - the jpackage app name the build sets, mirrored here so the
  * window title and the install identity agree), and the full set of seven asset names per channel
- * (the uniform 7-asset matrix — the five Linux names byte-identical to the pre-rework
+ * (the uniform 7-asset matrix - the five Linux names byte-identical to the pre-rework
  * convention; the published .exe is the channel's Linux base, the seven artifacts share it; the
  * beta keeps the stable Linux base, the beta REPLACES the stable in place; the dev carries its
  * own package base, the parallel product).
@@ -43,7 +43,7 @@ class ArtifactNamesChannelTest {
         assertEquals("n-zik-desktop-compagnon-$v.exe", ArtifactNames.exe(v))
         assertEquals("n-zik-desktop-compagnon_$v-1_amd64.deb", ArtifactNames.deb(v))
         assertEquals("n-zik-desktop-compagnon-$v-1.x86_64.rpm", ArtifactNames.rpm(v))
-        // The Linux portable tarball (spec `spec-channel-storage-portable-targz` — the 2026-10-16
+        // The Linux portable tarball (spec `spec-channel-storage-portable-targz` - the 2026-10-16
         // switch from .zip to .tar.gz; the Windows portable stays a .zip)
         assertEquals("n-zik-desktop-compagnon-$v-linux-portable.tar.gz", ArtifactNames.portableTar(v))
         // The Windows portable zip (spec `spec-windows-portable-zip`) shares the same base
@@ -54,7 +54,7 @@ class ArtifactNamesChannelTest {
 
     @Test
     fun `the beta names keep the stable linux base, the exe on the linux base`() {
-        // AD-8: the beta replaces the stable in place — the same Linux identity (package name /
+        // AD-8: the beta replaces the stable in place - the same Linux identity (package name /
         // app-id / path), and the published .exe shares the stable Linux base too
         val v = "0.0.3-beta"
         assertEquals("n-zik-desktop-compagnon-$v.exe", ArtifactNames.exe(v))
@@ -74,7 +74,7 @@ class ArtifactNamesChannelTest {
         // AD-8 as amended 2026-10-15: the dev is still its own product on Windows (its own
         // product name + registry key) and keeps its own Flatpak app-id, but its Linux package
 
-        // base is the SHARED one (n-zik-desktop-compagnon) — the channel marker is the dated
+        // base is the SHARED one (n-zik-desktop-compagnon) - the channel marker is the dated
         // version suffix only, for ALL the release assets (the .exe included)
         val v = "0.0.3-dev-20261007"
         assertEquals("n-zik-desktop-compagnon-$v.exe", ArtifactNames.exe(v))
@@ -102,7 +102,7 @@ class ArtifactNamesChannelTest {
             "n-zik-desktop-compagnon-$v-1-x86_64.pkg.tar.zst",
             ArtifactNames.forMode(InstallMode.PACKAGE_MANAGED, v, PackageManager.AUR, isReleasePackage = true),
         )
-        // A pacman install WITHOUT the marker (an AUR install) has no binary asset — its updater
+        // A pacman install WITHOUT the marker (an AUR install) has no binary asset - its updater
         // is blocked before any asset is selected
         assertNull(ArtifactNames.forMode(InstallMode.PACKAGE_MANAGED, v, PackageManager.AUR, isReleasePackage = false))
     }

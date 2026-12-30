@@ -32,9 +32,9 @@ import java.nio.file.Path
 /**
  * The loop-2 download hardening (spec `spec-updater`, Review Triage): a body shorter than its
  * `Content-Length` is a [DownloadState.Failed] truncation with the localized message (the Ktor
- * engine rejects the short body while receiving it — no "completed" half-file, no raw engine
+ * engine rejects the short body while receiving it - no "completed" half-file, no raw engine
  * message); a cancel resets to [DownloadState.Idle] and deletes the cancelled download's OWN
- * file; and the asset name is validated before any path is built (no path escape — an unsafe
+ * file; and the asset name is validated before any path is built (no path escape - an unsafe
  * name fails without touching the disk).
  *
  * The download runs on the REAL `NzikDispatchers` (the fire-and-forget pool, not the test
@@ -53,7 +53,7 @@ class UpdateDownloadManagerTest {
 
     @AfterEach
     fun tearDown() {
-        // Static state on the object — reset so no test leaks a download into the next one
+        // Static state on the object - reset so no test leaks a download into the next one
         UpdateDownloadManager.cancelDownload()
         UpdateDownloadManager.setTestDirectory(null)
         UpdateDownloadManager.setTestMarkerDirectory(null)
@@ -72,7 +72,7 @@ class UpdateDownloadManagerTest {
 
     @Test
     fun `a truncated download fails with the localized truncation message`() = runBlocking {
-        // `runBlocking` (real time, the codebase test convention — see MessageFormatTest), not
+        // `runBlocking` (real time, the codebase test convention - see MessageFormatTest), not
         // runTest: the download runs on the REAL NzikDispatchers pool, and runTest's virtual
 
         // clock would let withTimeout expire before the real download makes progress.
@@ -81,7 +81,7 @@ class UpdateDownloadManagerTest {
         // A 50-byte body against a Content-Length of 100. With the Ktor CIO client the engine
         // validates the body against its Content-Length while RECEIVING the response and rejects
 
-        // the short body at the `get()` call — before any byte reaches the disk. So the download
+        // the short body at the `get()` call - before any byte reaches the disk. So the download
         // fails with the localized truncation string (never the raw engine message, never a
 
         // "completed" half-file), and there is no partial file on disk (deviation from the spec
@@ -113,7 +113,7 @@ class UpdateDownloadManagerTest {
         // can be fully consumed BEFORE this wait even reads the state (fast filesystem +
 
         // in-memory engine): the StateFlow then conflates to Completed and a
-        // `first { Downloading }` wait would never match. So wait for ANY non-Starting state —
+        // `first { Downloading }` wait would never match. So wait for ANY non-Starting state -
 
         // whatever it is, the cancel below is authoritative (the manager's cancel fence turns
         // a late Completed/Failed into a cancel, and cancelDownload's synchronous backstop
@@ -126,10 +126,10 @@ class UpdateDownloadManagerTest {
         UpdateDownloadManager.cancelDownload()
 
         assertInstanceOf(DownloadState.Idle::class.java, withTimeout(10_000) { UpdateDownloadManager.downloadState.first { it is DownloadState.Idle } })
-        // The file is deleted either way — by the job's cleanup after it closes its stream
-        // (cancel mid-download; a file cannot be deleted while its handle is open — Windows)
+        // The file is deleted either way - by the job's cleanup after it closes its stream
+        // (cancel mid-download; a file cannot be deleted while its handle is open - Windows)
 
-        // or by cancelDownload's synchronous backstop (the download completed first) — so wait
+        // or by cancelDownload's synchronous backstop (the download completed first) - so wait
         // for its absence instead of asserting it right after cancelDownload() returns
         val file = File(dir.toFile(), assetName)
         withTimeout(10_000) {
@@ -165,14 +165,14 @@ class UpdateDownloadManagerTest {
         assertFalse(UpdateDownloadManager.isSafeAssetName("a..b.exe"))
     }
 
-    // The Windows install helper script (interactive NSIS — the user decisions replaced the
+    // The Windows install helper script (interactive NSIS - the user decisions replaced the
     // silent design, the per-user design and the machine-level-only jpackage exe)
 
     private fun helperScript(): String = UpdateDownloadManager.windowsInstallScript(
-        // ONE consistent dev-channel layout: the install dir (the channel DISPLAY name —
-        // `… DEV`) + the per-channel storage name (the channel DATA name — also `… DEV`) for
+        // ONE consistent dev-channel layout: the install dir (the channel DISPLAY name -
+        // `… DEV`) + the per-channel storage name (the channel DATA name - also `… DEV`) for
 
-        // the updates dir and the marker dir, under AppData\Roaming (the app data dir —
+        // the updates dir and the marker dir, under AppData\Roaming (the app data dir -
         // production's %APPDATA%; a pre-regrouping fixture mix of Local and the old base-name
 
         // data dirs was a layout no production install carries)
@@ -184,7 +184,7 @@ class UpdateDownloadManagerTest {
     @Test
     fun `the helper waits for the app to exit with a capped poll before launching the installer`() {
         val script = helperScript()
-        // The capped poll: 1-s tick, the cap constant, the app matched by its exact path —
+        // The capped poll: 1-s tick, the cap constant, the app matched by its exact path -
         // the deterministic path that closes the running instance and releases the locked files
         assertTrue(script.contains("Start-Sleep -Seconds 1"))
         assertTrue(script.contains("while (\$w -lt ${UpdateDownloadManager.APP_EXIT_WAIT_S})"))
@@ -201,7 +201,7 @@ class UpdateDownloadManagerTest {
         // remove page is skipped (the scope defaults to the current install's scope); the
 
         // scope-choice page still shows (the UAC prompt only when the user picks the global
-        // scope — then the progress), so the MSI-era /quiet flag AND the NSIS /S silent flag
+        // scope - then the progress), so the MSI-era /quiet flag AND the NSIS /S silent flag
 
         // are both gone
         assertFalse(script.contains("/quiet"), "the MSI-era /quiet flag must be gone")
@@ -227,12 +227,12 @@ class UpdateDownloadManagerTest {
         assertTrue(script.contains(
             "if (-not \$running -and (Test-Path 'C:\\Program Files\\N-Zik Desktop Compagnon DEV\\N-Zik Desktop Compagnon DEV.exe')) { Start-Process -FilePath 'C:\\Program Files\\N-Zik Desktop Compagnon DEV\\N-Zik Desktop Compagnon DEV.exe' }",
         ))
-        // 1 (user cancelled any page) / 2 (remove choice — the app is gone by design) /
+        // 1 (user cancelled any page) / 2 (remove choice - the app is gone by design) /
         // 1223 (user declined the UAC) → NOTHING: a normal decline writes no marker
         assertTrue(script.contains("} elseif (\$code -ne 1 -and \$code -ne 2 -and \$code -ne 1223) {"))
         assertTrue(script.contains("installer-exit-code:\$code"))
         // A successful update deletes the downloaded installer (the setup is locked while it
-        // runs, so the helper does it — user decision 2026-10-16); the same single-quoted path
+        // runs, so the helper does it - user decision 2026-10-16); the same single-quoted path
 
         // literal as the launch
         assertTrue(script.contains("Remove-Item 'C:\\Users\\danie\\AppData\\Roaming\\N-Zik Desktop Compagnon DEV\\updates\\n-zik-desktop-compagnon-0.0.2-dev-20260101.exe' -ErrorAction SilentlyContinue"))
@@ -243,10 +243,10 @@ class UpdateDownloadManagerTest {
     }
 
     @Test
-    fun `the helper script is one parseable PowerShell line — the statements are semicolon-joined, never bare spaces`() {
+    fun `the helper script is one parseable PowerShell line - the statements are semicolon-joined, never bare spaces`() {
         val script = helperScript()
         // The 2026-10-16 field bug: the statements were joined with bare spaces, which is a
-        // ParserError for the single -Command line — the helper died before its first line
+        // ParserError for the single -Command line - the helper died before its first line
 
         // (the app quit, the installer never launched, no marker, silent). The text pins keep
         // the separator on non-Windows hosts; the parse test next door proves it for real.
@@ -262,7 +262,7 @@ class UpdateDownloadManagerTest {
             "the PowerShell install helper is Windows-only",
         )
         val script = helperScript()
-        // [scriptblock]::Create parses WITHOUT executing — a broken join fails here with the
+        // [scriptblock]::Create parses WITHOUT executing - a broken join fails here with the
         // ParserError the production helper used to swallow (its output went nowhere)
         val probe = "\$null=[scriptblock]::Create('" + script.replace("'", "''") + "'); 'PARSED OK'"
         val process = ProcessBuilder("powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", probe)

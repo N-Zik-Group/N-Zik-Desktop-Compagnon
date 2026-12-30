@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 
 /**
  * Port of the phone's `GithubRelease` (phone's
- * `app/n_zik/android/updater/models/GithubRelease.kt`): one GitHub release of the desktop repo —
+ * `app/n_zik/android/updater/models/GithubRelease.kt`): one GitHub release of the desktop repo -
  * its assets (`builds`) are the release's artifact candidates.
  */
 @Serializable

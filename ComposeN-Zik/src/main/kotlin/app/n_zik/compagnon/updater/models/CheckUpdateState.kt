@@ -1,14 +1,14 @@
 package app.n_zik.compagnon.updater.models
 
 /**
- * The three-state update-check choice (spec `spec-updater`, AD-9, loop 2 — the phone's
+ * The three-state update-check choice (spec `spec-updater`, AD-9, loop 2 - the phone's
  * `CheckUpdateState`, which replaces the v1 boolean `checkForUpdatesEnabled`):
  *
- *  * [On] — an automatic check at startup (non-forced — it honors the "update cancelled" flag,
+ *  * [On] - an automatic check at startup (non-forced - it honors the "update cancelled" flag,
  *    the phone's Enabled), the update dialog on result;
- *  * [Ask] — a confirmation dialog at startup first; only a confirmed check runs, the plain
- *    non-forced one (the phone's Ask — same non-forced check, dialog on result);
- *  * [Off] — no startup check at all (the phone's Disabled).
+ *  * [Ask] - a confirmation dialog at startup first; only a confirmed check runs, the plain
+ *    non-forced one (the phone's Ask - same non-forced check, dialog on result);
+ *  * [Off] - no startup check at all (the phone's Disabled).
  *
  * All three stay gated on `AppVersion.updaterEnabled`: debug and -git are source builds and
  * never check, whatever this choice says (anti-downgrade). Persisted in `settings.json`

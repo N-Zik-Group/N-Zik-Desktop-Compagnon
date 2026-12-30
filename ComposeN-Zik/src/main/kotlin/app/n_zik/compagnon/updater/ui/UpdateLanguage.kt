@@ -9,7 +9,7 @@ import dev.rebelonion.translator.Language
 enum class UpdateLanguage(
     /** The endonym shown in the picker (the language's own name). */
     val label: String,
-    /** The BCP-47 code (the phone's `code` — kept verbatim, quirk included: Hebrew is "iw"). */
+    /** The BCP-47 code (the phone's `code` - kept verbatim, quirk included: Hebrew is "iw"). */
     val code: String,
     /** The translator library’s destination, or null for an unsupported language. */
     val translator: Language?,

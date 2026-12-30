@@ -39,7 +39,7 @@ class CheckUpdateStateTest {
         assertEquals(CheckUpdateState.On, CheckUpdateState.fromWire(null))
         assertEquals(CheckUpdateState.On, CheckUpdateState.fromWire(""))
         assertEquals(CheckUpdateState.On, CheckUpdateState.fromWire("bogus"))
-        // The wire values are lowercase — a casing mismatch decodes, never crashes
+        // The wire values are lowercase - a casing mismatch decodes, never crashes
         assertEquals(CheckUpdateState.On, CheckUpdateState.fromWire("ON"))
     }
 
