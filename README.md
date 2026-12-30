@@ -46,6 +46,14 @@
 
 [![Launched on DevGlobe](https://devglobe.app/badges/launched-on-devglobe-dark.svg)](https://devglobe.app/projects/n-zik-desktop-compagnon?utm_source=badge&utm_medium=embed)
 
+  <p align="center">
+    <a href=".github/requirements.json"><img src="https://raw.githubusercontent.com/N-Zik-Group/N-Zik/main/assets/stats/badges/desktop-platforms.svg" alt="Supported Windows and Linux systems for Desktop Compagnon" /></a>
+    <a href="#-requirements"><img src="https://raw.githubusercontent.com/N-Zik-Group/N-Zik/main/assets/stats/badges/desktop-phone.svg" alt="Desktop Compagnon phone pairing requirements" /></a>
+    <a href="#-requirements"><img src="https://raw.githubusercontent.com/N-Zik-Group/N-Zik/main/assets/stats/badges/desktop-audio.svg" alt="Linux audio playback requirements" /></a>
+    <a href="ComposeN-Zik/build.gradle.kts"><img src="https://raw.githubusercontent.com/N-Zik-Group/N-Zik/main/assets/stats/badges/desktop-jdk.svg" alt="JDK required to build Desktop Compagnon" /></a>
+    <a href="ComposeN-Zik/build.gradle.kts"><img src="https://raw.githubusercontent.com/N-Zik-Group/N-Zik/main/assets/stats/badges/desktop-stack.svg" alt="Desktop Compagnon development stack" /></a>
+  </p>
+
   [![License: GPL v3](https://img.shields.io/github/license/N-Zik-Group/N-Zik-Desktop-Compagnon?style=flat&color=blue)](https://www.gnu.org/licenses/gpl-3.0)
   [![CodeFactor](https://img.shields.io/codefactor/grade/github/N-Zik-Group/N-Zik-Desktop-Compagnon?style=flat&label=CodeFactor)](https://www.codefactor.io/repository/github/n-zik-group/n-zik-desktop-compagnon)
 </div>
@@ -64,7 +72,7 @@
 - **Arch package** (`.pkg.tar.zst`): Arch / Manjaro / CachyOS - a prebuilt pacman binary package, `sudo pacman -U ./<file>.pkg.tar.zst`.
 - **Linux Portable** (`.tar.gz`): the app-image, extract the tarball and run (the launcher sits in `bin/`) - the same bundle the AUR release entry consumes. **Self-contained:** its data (pairing, settings, audio cache) lives in the app folder itself (the `data/` sub-folder) - the device token still lives in the OS secret store, so moving the folder to another PC means a re-pair, like today.
 - **Linux Flatpak** (`.flatpak`, x86_64): The sandboxed install for Flatpak-based systems - app + JRE + the official VLC runtime, so it plays without any system VLC; the keyring client (libsecret) is built into the bundle from its pinned GNOME source; a manual build (no Flathub submission), installed with `flatpak install`.
-- **AUR** (the manual / source route for Arch-based distros): `n-zik-desktop-compagnon` (the latest release) and `n-zik-desktop-compagnon-git` (always the latest of `main` - needs JDK 21 to build).
+- **AUR** (the manual / source route for Arch-based distros): `n-zik-desktop-compagnon` (the latest release) and `n-zik-desktop-compagnon-git` (always the latest of `main` - uses the Gradle JDK toolchain).
 
 > ℹ️ The builds are published as **GitHub release files only** - no self-hosted repository. On Linux, VLC is a **declared system dependency** of the packages (never bundled): the package manager pulls it in automatically and the app plays through the system libvlc - the **Flatpak is the exception**, it embeds the official VLC runtime so it needs no system VLC. Every install ships an application-menu entry (`.desktop` + icon) and uninstalls cleanly, leaving your data (pairing, settings, audio cache) alone.
 
@@ -120,7 +128,7 @@ Join the N-Zik Discord:
 - 🎮 **Remote Control**: Everything plays on the phone: play / pause / previous / next, seek, speed, repeat, shuffle, and per-track menus (a right click is the phone's long press).
 - 🖥️ **Sound on the PC**: Stream the audio to your PC instead of the phone: pick the output device (this PC or the phone) and the PC follows the phone's playback; when this PC's session ends, the phone takes the sound back.
 - 💾 **Local Audio Cache**: Tracks already played in full are kept in a local cache and replayed without asking the phone again, with a configurable size (2 GB by default).
-- 🔊 **Embedded VLC**: Audio is played on an embedded copy of VLC: no VLC installation is needed on your PC.
+- 🔊 **Local playback** uses the bundled VLC runtime on Windows and Flatpak. Other Linux builds use the system VLC installation.
 - 🎨 **The Phone's Look**: The UI is ported from N-Zik: same screens, same theme, dynamic palette from the current cover.
 - 🔁 **Auto-Reconnect**: The app reconnects by itself after a network loss; when the phone's server is stopped, or when you disconnect this PC from the phone, use "Reconnect".
 
@@ -134,16 +142,16 @@ The device token is stored in the platform secret store: the Windows Credential 
 
 # 🔊 Sound on the PC
 
-The mini player's "audio output" button opens the audio devices: choose **This PC** to hear the music on your computer, or your phone to hear it there. Both keep controlling the same playback; only one of them sounds. While the PC plays, the phone keeps playing silently, and the PC follows it (pause, seek, speed, next track). If this PC's session ends (app closed, disconnected from the phone, Wi-Fi lost), the phone pauses and takes the sound back. The button needs the `audio.output` contract feature; any N-Zik whose contract version is not identical to the PC's (1.12.0) is blocked at pairing or connection with the incompatible-version screen, so in practice it only shows for a matching N-Zik.
+The mini player's "audio output" button opens the audio devices: choose **This PC** to hear the music on your computer, or your phone to hear it there. Both keep controlling the same playback; only one of them sounds. While the PC plays, the phone keeps playing silently, and the PC follows it (pause, seek, speed, next track). If this PC's session ends (app closed, disconnected from the phone, Wi-Fi lost), the phone pauses and takes the sound back. The button needs the `audio.output` contract feature; any N-Zik whose contract version is not identical to the PC's is blocked at pairing or connection with the incompatible-version screen, so in practice it only shows for a matching N-Zik.
 
 ### 🎬 Embedded VLC
 
-Audio is played by [vlcj](https://github.com/caprica/vlcj) 4.12.1 on an embedded copy of [VLC](https://www.videolan.org/) 3.0.24: no VLC installation is needed.
+On Windows and Flatpak, [vlcj](https://github.com/caprica/vlcj) plays audio through the bundled [VLC](https://www.videolan.org/) runtime. Other Linux builds use the system libvlc.
 
-- **What the build fetches:** the official VideoLAN zip (`vlc-3.0.24-win64.zip`) for the Windows build, and the pinned Linux tarball (`vlc-3.0.24-linux-x64.tar.gz`, produced by `scripts/build-vlc-linux-tarball.sh` from the official VideoLAN source and published as a release asset) for the Flatpak - both checked against their pinned SHA-256s and kept in the Gradle user home, so `clean` does not download them again.
+- **What the build fetches:** the official VideoLAN zip (`vlc-<version>-win64.zip`) for the Windows build, and the pinned Linux tarball (`vlc-<version>-linux-x64.tar.gz`, produced by `scripts/build-vlc-linux-tarball.sh` from the official VideoLAN source and published as a release asset) for the Flatpak - both checked against their pinned SHA-256s and kept in the Gradle user home, so `clean` does not download them again.
 - **What it embeds:** only the audio part (libvlc, libvlccore, about 30 plugins, the license file - about 10-12 MB) under `ComposeN-Zik/build/vlc-runtime`. No VLC binary is stored in this repository.
 - **The Linux tarball is self-contained:** it carries that audio part AND the three runtime libs (libmatroska, libebml, libfaad) the 24.08 Flatpak runtime does not ship, so webm/opus and AAC play in the sandbox with no system package.
-- **VLC bumps:** produced by the `vlc-tarball-builder.yml` pipeline - bump the committed script on `main` and it builds the tarball, publishes the prerelease staging release `vlc-<v>-tarball`, and opens a catalog-only PR; reviewing and merging that PR activates the new pin (the bot never merges). While the current `vlc-3.0.24-tarball` prerelease asset is missing (currently the case), any pipeline run self-heals it (rebuild + republish the prerelease in place + re-open the pin PR - the same review-and-merge gate applies), and a manual upload stays the fallback.
+- **VLC bumps:** produced by the `vlc-tarball-builder.yml` pipeline - bump the committed script on `main` and it builds the tarball, publishes the prerelease staging release `vlc-<v>-tarball`, and opens a catalog-only PR; reviewing and merging that PR activates the new pin (the bot never merges). If the `vlc-<version>-tarball` prerelease asset is missing, any pipeline run self-heals it (rebuild + republish the prerelease in place + re-open the pin PR - the same review-and-merge gate applies), and a manual upload stays the fallback.
 - **Licensing:** VLC is © the VideoLAN team and contributors; libvlc is licensed under the LGPL 2.1 or later and some plugins under the GPL 2 or later (see `COPYING.txt` next to the runtime). vlcj is licensed under the GPL 3.0.
 
 If the embedded VLC cannot be loaded, the app still works: "This PC" is disabled with a message.
@@ -202,9 +210,10 @@ Compose UI sources are in [the thematic catalogs](ComposeN-Zik/src/main/localiza
 
 ## 📋 Requirements
 
-- Windows 10 or 11, or Linux
-- JDK 21 (used by the Gradle toolchain to build and run)
-- N-Zik on an Android phone connected to the same Wi-Fi network
+- A [supported Windows or Linux system](.github/requirements.json).
+- For local playback on Linux, use the Flatpak build or install VLC on your system.
+- The [JDK selected by Gradle](ComposeN-Zik/build.gradle.kts) for source builds.
+- N-Zik on a paired Android phone connected to the same Wi-Fi network.
 
 ## 🏃 Build and run
 
@@ -218,7 +227,7 @@ gradlew.bat build
 ./build.sh
 ```
 
-The first build on a **Windows host** downloads VLC 3.0.24 from download.videolan.org (about 83 MB, once); on a **Linux host** the download is skipped and the app uses the **system libvlc** instead.
+The first build on a **Windows host** downloads the pinned VLC runtime from download.videolan.org (about 83 MB, once); on a **Linux host** the download is skipped and the app uses the **system libvlc** instead.
 
 Launch the app on Windows:
 
@@ -239,7 +248,7 @@ gradlew.bat :ComposeN-Zik:packageInstaller -Pchannel=stable
 gradlew.bat :ComposeN-Zik:packageWindowsPortable -Pchannel=stable
 ```
 
-- **Channel + naming (AD-8):** the channel is required (`stable`, `beta` or `dev` - see "Channels and auto-update" above): the installers are named on the channel's package base, with the channel suffix right after the version - the same base the channel's Linux artifacts share - all channels share ONE base (`n-zik-desktop-compagnon`, the channel marker is the version suffix only): `n-zik-desktop-compagnon-0.0.2-beta.exe` for beta, `n-zik-desktop-compagnon-0.0.2-dev-YYYYMMDD.exe` for dev, plain `n-zik-desktop-compagnon-0.0.2.exe` for stable. The build writes the installer under that exact name (the in-app updater downloads by it - `ArtifactNames.exe`), so the published GitHub release uploads it as-is, with no CI rename step.
+- **Channel + naming (AD-8):** the channel is required (`stable`, `beta` or `dev` - see "Channels and auto-update" above): the installers are named on the channel's package base, with the channel suffix right after the version - the same base the channel's Linux artifacts share - all channels share ONE base (`n-zik-desktop-compagnon`, the channel marker is the version suffix only): `n-zik-desktop-compagnon-<version>-beta.exe` for beta, `n-zik-desktop-compagnon-<version>-dev-YYYYMMDD.exe` for dev, plain `n-zik-desktop-compagnon-<version>.exe` for stable. The build writes the installer under that exact name (the in-app updater downloads by it - `ArtifactNames.exe`), so the published GitHub release uploads it as-is, with no CI rename step.
 - **The portable zip:** `packageWindowsPortable` zips the same app-image the installer packages (the embedded VLC runtime included) into `ComposeN-Zik\build\compose\binaries\n-zik-desktop-compagnon-<version>-windows-portable.zip` - unzip it and run the launcher at the top of the unzipped folder (no sub-directory); Windows host only. The zip carries the `portable.txt` marker at the app root, so the app is SELF-CONTAINED: its data (pairing, settings, audio cache) lives in the `data/` sub-folder of the unzipped folder, not in `%APPDATA%` - the device token still lives in the OS secret store, so moving the folder to another PC means a re-pair.
 - **Source:** the installer (`.exe`, written under `ComposeN-Zik\build\compose\binaries\`) is built from `ComposeN-Zik\packaging\windows\installer.nsi` (the header there is the full contract - the NSIS installer replaced the jpackage self-extracting exe). It registers the uninstall entry under the same per-channel product name, and offers two user options: a **"Create shortcuts" page** (Start menu + desktop shortcuts behind ONE checkbox, ON by default - unchecking on an upgrade also deletes the existing shortcuts; the silent `/S` install keeps them ON) and a **finish page with a "Launch N-Zik Desktop Compagnon" checkbox** (ON by default; on the in-app `/UPDATE` flow there is no launch checkbox - the updater helper relaunches the app itself after a successful install).
 - **Scope-choice page:** **per-user by default** (no administrator prompt, installs to `%LOCALAPPDATA%\` under the per-channel INSTALL identity - `N-Zik Desktop Compagnon` for stable / debug / -git, `N-Zik Desktop Compagnon BETA` / `N-Zik Desktop Compagnon DEV` for beta / dev - the storage names follow a different rule, see "Channels and auto-update") or **global** (a visible UAC elevation, installs to `%PROGRAMFILES%\` under the same name).
@@ -265,7 +274,7 @@ sudo pacman -U ./n-zik-desktop-compagnon-<version>-1-x86_64.pkg.tar.zst
 
 # Arch-based (AUR - the manual / source route)
 yay -S n-zik-desktop-compagnon        # the latest release
-yay -S n-zik-desktop-compagnon-git    # always the latest of main (needs JDK 21 to build)
+yay -S n-zik-desktop-compagnon-git    # always the latest of main (uses the Gradle JDK toolchain)
 ```
 
 `yay` is an [AUR helper](https://aur.archlinux.org/packages/yay/) (itself an AUR package): without one, build the entry from its PKGBUILD with `makepkg -si`.
