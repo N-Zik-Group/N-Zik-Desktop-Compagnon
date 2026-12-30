@@ -2,32 +2,27 @@
 
 ## Reporting a vulnerability
 
-If you believe you have found a security vulnerability in **N-Zik Desktop
-Compagnon**, please report it responsibly:
+Use [GitHub's private vulnerability report form](https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon/security/advisories/new)
+to contact the **N-Zik Desktop Compagnon** maintainers. Keep details out of
+public issues, pull requests, discussions and Discord.
 
-1. Open an issue with the **[SECURITY] vulnerability template**
-   ([New issue → Security Vulnerability](https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon/issues/new?template=security_report.yaml)), or
-2. Contact the developers directly on the [community Discord](https://discord.gg/bneHC7QRje).
+Include the affected release or commit, operating system, steps to reproduce
+and potential impact. For pairing or Bridge issues, include the phone app
+version if known. Remove personal data and replace any tokens, passwords,
+cookies or API keys with placeholders before submitting the report.
 
-**Never** post real secrets (tokens, passwords, cookies, API keys) in a public
-issue — strip any personal data from your report before submitting it.
-
-The report is reviewed by the maintainer, who will follow up on it. If the
-vulnerability lives on the phone side, it is forwarded to the
-[N-Zik phone repo](https://github.com/N-Zik-Group/N-Zik) — the phone stays
-the source of truth, and its own security policy applies there.
+The maintainers will review your report and follow up privately on GitHub.
 
 ## How the companion handles sensitive data
 
-- **Device token (pairing):** stored only in the Windows Credential Manager
-  (generic credential "N-Zik Desktop Compagnon"). It is never written to
-  `pairing.json`, logs, crash reports, or anywhere else on disk.
-- **`pairing.json` / `settings.json`** (in `%APPDATA%\N-Zik Desktop Compagnon\`):
-  non-secret pairing details and PC-local settings only.
-- **Local audio cache** (`%APPDATA%\N-Zik Desktop Compagnon\cache\audio\`):
-  streamed audio kept locally for offline re-play; size is user-configurable.
-- **Network:** the companion talks only to the phone's local server over your
-  Wi-Fi network. It opens no accounts and stores no cloud credentials.
+- **Pairing token.** The companion uses Windows Credential Manager or the
+  Linux Secret Service. On Linux without a usable keyring, it can keep the
+  token in memory for the session.
+- **Pairing and settings files.** The token is stored separately. Keep
+  `pairing.json` and `settings.json` private because they can identify
+  your devices and local network.
+- **Audio cache.** The companion can keep streamed audio on the computer
+  for offline playback. You can adjust the cache size in settings.
 
 ## Supported versions
 
@@ -37,8 +32,7 @@ Older releases are not supported.
 
 ## Out of scope
 
-- The N-Zik phone app itself → report on the
-  [N-Zik phone repo](https://github.com/N-Zik-Group/N-Zik).
+- For the N-Zik phone app itself, [report privately to the mobile maintainers](https://github.com/N-Zik-Group/N-Zik/security/advisories/new).
 - Upstream components used by the companion (VLC/libvlc, vlcj, Ktor, JNA,
   Kotlin/Compose) → report to the respective upstream project.
 - YouTube, Google, or any other third-party service behavior — the companion
