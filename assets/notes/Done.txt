@@ -709,3 +709,11 @@ Other:
   - Upgrade Setup Java to v6.3.0 while retaining compiler annotations; remove Linux, Windows and schedule timezone overrides without changing cron expressions.
   - Normalize dev release-day checks and metric timestamps to UTC, preserve download history, and align current CI documentation.
   - Add an explicit-policy migration utility and production-reader regression coverage; 27 targeted CI tests pass.
+
+Other:
+- chore(ci): declare workflow permissions and track contributor tools
+  - Set read permissions for build and maintenance workflows. Keep explicit write access for releases and VLC update pull requests.
+  - Install the weekly contributor and translation tools from .github/requirements.txt and schedule dependency updates with Dependabot.
+- chore(security): route vulnerability reports to GitHub private reporting
+  - Replace the public security form with a private contact link and update the guidance in .github/SECURITY.md.
+  - Include the project's Python automation in language detection for repository analysis.
