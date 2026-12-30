@@ -87,58 +87,58 @@ import org.jetbrains.compose.resources.stringResource
  * Port of `HomeArtists` (phone's `app/n_zik/android/components/ui/screens/home/HomeArtist.kt`, header
  * 433-585, grid 587-…): as `HomeAlbums`, with `ArtistItem` (round thumbnail) and `LocalArtistItemMenu`.
  *
- * Chips: the phone's chips in the phone's order — "All" (`library`), "Favorites" (`bookmarked`),
- * "Disliked" (`disliked`, contract 1.6 — inert on an older phone, which filters that tab on its own
+ * Chips: the phone's chips in the phone's order - "All" (`library`), "Favorites" (`bookmarked`),
+ * "Disliked" (`disliked`, contract 1.6 - inert on an older phone, which filters that tab on its own
  * database). A click switches the list's `filter`; the chip is not persisted, and the phone's own
  * visibility/order preferences are dropped, as on the other tabs.
  *
- * Toolbar: the phone's toolbar of the active tab — the same twelve buttons for the three chips, in the
+ * Toolbar: the phone's toolbar of the active tab - the same twelve buttons for the three chips, in the
  * phone's order (`HomeArtistsToolbarSettingsDialog.allButtonIds`), with the phone's show conditions
- * (position lock only while the chip's sort is `Custom`; "Auto Sync Channels" never shows — the
- * phone gates it on its YouTube sync, which the PC has no route for, spec #44) — then the
+ * (position lock only while the chip's sort is `Custom`; "Auto Sync Channels" never shows - the
+ * phone gates it on its YouTube sync, which the PC has no route for, spec #44) - then the
  * Compagnon's "Refresh". Wired: sort, refresh, item size (the per-tab grid size, a Compagnon-local
  * setting) and the randomizer (a random artist of the shown list, client-side as on the phone); the rest
- * (search — `/library/artists` has no `text` parameter —, position lock, shuffle, item selector, play next, enqueue, add to playlist,
- * export) are placeholders without a contract route —
- * the phone's search, shuffle, play next and enqueue act on the songs of all the shown (or selected) artists — a set of lists the contract cannot name in one
- * command (`/queue/list` takes one list) — and a click does nothing.
+ * (search (`/library/artists` has no `text` parameter), position lock, shuffle, item selector, play next, enqueue, add to playlist,
+ * export) are placeholders without a contract route -
+ * the phone's search, shuffle, play next and enqueue act on the songs of all the shown (or selected) artists - a set of lists the contract cannot name in one
+ * command (`/queue/list` takes one list) - and a click does nothing.
  *
- * Sort: the phone keeps one sort per tab — the chip's sort and direction live in the user settings
+ * Sort: the phone keeps one sort per tab - the chip's sort and direction live in the user settings
  * (`chipSorts`, key `artists:<chip>`), applied to the list on every change and on the first composition
  * (a cold start opens in the chip's own sort). On a phone without `library.sort` (contract < 1.6) the
  * arrow is inert (the phone sorts its tabs itself).
  *
  * The sort overlays (contract 1.7.1, the phone's `HomeArtist.kt` 687-711): while the chip's sort is
  * the play count / listening time, the sorted value is shown over the thumbnail, like on the phone
- * (the multi-select check overlay is dropped — no contract route for the item selector).
+ * (the multi-select check overlay is dropped - no contract route for the item selector).
  *
  * The phone's "Filter by" chip (its `HomeArtist.kt` 508-552) is not ported: the phone shows it only
- * while its YouTube sync is enabled (spec `spec-fill-pc-ui-gaps-menus` #41, renegotiated) — the PC
+ * while its YouTube sync is enabled (spec `spec-fill-pc-ui-gaps-menus` #41, renegotiated) - the PC
  * has no YouTube sync, so it never shows.
  *
  * Dropped (contract v1): drag to reorder (the position lock is shown, inert), the YouTube sync itself
- * and its progress (the sync button and the filter chip are never shown — the phone gates them on its
+ * and its progress (the sync button and the filter chip are never shown - the phone gates them on its
  * YouTube sync, spec #41-#44), pull-to-refresh,
  * the chip and toolbar order / visibility preferences.
- * Pass 5 (audit 2026-10-10): dropped — the phone's pull-to-refresh (its 409: the toolbar's Refresh
+ * Pass 5 (audit 2026-10-10): dropped - the phone's pull-to-refresh (its 409: the toolbar's Refresh
  * instead, no touch on the PC), the landscape bars toggle (`landscapeBarsToggleButton`, its 755: touch
  * landscape only).
  *
  * Spec `spec-fill-pc-ui-gaps-home` #63: the toolbar's position lock (the phone's `HomeArtist.kt` 448)
- * is a real local-state toggle — no command, nothing persisted; the lock is re-created on a
+ * is a real local-state toggle - no command, nothing persisted; the lock is re-created on a
  * sort-direction change (the phone's remember key), so its color always reflects the sort direction
  * (a tap while descending toasts the phone's "reorder is only possible in ascending sort"). The
  * cards' reorder handle (the phone's `HomeArtist.kt` 620-649) is shown while the lock is off, the
- * chip's sort custom and ascending — its drag is inert (no contract route for the list order: one
+ * chip's sort custom and ascending - its drag is inert (no contract route for the list order: one
  * toast per gesture, nothing persisted).
  *
- * Spec #65: the phone's sync banner (its `HomeSyncState`, `HomeArtist.kt` 553-578) under the chips —
+ * Spec #65: the phone's sync banner (its `HomeSyncState`, `HomeArtist.kt` 553-578) under the chips -
  * the sync state is not in the contract, so it never shows on the PC (the component is present,
  * never displayed).
  *
  * Spec #64: the phone's floating multi-action icon (its `HomeArtist.kt` 762-769; on by default on
- * the PC): "Recherche" is inert here (the artists search is a placeholder — `/library/artists` has
- * no `text` parameter) — "Réglages" is inert too (no contract route, a long press toasts its
+ * the PC): "Recherche" is inert here (the artists search is a placeholder - `/library/artists` has
+ * no `text` parameter) - "Réglages" is inert too (no contract route, a long press toasts its
  * title).
  */
 @OptIn(ExperimentalFoundationApi::class)
@@ -165,7 +165,7 @@ fun HomeArtists(
     LaunchedEffect(settings?.itemSizes) { itemSize.value = HomeItemSize.fromWire(settings?.itemSizes?.get("artists")) }
 
     // Since 1.7.2 (feature `library.dislikeMode`): the phone's "disliked" mode (its `DislikeMode.Enabled`
-    // per collection, read once per session by the lists) — `false` hides the Disliked chip, like on
+    // per collection, read once per session by the lists) - `false` hides the Disliked chip, like on
 
     // the phone; `null` keeps the pre-1.7.2 display (the phone's own default: the mode enabled, the
     // chip shown)
@@ -213,7 +213,7 @@ fun HomeArtists(
     val itemSelector = rememberItemSelector()
 
     // Spec #63: the phone's position lock (its `remember(sort.sortOrder) { PositionLock(sort.sortOrder) }`):
-    // a local-state toggle — no command, nothing persisted; re-created on a sort-direction change
+    // a local-state toggle - no command, nothing persisted; re-created on a sort-direction change
 
     // (the phone's remember key), so its color always reflects the current direction (a tap while
     // descending toasts the phone's "reorder is only possible in ascending sort")
@@ -228,16 +228,16 @@ fun HomeArtists(
         ARTISTS_TOOLBAR_BUTTON_IDS.forEach { id ->
             when (id) {
                 "sort" -> add(sortButton)
-                // Spec #63: the phone's lock — a local-state toggle, its color the sort direction
+                // Spec #63: the phone's lock - a local-state toggle, its color the sort direction
                 "position_lock" -> if (chipSort.artistSort == ArtistSort.Custom) {
                     add(positionLock)
                 }
                 // No contract search on `/library/artists` (no `text` parameter): inert, the phone's title
                 "search" -> add(InertButton(Res.drawable.search_circle, Res.string.search_title))
                 // The phone's "Auto Sync Channels" (its `HomeArtist.kt` 448, icon `sync`): the
-                // phone shows it only while its YouTube sync is enabled — never on the PC (no
+                // phone shows it only while its YouTube sync is enabled - never on the PC (no
 
-                // YouTube sync, no contract route — spec `spec-fill-pc-ui-gaps-menus` #44,
+                // YouTube sync, no contract route - spec `spec-fill-pc-ui-gaps-menus` #44,
                 // renegotiated: not shown)
                 "sync" -> {
                 }
@@ -309,7 +309,7 @@ fun HomeArtists(
                         }
 
                         // Spec #65: the phone's sync banner (its `HomeSyncState`): the sync state is
-                        // not in the contract, so it never shows on the PC — the component is
+                        // not in the contract, so it never shows on the PC - the component is
 
                         // present, never displayed
                         val isSyncing = false
@@ -362,7 +362,7 @@ fun HomeArtists(
                                         onLongClick = { openMenu?.invoke() },
                                     ),
                             )
-                            // Spec #63: the phone's reorder handle (its `HomeArtist.kt` 620-649) —
+                            // Spec #63: the phone's reorder handle (its `HomeArtist.kt` 620-649) -
                             // its drag is inert (no contract route for the list order)
                             if (showReorderHandle) {
                                 Box(
@@ -403,17 +403,17 @@ fun HomeArtists(
         FloatingActionsContainerWithScrollToTop(lazyGridState = lazyGridState)
 
         // Spec #64: the phone's floating multi-action icon (its `HomeArtist.kt` 762-769):
-        // "Recherche" is inert here (the artists search is a placeholder — no contract route)
+        // "Recherche" is inert here (the artists search is a placeholder - no contract route)
         if (settings?.showFloatingIcon == true) {
-            MultiFloatingActionsContainer(onClickSearch = { /* inert — no artists search on the PC */ })
+            MultiFloatingActionsContainer(onClickSearch = { /* inert - no artists search on the PC */ })
         }
     }
 }
 
 /**
  * The phone's sort overlay of the Artists grid (`HomeArtist.kt` 687-711, since 1.7.1): the sorted value
- * over the thumbnail — the play count for [ArtistSort.PlayCount], the listening time for
- * [ArtistSort.ListeningTime] — clipped to the phone's `artistThumbnailShape`, like on the phone.
+ * over the thumbnail - the play count for [ArtistSort.PlayCount], the listening time for
+ * [ArtistSort.ListeningTime] - clipped to the phone's `artistThumbnailShape`, like on the phone.
  */
 @Composable
 private fun artistSortOverlay(sort: ArtistSort, artist: Artist) {

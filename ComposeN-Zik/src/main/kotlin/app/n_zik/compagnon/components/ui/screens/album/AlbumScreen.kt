@@ -94,16 +94,16 @@ const val DETAIL_COVER_SIZE_PX = 1200
  * Port of `AlbumDetails` (phone's `app/n_zik/android/components/ui/screens/album/AlbumScreen.kt` 420-821).
  *
  * Kept: `DynamicOrientationLayout`; the header item (full-width 4:3 cover, faded at the top by
- * `fadeSpacingTop` and at the bottom by `fadeSpacingBottom`, the `AutoResizeText` title 32–38 sp centred
+ * `fadeSpacingTop` and at the bottom by `fadeSpacingBottom`, the `AutoResizeText` title 32-38 sp centred
  * over its bottom, in portrait only like the phone), "N Songs - duration" (`xs` medium), the centred row of
  * actions (`TabToolBar` at 80 % of the width), the "Songs" section title (`m` semi-bold, 16 dp sides,
  * 24 dp above, 8 dp below) and `SongItem` without thumbnail, numbered `index + 1` (`s` semi-bold
  * `textDisabled`, centred on 54 dp).
- * Toolbar: the phone's full order — shuffle, locator, play next and enqueue (whole album) are wired to the
+ * Toolbar: the phone's full order - shuffle, locator, play next and enqueue (whole album) are wired to the
  * contract, the rest (download all / delete downloads, radio, item selector, edit title / authors / cover,
  * add to playlist) are placeholders without a contract route, a click does nothing. The bookmark button
- * then 15 dp before the toolbar (phone's `AlbumDetails.kt` 89-175): the phone's tri-state — `bookmark`
- * in accent, `bookmark_slash` in red for a disliked album, `bookmark_outline` in text — since 1.7.2
+ * then 15 dp before the toolbar (phone's `AlbumDetails.kt` 89-175): the phone's tri-state - `bookmark`
+ * in accent, `bookmark_slash` in red for a disliked album, `bookmark_outline` in text - since 1.7.2
  * written with its `POST /library/albums/{id}/like`: the phone's "disliked" mode on (feature
  * `library.dislikeMode`) rotating (its `rotateLikeState`), off toggling (its `toggleBookmark`), toasting
  * the phone's `added_to_favorites` / `added_to_dislikes` / `removed_from_favorites` (its
@@ -156,13 +156,13 @@ fun AlbumDetails(
     }
     val playNext = PlayNext(enabled = playbackEnabled) { collection?.onPlayNext?.invoke() }
     val enqueue = Enqueue(enabled = playbackEnabled) { collection?.onEnqueue?.invoke() }
-    // The phone's header bookmark (phone's `AlbumDetails.kt` 89-175): the phone's tri-state —
-    // `bookmark` in accent, `bookmark_slash` in red for a disliked album, `bookmark_outline` in text —
+    // The phone's header bookmark (phone's `AlbumDetails.kt` 89-175): the phone's tri-state -
+    // `bookmark` in accent, `bookmark_slash` in red for a disliked album, `bookmark_outline` in text -
 
     // since 1.7.2 written with its `POST /library/albums/{id}/like`, the phone's "disliked" mode on
     // (feature `library.dislikeMode`) rotating (its `rotateLikeState`), off toggling (its `toggleBookmark`);
 
-    // a phone before 1.7.2 keeps its 1.7 binary route — labelled `info_bookmark_album`; inert outside
+    // a phone before 1.7.2 keeps its 1.7 binary route - labelled `info_bookmark_album`; inert outside
     // a `Live` session
     var likeState by remember(album.id) {
         mutableStateOf(

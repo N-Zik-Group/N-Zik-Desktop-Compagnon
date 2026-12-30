@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
 /**
- * The GitHub release URL of the shown version ([githubReleaseUrl] — the phone's tag logic,
+ * The GitHub release URL of the shown version ([githubReleaseUrl] - the phone's tag logic,
  * ported with its one fix): a channel-suffixed version links to its OWN release tag (the
  * phone's `substringBefore('-')` would have dropped the dev suffix and pointed at the stable
  * tag), a plain version links to its base tag.

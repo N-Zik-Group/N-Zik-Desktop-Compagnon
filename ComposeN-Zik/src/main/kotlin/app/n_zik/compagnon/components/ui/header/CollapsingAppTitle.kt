@@ -53,8 +53,8 @@ internal fun shouldCollapseTitle(availablePx: Int, idealPx: Int, tolerancePx: In
  * Port of `CollapsingAppTitle` (phone's `app/n_zik/android/components/ui/header/CollapsingAppTitle.kt`): the
  * 36 dp app logo then "N-Zik" in xl.semiBold, which slides behind the logo when the header runs out of width.
  * The title goes home ([onHome], phone's `AppLogoText` 245-266); the logo stays clickable without action
- * (its easter eggs are phone games). Dropped: the phone's version badge (none for a release build) —
- * the desktop shows the [HeaderChannelBadge] instead (spec `spec-updater` AD-6) — and the
+ * (its easter eggs are phone games). Dropped: the phone's version badge (none for a release build) -
+ * the desktop shows the [HeaderChannelBadge] instead (spec `spec-updater` AD-6) - and the
  * parental-control shield and the debug badge (phone settings).
  */
 @Composable
@@ -138,7 +138,7 @@ private fun AppTitleExtras(
         modifier = modifier,
     ) {
         AppLogoText(onHome)
-        // The channel badge (BETA / DEV / GIT / DEBUG — none for stable; spec `spec-updater` AD-6)
+        // The channel badge (BETA / DEV / GIT / DEBUG - none for stable; spec `spec-updater` AD-6)
         HeaderChannelBadge()
     }
 }

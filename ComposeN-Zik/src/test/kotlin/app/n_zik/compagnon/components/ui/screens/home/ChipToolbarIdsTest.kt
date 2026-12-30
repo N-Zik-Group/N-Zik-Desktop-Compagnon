@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test
 
 /**
  * The chip's static toolbar (spec `spec-remove-ui-sync`): the phone's default buttons of the chip
- * (its `HomeSongsToolbarSettingsDialog.tabAvailableIds`) — the wire's `toolbar` is no longer
+ * (its `HomeSongsToolbarSettingsDialog.tabAvailableIds`) - the wire's `toolbar` is no longer
  * consumed, the phone's own user order stays on the phone. "Refresh" is added by the screen after
  * every id, always last.
  */

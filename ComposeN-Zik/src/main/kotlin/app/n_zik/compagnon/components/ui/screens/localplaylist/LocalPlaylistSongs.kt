@@ -116,11 +116,11 @@ private const val PLAYLIST_CARD_SIZE_PX = 256
  * persisted in the user settings (key `playlistsongs:<id>`), applied on the first composition (a cold
  * open shows the arrow's sort, not the phone's position order). As on the phone (its `PlaylistSongsSort`), the label opens the sort menu on a click (the PC keeps the arrow’s right-click too);
  * the arrow carries the current sort's name, and the generated `rewind-*` playlists (since 1.7.1 the
- * contract's `origin`, the phone's name-based `RewindPlaylists.isRewind`) default to their top order —
+ * contract's `origin`, the phone's name-based `RewindPlaylists.isRewind`) default to their top order -
  * the phone's rewind-only "Rewind Top" option, sent as the phone's position order (a live sort never
  * rewrites it).
  * Toolbar: the phone's twenty-one buttons in the phone's order
- * (`LocalPlaylistToolbarSettingsDialog.allButtonIds`), with the phone's show conditions — pin off on the
+ * (`LocalPlaylistToolbarSettingsDialog.allButtonIds`), with the phone's show conditions - pin off on the
  * rewind and legacy `monthly:` playlists (since 1.10.0 the `monthly` origin), position lock and renumber only while the sort is `Custom` and off on the
  * rewind playlists, "match" only while some track is not matched to the phone's library (since 1.7.1
  * the phone's full check: an id that is not a YouTube one, or the zero-duration sentinel, the phone's
@@ -131,13 +131,13 @@ private const val PLAYLIST_CARD_SIZE_PX = 256
  * `youtube.com` page in the desktop browser (the phone's 917-923, `ExternalUris.youtubePlaylist`); download
  * all / remove downloads open the phone's confirmations (NOT LINKED: Confirm only closes them); the rest
  * (sync included: YouTube Music sync is phone-only) are placeholders without a contract route, a click
- * does nothing — "update" keeps the phone's `info_open_update_dialog` help. Contract adaptation: the phone's own toolbar order
+ * does nothing - "update" keeps the phone's `info_open_update_dialog` help. Contract adaptation: the phone's own toolbar order
  * (`localPlaylistToolbarOrderKey`) and per-playlist hidden buttons (`pl_ts_<id>`) are phone preferences the
  * contract does not serve: the default order and visibility are kept.
  * Since 1.7.1: the phone's play-count / play-time overlays of the `playCount` / `playTime` /
  * `relativePlayTime` sorts (phone's `LocalPlaylistSongs.kt` 1524-1551, the play time in the phone's `formattedTotalPlayTime` format), and the lock badge of a
  * non-editable YouTube playlist on the card.
- * Since 1.7.2: the phone's search (its toolbar button, its header search bar and its `text` — the phone
+ * Since 1.7.2: the phone's search (its toolbar button, its header search bar and its `text` - the phone
  * re-filters its tracks, `total` kept pre-`text`), its header bookmark of a bookmarkeable playlist
  * (the phone's `canBeBookmarked`, its `POST /library/playlists/{id}/bookmark`, with the phone's "special
  * playlists" refusal and toasts, inert without `library.write`), the phone's custom cover over the card's
@@ -182,7 +182,7 @@ fun LocalPlaylistSongs(
     // their toolbar buttons and their sort default
     val isRewind = playlist.origin in REWIND_ORIGINS
     // The phone's per-playlist sort (`rememberPreference("PlaylistSongsSortBy_<id>")`, default
-    // `Title`; a rewind playlist with no saved sort defaults to its top order) — persisted in the
+    // `Title`; a rewind playlist with no saved sort defaults to its top order) - persisted in the
 
     // user settings, key `playlistsongs:<id>`
     val sortKey = "playlistsongs:${playlist.id}"
@@ -193,7 +193,7 @@ fun LocalPlaylistSongs(
     var searchText by remember { mutableStateOf("") }
     val search = Search(searchText, { text -> searchText = text }, lazyListState)
 
-    /** The list query: the sort (absent `sort` keeps the phone's position order, "Rewind Top" asks the phone's position order too — the rewind playlists' top order, never rewritten) and the search text. */
+    /** The list query: the sort (absent `sort` keeps the phone's position order, "Rewind Top" asks the phone's position order too - the rewind playlists' top order, never rewritten) and the search text. */
     fun applyQuery(sort: ChipSort) {
         list.setQuery(PlaylistSongsQuery(sort.playlistSongSort, sort.reverse, SongsQuery.normalizeText(searchText)))
     }
@@ -226,7 +226,7 @@ fun LocalPlaylistSongs(
     // to the phone, which re-sorts. As on the phone, the arrow carries the current sort's name
 
     // (`PlaylistSongsSort`'s `ToolBarButton` override). A phone before 1.6 lists its tracks in
-    // position order, and the contract then had no route for the sort — the arrow is hidden
+    // position order, and the contract then had no route for the sort - the arrow is hidden
     val songSort: Sort<String>? = if (SessionContract.FEATURE_LIBRARY_SORT in library.features) {
         Sort(
             menuState,
@@ -264,7 +264,7 @@ fun LocalPlaylistSongs(
         scope.launch { onMessage(getString(id)) }
     }
     // The phone's "match" button appears while some track is not matched to the phone's library
-    // (contract 1.7.1: the phone's full check — `Track.unmatched`)
+    // (contract 1.7.1: the phone's full check - `Track.unmatched`)
     val hasUnmatchedSongs = items.any { it.unmatched() }
 
     // Keep the phone toolbar layout. Download management has no Desktop contract route.
@@ -367,7 +367,7 @@ fun LocalPlaylistSongs(
     // The phone's header bookmark (its `LocalPlaylistSongs.kt` 343, 1326-1329, the 1.7.2 write): the
     // "special playlists" (their `browseId` minus the `VL` prefix is `LM` or `SE`) refuse it with the
 
-    // phone's toast, otherwise the toggle, with the phone's toasts — inert without `library.write`
+    // phone's toast, otherwise the toggle, with the phone's toasts - inert without `library.write`
     val writes = libraryWrites()
     val bookmark = Bookmark(isBookmarked = bookmarked) {
         if (playlist.browseId?.removePrefix("VL") in listOf("LM", "SE")) {
@@ -632,7 +632,7 @@ fun LocalPlaylistSongs(
 
 /**
  * The contract's rewind origins (since 1.7.1): the phone maps its name-based `RewindPlaylists.isRewind`
- * into them (`LibraryMapping.kt` 145-152) — a monthly, a yearly or the all-time playlist, plus the
+ * into them (`LibraryMapping.kt` 145-152) - a monthly, a yearly or the all-time playlist, plus the
  * legacy `Rewind` fallback of a phone before 1.7.1.
  */
 private val REWIND_ORIGINS = setOf(

@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test
 /**
  * The home's bottom spacer formula ([bottomSpacerDp], the [Dimensions.bottomSpacer] branch table):
  * with the floating bar, the bar's height (icon-only or with labels) plus its 25 dp padding and
- * the 10 dp visual gap — the 72 dp mini-player added while a track is current; with a fixed bar,
+ * the 10 dp visual gap - the 72 dp mini-player added while a track is current; with a fixed bar,
  * a flat 100 dp whatever the position.
  */
 class BottomSpacerDpTest {

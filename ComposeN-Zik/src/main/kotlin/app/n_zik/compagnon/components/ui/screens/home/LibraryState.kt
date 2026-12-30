@@ -194,7 +194,7 @@ data class ItemActions(
 /**
  * The lists of the four tabs, kept in memory for the main window's lifetime (contract §12: never
  * persisted). The phone's home tabs read its own database, so they are always fresh; here the lists
- * are REST snapshots, so [reload] is called on every tab switch — the newly visible tab comes back
+ * are REST snapshots, so [reload] is called on every tab switch - the newly visible tab comes back
  * from the phone, as if "Refresh" had been tapped.
  *
  * The Songs search text lives here (it survives a change of tab); it reaches the phone as `query` after a
@@ -224,7 +224,7 @@ class LibraryLists(
 
     /**
      * The "Cached PC" chip: the phone's whole list (the chip's sort, `filter=all`), kept to the tracks in
-     * the Compagnon's local [AudioCache] — a client-side filter, so the phone's pages are read one after
+     * the Compagnon's local [AudioCache] - a client-side filter, so the phone's pages are read one after
      * the other and the kept tracks are served as a single page.
      */
     val songsPcCached = PagedList(SongsQuery(), scope) { query, offset, _ -> pcCachedSongs(query, offset) }
@@ -274,7 +274,7 @@ class LibraryLists(
     private var liveJob: Job? = null
 
     /**
-     * The phone's `libraryChanged` delta: [kind]'s family is re-read from its first page, coalesced —
+     * The phone's `libraryChanged` delta: [kind]'s family is re-read from its first page, coalesced -
      * a burst of deltas (one write can touch several tables, and the PC's own §10.2 writes come back
      * over the WS) waits until the phone is quiet, then each invalidated family reloads once. Only
      * the loaded lists move: a family never read comes fresh from the phone on its first read. The
@@ -424,9 +424,9 @@ class LibraryLists(
 
     /**
      * The §10.2 writes (since 1.7): the confirmed `200` (the phone's resulting state) applied to the
-     * lists already loaded, as the only local mutation — a later reload re-syncs with the phone. The
+     * lists already loaded, as the only local mutation - a later reload re-syncs with the phone. The
      * rows follow the phone's per-chip list semantics (its Room queries): the Liked / Bookmarked,
-     * Disliked and Pinned chips are membership lists — a row stays only while its state matches the
+     * Disliked and Pinned chips are membership lists - a row stays only while its state matches the
      * chip, so those writes drop it (and shrink `total`). The phone's home tabs also hide their
      * disliked rows in every chip but the Disliked one (its `HomeSongs.kt` 342-344: the `likedAt`
      * filter is on every tab except Disliked), so a dislike drops the row from the chips except
@@ -537,7 +537,7 @@ class LibraryLists(
 
     /**
      * The display's reverse direction, on top of the phone's fixed sort order (contract §10.1): the phone's
-     * pages are read from its end and shown reversed. For the displayed items [offset]–[offset]+[limit],
+     * pages are read from its end and shown reversed. For the displayed items [offset]-[offset]+[limit],
      * the phone's page is `total - offset - limit` → `total - offset` (clamped at the list's start), read
      * at most [limit] tracks so the phone's page bounds are never crossed mid-page. One read at a time,
      * as `PagedList` guarantees.
@@ -623,7 +623,7 @@ class LibraryLists(
     fun loadPlaylistFirstTracks(playlistId: String) {
         synchronized(requestedFirstTracks) { if (!requestedFirstTracks.add(playlistId)) return }
         scope.launch {
-            // The phone's mosaic (`PlaylistItem.kt` 179-185): `sortSongsByPlayTime(...).takeLast(4)` — the
+            // The phone's mosaic (`PlaylistItem.kt` 179-185): `sortSongsByPlayTime(...).takeLast(4)` - the
             // last four of its play-time order, i.e. the first four of the reversed order, put back in order
             val sorted = SessionContract.FEATURE_LIBRARY_SORT in library.features
             val query = if (sorted) PlaylistSongsQuery(sort = app.n_zik.compagnon.bridge.library.PlaylistSongSort.PlayTime, reverse = true) else null
@@ -688,7 +688,7 @@ class LibraryActions(
     /**
      * Since contract 1.10.0 (`queue.fullList`, decisions 1-2 of the 2026-10-09 audit): a list action on a
      * list the phone can name (a [ListRef]) goes to the phone, which builds the queue from the WHOLE list
-     * with its own entries — its dislike filters, its `maxSongsInQueue` cap, `stopRadio` and its toasts.
+     * with its own entries - its dislike filters, its `maxSongsInQueue` cap, `stopRadio` and its toasts.
      * Without it, the loaded pages are sent (`queue/play` / `queue/add`, the behavior before 1.10.0).
      */
     val fullList: Boolean get() = SessionContract.FEATURE_QUEUE_FULL_LIST in player.features
@@ -896,7 +896,7 @@ class LibraryActions(
      * the first one. An empty list gives the phone's "No song to shuffle".
      */
     fun playShuffled(tracks: List<Track>, total: Int = tracks.size, listRef: ListRef? = null) {
-        // Since 1.10.0: the phone's `Shuffler.play` on its whole list — its filters, its `maxSongsInQueue`
+        // Since 1.10.0: the phone's `Shuffler.play` on its whole list - its filters, its `maxSongsInQueue`
         // cap, `stopRadio` and its toasts (`songs_shuffled`, `no_song_to_shuffle`, relayed by `ui.toasts`)
         if (listRef != null && fullList) {
             scope.launch { player.playList(listRef, ListAction.Shuffle) }
@@ -932,7 +932,7 @@ class LibraryActions(
             onPlayNext = { shown()?.let { add(it, QueuePosition.Next) } },
             onEnqueue = { shown()?.let { add(it, QueuePosition.End) } },
             enabled = live,
-            // Since 1.7.1: the menu's heart follows the track's live state — the menu collects this
+            // Since 1.7.1: the menu's heart follows the track's live state - the menu collects this
             // list (a confirmed like write patches it, recomposing the menu, as on the phone); the menu
 
             // also keeps the state of the tap itself, so a row the write drops (a chip its new state no
@@ -1038,7 +1038,7 @@ fun <T> LoadMoreEffect(list: PagedList<*, T>, state: PagedState<T>, lastVisibleI
 
 /**
  * What a list shows besides its items (no phone equivalent): the phone's big [Loader] while a page loads
- * (renegotiated 2026-10-11 — the PC's page loads show the phone's big loader, like its album details, not
+ * (renegotiated 2026-10-11 - the PC's page loads show the phone's big loader, like its album details, not
  * a small circular), or the error with "Retry" (`5xx`, unreachable, another PC active; the pages already
  * loaded stay above).
  */

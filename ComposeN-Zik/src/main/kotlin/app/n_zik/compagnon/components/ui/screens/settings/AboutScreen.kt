@@ -84,24 +84,24 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * The About tab of the settings page (spec `spec-settings-navigation` NAV-3 — the phone's `About.kt`
+ * The About tab of the settings page (spec `spec-settings-navigation` NAV-3 - the phone's `About.kt`
  * as the last sub-tab, its `HeaderWithIcon` in tab style `enabled = false` like the phone's
- * `About.kt` 102-110): the header + description, the row of two cards (the app-info card — the
- * AD-8 per-channel product name, the version, the channel badge, "by N-Zik-Group" — and the update
+ * `About.kt` 102-110): the header + description, the row of two cards (the app-info card - the
+ * AD-8 per-channel product name, the version, the channel badge, "by N-Zik-Group" - and the update
  * card, which consumes the LIVE [Updater] state and opens the update sub-page), the troubleshooting
- * section (three repo links, the desktop's — [AboutLinks]) and the contributors section (the embedded
- * translators / developers, the phone's convention — no network fetch). Its content is the
+ * section (three repo links, the desktop's - [AboutLinks]) and the contributors section (the embedded
+ * translators / developers, the phone's convention - no network fetch). Its content is the
  * 1:1 port of the phone's `About.kt` (spec `spec-updater` AD-10), unchanged; only the container
  * moved from the v1 overlay to the tab's own scrollable column (the phone's destination structure,
  * `About.kt` 87-94).
  *
  * The update card's "Check Update" forces the check WITHOUT the startup dialog
  * ([Updater.checkForUpdate] `showDialog = false`) and opens the update page instead (AD-9
- * revised / AD-10). On the source builds (debug / -git — `AppVersion.updaterEnabled` false) the
+ * revised / AD-10). On the source builds (debug / -git - `AppVersion.updaterEnabled` false) the
  * card is the phone's `!IS_AUTOUPDATE` branch: disabled variant, an explanation, no navigation.
- * The tab has no search (the phone's `About.kt` has none — NAV-12).
+ * The tab has no search (the phone's `About.kt` has none - NAV-12).
  * Dropped: the phone's easter egg (the click-count toasts on its app-info card and the games they
- * open — no route on the PC).
+ * open - no route on the PC).
  */
 @Composable
 fun AboutScreen(
@@ -113,10 +113,10 @@ fun AboutScreen(
     // The provenance block (spec `spec-arch-binary-package-release`): the install mode + the
     // release marker are detected once (neither changes at runtime); the AUR block state
 
-    // resolves the package-manager probe OFF the composition thread — and only when it can
-    // matter (a package-managed install WITHOUT the marker — a marked release-pkg install or
+    // resolves the package-manager probe OFF the composition thread - and only when it can
+    // matter (a package-managed install WITHOUT the marker - a marked release-pkg install or
 
-    // any other mode short-circuits, no probe spawn at all — loop 2 G13).
+    // any other mode short-circuits, no probe spawn at all - loop 2 G13).
     val installMode = remember { currentInstallMode() }
     val distributionMarker = remember { currentDistributionMarker() }
     var aurBlocked by remember { mutableStateOf(false) }
@@ -137,14 +137,14 @@ fun AboutScreen(
     // The tab's own scroll (the phone's destination structure, its `About.kt` 87-94).
     // Scroll-bounding audit (the intermittent "infinity maximum height" crash report): every
 
-    // vertically scrollable component in this tree is bounded — this root [verticalScroll] is
+    // vertically scrollable component in this tree is bounded - this root [verticalScroll] is
     // measured with the settings page's own size (the `AnimatedContent(fillMaxSize())` inside the
 
     // page's `weight(1f)` box), and the only nested scrollables are the contributors'
     // [androidx.compose.foundation.lazy.LazyColumn]s, each inside its fixed 600 dp
 
     // [Contributors] box (a fixed-height container is safe under an unbounded offer). No
-    // hardening is needed — the structure mirrors the phone's.
+    // hardening is needed - the structure mirrors the phone's.
     Column(
         modifier = Modifier
             .background(colorPalette().background0)
@@ -237,7 +237,7 @@ fun AboutScreen(
 
                                 Spacer(modifier = Modifier.height(12.dp))
 
-                                // App Name — the AD-8 per-channel product name
+                                // App Name - the AD-8 per-channel product name
                                 BasicText(
                                     text = ArtifactNames.productName(AppVersion.channel),
                                     style = TextStyle(
@@ -252,7 +252,7 @@ fun AboutScreen(
                                 Spacer(modifier = Modifier.height(6.dp))
 
                                 // Version and Badge (the phone's `basicMarquee(iterations = Int.MAX_VALUE)`
-                                // on the row — a long version + badge scrolls instead of clipping)
+                                // on the row - a long version + badge scrolls instead of clipping)
                                 Row(
                                     modifier = Modifier.fillMaxWidth().basicMarquee(iterations = Int.MAX_VALUE),
                                     horizontalArrangement = Arrangement.Center,
@@ -338,7 +338,7 @@ fun AboutScreen(
                     // Update Check Card (the phone's accent-shadow card, its `About.kt` 301-305):
                     // the [clip] before the clickable bounds the click ripple to the rounded
 
-                    // card — the square-corner ripple leak of the v2 clickable-without-clip
+                    // card - the square-corner ripple leak of the v2 clickable-without-clip
                     Card(
                         modifier = Modifier
                             .weight(1f)
@@ -462,7 +462,7 @@ fun AboutScreen(
                                     colors = CardDefaults.cardColors(containerColor = colorPalette().accent),
                                     shape = uiRoundnessShape(),
                                 ) {
-                                    // fillMaxSize (not fillMaxWidth) — the phone's About.kt uses
+                                    // fillMaxSize (not fillMaxWidth) - the phone's About.kt uses
                                     // fillMaxSize so the label is centered VERTICALLY in the 36dp
 
                                     // card; fillMaxWidth left it top-aligned.
@@ -474,11 +474,11 @@ fun AboutScreen(
                                     }
                                 }
                             } else {
-                                // The source builds (debug / -git): the phone's !IS_AUTOUPDATE branch —
+                                // The source builds (debug / -git): the phone's !IS_AUTOUPDATE branch -
                                 // the disabled variant, the explanation, no navigation
 
                                 // fillMaxSize (not fillMaxWidth) per the phone's About.kt disabled
-                                // branch — the card content must be vertically centered, not
+                                // branch - the card content must be vertically centered, not
 
                                 // top-aligned (round-4 audit MINOR-2)
                                 Column(
@@ -520,7 +520,7 @@ fun AboutScreen(
                                     )
                                     Spacer(modifier = Modifier.height(8.dp))
                                     // The disabled copy of the card (loop 2 G10): an AUR-blocked
-                                    // install is NOT a source build — its updater is present,
+                                    // install is NOT a source build - its updater is present,
 
                                     // blocked by provenance (the AUR entry owns the update), so
                                     // it gets the AUR-specific copy, not the source-build one.
@@ -542,7 +542,7 @@ fun AboutScreen(
             }
         }
 
-        // Troubleshooting Section (the desktop repo's links — spec AD-10)
+        // Troubleshooting Section (the desktop repo's links - spec AD-10)
         AnimatedVisibility(
             visible = true,
             enter = fadeIn(animationSpec = tween(800)) + scaleIn(
@@ -555,7 +555,7 @@ fun AboutScreen(
                 icon = Res.drawable.information,
                 content = {
                     // The phone's `ModernSettingsEntry` rows (xs title / xxs description, no
-                    // press scale — `OtherSettingsEntry` is s/xs with the 0.95 press scale)
+                    // press scale - `OtherSettingsEntry` is s/xs with the 0.95 press scale)
                     ModernSettingsEntry(
                         title = stringResource(Res.string.about_action_view_source),
                         text = stringResource(Res.string.about_github_link_description),
@@ -580,7 +580,7 @@ fun AboutScreen(
             )
         }
 
-        // Contributors Section (the embedded lists — the phone's convention, no network fetch)
+        // Contributors Section (the embedded lists - the phone's convention, no network fetch)
         AnimatedVisibility(
             visible = true,
             enter = fadeIn(animationSpec = tween(1000)) + scaleIn(

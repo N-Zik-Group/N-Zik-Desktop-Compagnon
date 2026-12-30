@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test
  * The pure visibility of the User-Interface tab's conditional entries (spec
  * `spec-fill-pc-ui-gaps-settings` §B): the 6 swipe-action sub-entries (the phone's
  * `UiSettings.kt` 1435-1556) follow "Swipe for action" (the PC key
- * `isSwipeToActionEnabled`) live — shown only while the toggle is on.
+ * `isSwipeToActionEnabled`) live - shown only while the toggle is on.
  */
 class UiVisibleEntriesTest {
 

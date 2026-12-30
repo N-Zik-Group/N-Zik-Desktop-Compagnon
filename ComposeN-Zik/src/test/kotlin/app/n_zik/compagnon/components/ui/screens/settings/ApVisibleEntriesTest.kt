@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Test
 /**
  * The pure visibility of the Player-appearance tab's dynamic entries (spec
  * `spec-fill-pc-ui-gaps-settings` §C + Design Notes §2): the 4 `isLandscape`-conditioned entries
- * (Appearance Presets / Show top actions bar / Thumbnail Size landscape / portrait — AS:1130 /
+ * (Appearance Presets / Show top actions bar / Thumbnail Size landscape / portrait - AS:1130 /
  * 2056 / 1446 / 1488) + the live-key entries (the PC keys `playerBackgroundColors`,
  * `animatedGradient` + `isM3E`, `showCoverThumbnailAnimation`, `playerTimelineType`), tested in
  * both orientations, plus the ported MiniPlayer-buttons dialog's max-checked / reset logic (spec

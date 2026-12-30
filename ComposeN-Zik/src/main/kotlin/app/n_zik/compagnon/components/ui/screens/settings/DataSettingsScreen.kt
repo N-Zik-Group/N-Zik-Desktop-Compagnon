@@ -53,15 +53,15 @@ import org.jetbrains.compose.resources.stringResource
  * The Données tab (the phone's `DataSettings.kt` 255-276 header / description / search, spec
  * `spec-fill-pc-ui-gaps-settings` §A2): the **Cache** card (its "Song cache" [CacheSettingsEntry],
  * its [ValueSelectorDialog], the custom size dialog and its [CacheSpaceIndicator] of the local audio
- * cache — all unchanged — extended with the phone's "Image cache max size" and "Song download max
+ * cache - all unchanged - extended with the phone's "Image cache max size" and "Song download max
  * size" rows in the phone's order), then the phone's 4 cards in the phone's order: Backup & restore
  * (DS:499), Auto backup (DS:553), History (DS:572) and Settings reset (DS:661).
  *
  * The phone entries without a PC key are **inert** (the PC's inert-entry convention): their normal
- * appearance, the phone's default state / value shown, no effect on a click — a long click toasts
+ * appearance, the phone's default state / value shown, no effect on a click - a long click toasts
  * the phone's description string (the entries whose phone row shows a value instead of a
  * description have no toast, as the phone has none for them). The entries whose phone condition is
- * false on the phone's defaults, or Android-only (⛔), are not rendered — a KDoc at the site names
+ * false on the phone's defaults, or Android-only (⛔), are not rendered - a KDoc at the site names
  * the phone entry (file:line) and the reason.
  */
 @Composable
@@ -172,7 +172,7 @@ fun DataSettingsScreen(preferences: Preferences, cache: AudioCache?, query: Stri
                 description = stringResource(Res.string.settings_cache_eviction_description),
                 content = {
                     // "Image cache max size" (DS:304-352, the phone's `coilDiskCacheMaxSizeKey`,
-                    // `CoilDiskCacheMaxSize.128MB`) — INERT: the phone's default value shown (the
+                    // `CoilDiskCacheMaxSize.128MB`) - INERT: the phone's default value shown (the
 
                     // enum's name, "128MB", as the phone renders it), a click has no effect. The
                     // phone's row shows a value, not a description → no toast. The phone's trash and
@@ -186,7 +186,7 @@ fun DataSettingsScreen(preferences: Preferences, cache: AudioCache?, query: Stri
                     )
 
                     // "Song cache max size" (DS:366-413, `exoPlayerDiskCacheMaxSizeKey`): WIRED to the
-                    // PC's local audio cache — unchanged
+                    // PC's local audio cache - unchanged
                     CacheSettingsEntry(
                         title = stringResource(Res.string.settings_cache_song_size_limit_label),
                         text = when (exoPlayerDiskCacheMaxSize) {
@@ -267,7 +267,7 @@ fun DataSettingsScreen(preferences: Preferences, cache: AudioCache?, query: Stri
                     )
 
                     // "Song download max size" (DS:426-451, the phone's `exoPlayerDiskDownloadCacheMaxSizeKey`,
-                    // `ExoPlayerDiskDownloadCacheMaxSize.2GB`) — INERT (user decision 2026-10-12: the phone's
+                    // `ExoPlayerDiskDownloadCacheMaxSize.2GB`) - INERT (user decision 2026-10-12: the phone's
 
                     // `downloadCache` always exists on the phone, so the phone renders the row): the phone's
                     // default value shown (the enum's name, "2GB", as the phone renders it), a click has no
@@ -284,7 +284,7 @@ fun DataSettingsScreen(preferences: Preferences, cache: AudioCache?, query: Stri
                     /**
                      * NOT RENDERED ⛔ (spec §A2): the phone's "Set cache location" (DS:458-465,
                      * `exoPlayerCacheLocationKey`, System) and its note "private cache can't be cleaned"
-                     * (DS:465) — the Android System/Private storage location selector; there is no
+                     * (DS:465) - the Android System/Private storage location selector; there is no
                      * equivalent on the PC (the PC's cache lives in its own app-data folder).
                      */
                 },
@@ -300,7 +300,7 @@ fun DataSettingsScreen(preferences: Preferences, cache: AudioCache?, query: Stri
                 title = stringResource(Res.string.title_backup_and_restore),
                 icon = Res.drawable.server,
                 content = {
-                    // "Export backup" (DS:507-515) — INERT: the phone's dialog is 100 % phone-side
+                    // "Export backup" (DS:507-515) - INERT: the phone's dialog is 100 % phone-side
                     // (it exports the phone's DB / settings to the phone's storage); a click has no
 
                     // effect, a long click toasts the phone's description
@@ -316,12 +316,12 @@ fun DataSettingsScreen(preferences: Preferences, cache: AudioCache?, query: Stri
                      * NOT RENDERED (spec §A2): the phone's warning notes under "Export backup"
                      * (`personal_preference`, DS:513-515) and under "Import backup"
                      * (`existing_data_will_be_overwritten` with the phone's own app label,
-                     * DS:525-528) — they warn about the phone's data; with the import inert on the PC
+                     * DS:525-528) - they warn about the phone's data; with the import inert on the PC
                      * there is nothing to warn about (the second note also needs the phone's app
                      * label).
                      */
 
-                    // "Import backup" (DS:519-528) — INERT: as "Export backup"
+                    // "Import backup" (DS:519-528) - INERT: as "Export backup"
                     OtherSettingsEntry(
                         title = stringResource(Res.string.import_backup),
                         text = stringResource(Res.string.backup_import_description),
@@ -330,7 +330,7 @@ fun DataSettingsScreen(preferences: Preferences, cache: AudioCache?, query: Stri
                         onLongClick = { Toaster.i(Res.string.backup_import_description) },
                     )
 
-                    // "Import settings migration" (DS:534) — INERT: the phone's `ImportMigration` is
+                    // "Import settings migration" (DS:534) - INERT: the phone's `ImportMigration` is
                     // 100 % phone-side (the old app's DB format); a click has no effect, a long click
 
                     // toasts the phone's description
@@ -354,7 +354,7 @@ fun DataSettingsScreen(preferences: Preferences, cache: AudioCache?, query: Stri
                 title = stringResource(Res.string.backup_auto_title),
                 icon = Res.drawable.history,
                 content = {
-                    // "Auto backup location" (ABK:73, the phone's `autoBackupUri`, "") — INERT: the
+                    // "Auto backup location" (ABK:73, the phone's `autoBackupUri`, "") - INERT: the
                     // phone's SAF folder picker, its default (unset) shown; the phone's row shows a
 
                     // value, not a description → no toast. The phone's "location not set" warning
@@ -366,7 +366,7 @@ fun DataSettingsScreen(preferences: Preferences, cache: AudioCache?, query: Stri
                         onClick = {},
                     )
 
-                    // "Auto backup target" (ABK:84, the phone's `autoBackupTarget`, DATABASE) — INERT:
+                    // "Auto backup target" (ABK:84, the phone's `autoBackupTarget`, DATABASE) - INERT:
                     // the phone's selector, its default label shown; a click has no effect; the phone's
 
                     // row shows a value, not a description → no toast
@@ -379,16 +379,16 @@ fun DataSettingsScreen(preferences: Preferences, cache: AudioCache?, query: Stri
 
                     /**
                      * NOT RENDERED ⛔ (spec §A2): the phone's "Include YouTube credentials" (ABK:102,
-                     * false) — the YouTube account, Android-only.
+                     * false) - the YouTube account, Android-only.
                      *
                      * NOT RENDERED (static, spec §A2): the phone's "Include Discord credentials"
                      * (ABK:110, false), "Include Last.fm credentials" (ABK:118, false) and "Include
-                     * proxy credentials" (ABK:126, false) — all only shown when the backup target is
+                     * proxy credentials" (ABK:126, false) - all only shown when the backup target is
                      * SETTINGS / BOTH / ALL, DATABASE on the phone's default (the condition is
                      * statically false on the PC).
                      */
 
-                    // "Max backups" (ABK:137, the phone's `autoBackupMaxBackups`, 5) — INERT: the
+                    // "Max backups" (ABK:137, the phone's `autoBackupMaxBackups`, 5) - INERT: the
                     // phone's numeric input, its default shown, a click has no effect; the phone's row
 
                     // shows a value, not a description → no toast
@@ -399,9 +399,9 @@ fun DataSettingsScreen(preferences: Preferences, cache: AudioCache?, query: Stri
                         onClick = {},
                     )
 
-                    /** NOT RENDERED ⛔ (spec §A2): the phone's "Pre-install backup" (ABK:144, `autoBackupPreInstallKey`, off) — the Android APK install hook; there is no equivalent on the PC. */
+                    /** NOT RENDERED ⛔ (spec §A2): the phone's "Pre-install backup" (ABK:144, `autoBackupPreInstallKey`, off) - the Android APK install hook; there is no equivalent on the PC. */
 
-                    // "Auto backup interval" (ABK:154, the phone's `autoBackupInterval`, NONE) — INERT:
+                    // "Auto backup interval" (ABK:154, the phone's `autoBackupInterval`, NONE) - INERT:
                     // the phone's selector, its default label shown; a click has no effect; the phone's
 
                     // row shows a value, not a description → no toast
@@ -414,11 +414,11 @@ fun DataSettingsScreen(preferences: Preferences, cache: AudioCache?, query: Stri
 
                     /**
                      * NOT RENDERED (static, spec §A2): the phone's "Custom interval value" (ABK:201,
-                     * 12) and "Custom interval unit" (ABK:208, HOURS) — only shown when the interval
-                     * is CUSTOM; "Schedule time" (ABK:272, 2) — only shown when it is DAILY / WEEKLY /
-                     * MONTHLY; "Schedule day of week" (ABK:299, 1) — only shown when it is WEEKLY;
-                     * "Schedule day of month" (ABK:340, 1) — only shown when it is MONTHLY; and
-                     * "Backup on DB change" (ABK:367, off) — only shown when it is not NONE. NONE on
+                     * 12) and "Custom interval unit" (ABK:208, HOURS) - only shown when the interval
+                     * is CUSTOM; "Schedule time" (ABK:272, 2) - only shown when it is DAILY / WEEKLY /
+                     * MONTHLY; "Schedule day of week" (ABK:299, 1) - only shown when it is WEEKLY;
+                     * "Schedule day of month" (ABK:340, 1) - only shown when it is MONTHLY; and
+                     * "Backup on DB change" (ABK:367, off) - only shown when it is not NONE. NONE on
                      * the phone's default (no PC key): all six conditions are statically false on the
                      * PC.
                      */
@@ -435,7 +435,7 @@ fun DataSettingsScreen(preferences: Preferences, cache: AudioCache?, query: Stri
                 title = stringResource(Res.string.library_history_title),
                 icon = Res.drawable.history,
                 content = {
-                    // "Pause search history" (DS:576, `pauseSearchHistoryKey`, off by default) — INERT:
+                    // "Pause search history" (DS:576, `pauseSearchHistoryKey`, off by default) - INERT:
                     // the default switch state, a click has no effect, a long click toasts the phone's
 
                     // description
@@ -449,7 +449,7 @@ fun DataSettingsScreen(preferences: Preferences, cache: AudioCache?, query: Stri
                         onLongClick = { Toaster.i(Res.string.search_history_pause_description) },
                     )
 
-                    // "Pause listen history" (DS:593, `pauseListenHistoryKey`, off by default) — INERT:
+                    // "Pause listen history" (DS:593, `pauseListenHistoryKey`, off by default) - INERT:
                     // the default switch state, a click has no effect, a long click toasts the phone's
 
                     // description
@@ -463,8 +463,8 @@ fun DataSettingsScreen(preferences: Preferences, cache: AudioCache?, query: Stri
                         onLongClick = { Toaster.i(Res.string.player_pause_listen_history_info) },
                     )
 
-                    // "Clear search history" (DS:609) — INERT: the phone deletes its search DB; the PC
-                    // has no search history (the phone's text at 0 queries — "History is empty" —
+                    // "Clear search history" (DS:609) - INERT: the phone deletes its search DB; the PC
+                    // has no search history (the phone's text at 0 queries - "History is empty" -
 
                     // shown), a click has no effect; the phone's row shows a count, not a description
                     // → no toast
@@ -475,8 +475,8 @@ fun DataSettingsScreen(preferences: Preferences, cache: AudioCache?, query: Stri
                         onClick = {},
                     )
 
-                    // "Clear listen history" (DS:627) — INERT: the phone deletes its events DB; the PC
-                    // has no listen history (the phone's text at 0 events — "History is empty" —
+                    // "Clear listen history" (DS:627) - INERT: the phone deletes its events DB; the PC
+                    // has no listen history (the phone's text at 0 events - "History is empty" -
 
                     // shown), a click has no effect; the phone's row shows a count, not a description
                     // → no toast
@@ -499,7 +499,7 @@ fun DataSettingsScreen(preferences: Preferences, cache: AudioCache?, query: Stri
                 title = stringResource(Res.string.settings_reset),
                 icon = Res.drawable.refresh,
                 content = {
-                    // "Settings reset" (DS:668) — INERT: the phone resets ITS settings here (its
+                    // "Settings reset" (DS:668) - INERT: the phone resets ITS settings here (its
                     // `DefaultDataSettings`); on the PC a click has no effect, a long click toasts
 
                     // the phone's description

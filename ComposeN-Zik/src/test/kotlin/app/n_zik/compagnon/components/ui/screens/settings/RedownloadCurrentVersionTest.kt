@@ -28,14 +28,14 @@ import java.nio.file.Path
 
 /**
  * The update page's "Download again last update" gesture (spec `spec-arch-binary-package-release`,
- * loop 2 G14): the release marker is adopted on the re-download too — a pacman install picks the
+ * loop 2 G14): the release marker is adopted on the re-download too - a pacman install picks the
  * Arch package asset only when it is a release-pkg install (`isReleasePackage` = the `distribution.txt`
  * marker present), an AUR install (no marker) is a no-op (its updater is blocked before any
  * download, so the second `forMode` call site must not silently skip the marker either).
  *
- * The release read goes through the injected [HttpClient] (the test seam — the production default
+ * The release read goes through the injected [HttpClient] (the test seam - the production default
  * is the updater's CIO client); the download rides the shared [UpdateDownloadManager] (its
- * `httpClientFactory` seam — the house pattern from `UpdateDownloadManagerTest`: the download runs
+ * `httpClientFactory` seam - the house pattern from `UpdateDownloadManagerTest`: the download runs
  * on the REAL `NzikDispatchers` pool, so the states are awaited on the flow with a timeout).
  */
 class RedownloadCurrentVersionTest {
@@ -50,7 +50,7 @@ class RedownloadCurrentVersionTest {
 
     @AfterEach
     fun tearDown() {
-        // Static state on the object — reset so no test leaks a download into the next one
+        // Static state on the object - reset so no test leaks a download into the next one
         UpdateDownloadManager.cancelDownload()
         UpdateDownloadManager.setTestDirectory(null)
         UpdateDownloadManager.setTestMarkerDirectory(null)
@@ -110,9 +110,9 @@ class RedownloadCurrentVersionTest {
         // pool, and runTest's virtual clock would let withTimeout expire before the real
 
         // download makes progress (the UpdateDownloadManagerTest convention). The gesture's
-        // fire-and-forget changelog fetch is seam'd out (a no-op in the test — no live network
+        // fire-and-forget changelog fetch is seam'd out (a no-op in the test - no live network
 
-        // call in a unit test, review loop 3 — L3-BH10).
+        // call in a unit test, review loop 3 - L3-BH10).
         val client = releaseClient()
         UpdateDownloadManager.httpClientFactory = { downloadClient() }
         try {
@@ -140,7 +140,7 @@ class RedownloadCurrentVersionTest {
     @Test
     fun `an aur install without marker does not download`() = runBlocking {
         // No marker → no asset selected for the pacman install → the gesture is a no-op (no
-        // download started — the state stays Idle; a started download would have completed in
+        // download started - the state stays Idle; a started download would have completed in
 
         // the in-memory engine, so the Idle check is authoritative after a settle)
         val client = releaseClient()
@@ -160,7 +160,7 @@ class RedownloadCurrentVersionTest {
         assertEquals(
             DownloadState.Idle,
             UpdateDownloadManager.downloadState.value,
-            "an AUR install (no marker) selects no asset — no download may be started",
+            "an AUR install (no marker) selects no asset - no download may be started",
         )
     }
 }

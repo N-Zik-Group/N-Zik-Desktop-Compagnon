@@ -89,7 +89,7 @@ import org.jetbrains.compose.resources.stringResource
  * header 448-571 + 573-844).
  *
  * Chips: the phone's `BuiltInPlaylist` chips in the phone's order, around the PC-only ones (the phone's
- * all, favorites, disliked, cached, downloaded, top, on_device) — All, Liked, Disliked, Cached, Cached
+ * all, favorites, disliked, cached, downloaded, top, on_device) - All, Liked, Disliked, Cached, Cached
  * PC, Download, Download PC, Top, "On device phone" ([SongsChip]). The phone's chips read the phone
  * through the contract's `filter` (since 1.6); "Download PC" is a placeholder (no PC download store yet)
  * and "On device phone" is empty (the PC reads nothing from the phone's storage); "Cached PC" keeps the
@@ -98,19 +98,19 @@ import org.jetbrains.compose.resources.stringResource
  * Toolbar: the phone's default buttons of the active chip (its `HomeSongsToolbarSettingsDialog`
  * `allButtonIds` / `tabAvailableIds`; the PC-only chips take the set of their phone twin), with the
  * phone's show conditions (position lock only while the chip's sort is `Custom`, match only while
- * unmatched tracks are loaded; "Auto Sync Liked Songs" never shows — the phone gates it on its
+ * unmatched tracks are loaded; "Auto Sync Liked Songs" never shows - the phone gates it on its
  * YouTube sync, which the PC has no route for, spec #42), plus the Compagnon's "Refresh". Since the
  * "remove UI sync" spec the wire's `toolbar` (contract 1.8.0, feature `library.toolbar`) is no longer
  * consumed: the toolbar is static, and the phone's own user order and hidden buttons stay on the phone.
  * Wired: sort (or the period selector on Top), search, locator, shuffle, play next and enqueue (since
- * contract 1.10.0 on the phone's WHOLE list — `queue.fullList` / `library.locate`, the phone's filters,
+ * contract 1.10.0 on the phone's WHOLE list - `queue.fullList` / `library.locate`, the phone's filters,
  * cap and toasts; on the loaded tracks before, and always on the PC-only chips); the rest (position
  * lock, match, download all / delete downloads, smart shuffle, item selector, add to favorites / to a
  * playlist, import / export, update, smart trash) are placeholders without a contract route, a click
  * does nothing; the buttons that do not fit the row go behind the "…" menu. The row crossfades on a
- * chip change (the phone's 300 ms — its home tabs disable this animation).
+ * chip change (the phone's 300 ms - its home tabs disable this animation).
  *
- * Sort: the phone keeps one sort per tab — the chip's sort and direction live in the user settings
+ * Sort: the phone keeps one sort per tab - the chip's sort and direction live in the user settings
  * (`chipSorts`, key `songs:<chip>`), applied to the chip's list on every change and on the first
  * composition (a cold start opens in the chip's own sort, not the list's default); the options are the
  * phone's static ones (the wire's `sortMenu`, contract 1.7.3, is no longer consumed); the Liked /
@@ -127,10 +127,10 @@ import org.jetbrains.compose.resources.stringResource
  *
  * The phone's "Filter by" chip (its `HomeSongsScreen.kt` 724-761) is not ported: the phone shows it
  * only on its Liked / Disliked chips while its YouTube sync is enabled (spec
- * `spec-fill-pc-ui-gaps-menus` #39, renegotiated) — the PC has no YouTube sync, so it never shows.
+ * `spec-fill-pc-ui-gaps-menus` #39, renegotiated) - the PC has no YouTube sync, so it never shows.
  *
  * Since 1.7.1: the phone's storage bar of the cached / downloaded chips (contract §10 `library.cache`,
- * the phone's `HomeSongsScreen.kt` 763-782; hidden while the phone's limit is `Unlimited` — its
+ * the phone's `HomeSongsScreen.kt` 763-782; hidden while the phone's limit is `Unlimited` - its
  * `maxBytes` is `null`), the `playCount` / `playTime` row overlays, and the sentinel alert of a track
  * not matched to the phone's library (a click is blocked with the phone's toast). The bar's cap label
  * is computed from the phone's `maxBytes` (the wire's `maxText` is no longer consumed, since the
@@ -150,15 +150,15 @@ import org.jetbrains.compose.resources.stringResource
  * the recommendations' loading spinner (the phone does not send it).
  *
  * Spec `spec-fill-pc-ui-gaps-home` #63: the toolbar's position lock (the phone's
- * `HomeSongsScreen.kt` 490-499) is a real local-state toggle — no command, nothing persisted; the
+ * `HomeSongsScreen.kt` 490-499) is a real local-state toggle - no command, nothing persisted; the
  * lock is re-created on a sort-direction change (the phone's remember key), so its color always
  * reflects the sort direction (a tap while descending toasts the phone's "reorder is only possible
  * in ascending sort"). The rows' reorder handle is shown while the lock is off, the chip's sort
- * custom and ascending, off the Top chip — its drag is inert (no contract route for the list
+ * custom and ascending, off the Top chip - its drag is inert (no contract route for the list
  * order: one toast per gesture, nothing persisted).
  *
  * Spec #64: the phone's floating multi-action icon (its `HomeSongsScreen.kt` 835-842; on by default
- * on the PC): "Recherche" runs the tab's own search — "Réglages" is inert (no contract route, a
+ * on the PC): "Recherche" runs the tab's own search - "Réglages" is inert (no contract route, a
  * long press toasts its title).
  */
 @Composable
@@ -187,7 +187,7 @@ fun HomeSongsScreen(
     }
 
     // Since 1.7.2 (feature `library.dislikeMode`): the phone's "disliked" mode (its `DislikeMode.Enabled`
-    // per collection, read once per session by the lists) — `false` hides the Disliked chip, like on
+    // per collection, read once per session by the lists) - `false` hides the Disliked chip, like on
 
     // the phone; `null` keeps the pre-1.7.2 display (the phone's own default: the mode enabled, the
     // chip shown)
@@ -206,7 +206,7 @@ fun HomeSongsScreen(
     val showText: (StringResource) -> Unit = { id -> scope.launch { onMessage(getString(id)) } }
     val search = Search(searchText, lists::onSongsSearch, lazyListState)
     // Since 1.10.0 (`queue.fullList`, `library.locate`): the whole list behind the active chip, named for
-    // the phone — only the phone's own chips (the PC-only ones are client-side lists, `null`)
+    // the phone - only the phone's own chips (the PC-only ones are client-side lists, `null`)
     val activeListRef: () -> ListRef? = {
         if (lists.activeSongsChip.wireFilter != null && activeList === lists.songs) lists.songs.query.value.toListRef() else null
     }
@@ -225,7 +225,7 @@ fun HomeSongsScreen(
     val playbackEnabled = live && actions.available
 
     // Spec #63: the phone's position lock (its `remember(sort.sortOrder) { PositionLock(sort.sortOrder) }`):
-    // a local-state toggle — no command, nothing persisted; re-created on a sort-direction change
+    // a local-state toggle - no command, nothing persisted; re-created on a sort-direction change
 
     // (the phone's remember key), so its color always reflects the current direction (a tap while
     // descending toasts the phone's "reorder is only possible in ascending sort")
@@ -272,8 +272,8 @@ fun HomeSongsScreen(
     // the chip's own sort, not the list's default query (a no-op while the persisted sort is the default)
     LaunchedEffect(lists) { applyChipQuery(chip, settings?.chipSorts?.get(chip.key) ?: chip.defaultSort()) }
 
-    // The phone's `hasUnmatchedSongs` (HomeSongsScreen.kt 463, the phone's full check — `Track.unmatched`,
-    // contract 1.7.1): a non-YT id or the zero-duration sentinel, the phone's `local:` files excluded —
+    // The phone's `hasUnmatchedSongs` (HomeSongsScreen.kt 463, the phone's full check - `Track.unmatched`,
+    // contract 1.7.1): a non-YT id or the zero-duration sentinel, the phone's `local:` files excluded -
 
     // the match button is shown when one is loaded
     val hasUnmatched = state.items.any { it.unmatched() }
@@ -281,7 +281,7 @@ fun HomeSongsScreen(
     // The chip's sort button (the phone's per-tab sort). Top replaces it with the period selector;
     // Disliked keeps the arrow like on the phone (the phone's provider ignores the sort there)
     val sortButton: Button = if (chip == SongsChip.Top) {
-        // The phone's Top tab menu — its static periods in its order
+        // The phone's Top tab menu - its static periods in its order
         PeriodSelector(menuState, chipSort.topPeriod, TopPeriod.entries) { period ->
             applyChipSort(chipSort.copy(period = period.wire))
         }
@@ -310,7 +310,7 @@ fun HomeSongsScreen(
     // longer consumed), with the phone's show conditions; the Compagnon's "Refresh" is added at the
 
     // end, always last. Wired: sort / period, search, locator, shuffle, play next, enqueue, refresh.
-    // Placeholders (no contract route, a click does nothing): the rest. Built from the ids — the
+    // Placeholders (no contract route, a click does nothing): the rest. Built from the ids - the
 
     // button instances are fresh on every composition (reference equality), so the ids (value
     // equality) are the toolbar change's animation target (its `AnimatedContent`).
@@ -321,15 +321,15 @@ fun HomeSongsScreen(
         ids.forEach { id ->
             when (id) {
                 "sort" -> add(sortButton)
-                // Spec #63: the phone's lock — a local-state toggle, its color the sort direction
+                // Spec #63: the phone's lock - a local-state toggle, its color the sort direction
                 "position_lock" -> if (chipSort.songSort == SongSort.Custom) {
                     add(positionLock)
                 }
                 "match" -> if (hasUnmatched) add(InertButton(Res.drawable.alert, Res.string.song_matching_action_open))
                 // The phone's "Auto Sync Liked Songs" (its `HomeSongsScreen.kt` 553, icon `sync`):
-                // the phone shows it on its Liked chip only while its YouTube sync is enabled —
+                // the phone shows it on its Liked chip only while its YouTube sync is enabled -
 
-                // never on the PC (no YouTube sync, no contract route — spec
+                // never on the PC (no YouTube sync, no contract route - spec
                 // `spec-fill-pc-ui-gaps-menus` #42, renegotiated: not shown)
                 "sync_ytm_likes" -> {
                 }
@@ -404,7 +404,7 @@ fun HomeSongsScreen(
                     }
 
                     // The chip change animates the toolbar row (the phone's `AnimatedContent`, its
-                    // `TabToolBar.kt` 91-98): the target is the ids (value equality — the button
+                    // `TabToolBar.kt` 91-98): the target is the ids (value equality - the button
 
                     // instances are reference-fresh on every composition, so a plain `List<Button>`
                     // would animate on every unrelated recomposition); both rows crossfade over the
@@ -443,7 +443,7 @@ fun HomeSongsScreen(
                             // cached / downloaded chips, the phone's cache used over its configured cap; on the
 
                             // "Cached PC" chip, the Compagnon's own audio cache (contract §8.3) used over its
-                            // ceiling — an unlimited cap hides the bar, like on the phone
+                            // ceiling - an unlimited cap hides the bar, like on the phone
                             val phoneCache = when (chip) {
                                 SongsChip.CachedTel -> libraryCache?.cached
                                 SongsChip.DownloadTel -> libraryCache?.downloaded
@@ -507,7 +507,7 @@ fun HomeSongsScreen(
         FloatingActionsContainerWithScrollToTop(lazyListState = lazyListState)
 
         // Spec #64: the phone's floating multi-action icon (its `HomeSongsScreen.kt` 835-842):
-        // "Recherche" runs this tab's search — "Réglages" is inert (no contract route)
+        // "Recherche" runs this tab's search - "Réglages" is inert (no contract route)
         if (settings?.showFloatingIcon == true) {
             MultiFloatingActionsContainer(onClickSearch = { search.onShortClick() })
         }
@@ -617,8 +617,8 @@ internal fun isPhoneCacheDisabled(maxBytes: Long?): Boolean = maxBytes == PHONE_
 
 /**
  * The label of the phone's cache cap from its `maxBytes` (spec `spec-remove-ui-sync`):
- * [Res.string.common_action_turn_off] — the string resource behind the phone's `ExoPlayerDiskCacheMaxSize.Disabled.text`
- * — while the cap is the [PHONE_CACHE_DISABLED_MAX_BYTES] sentinel, `null` otherwise (the caller
+ * [Res.string.common_action_turn_off] - the string resource behind the phone's `ExoPlayerDiskCacheMaxSize.Disabled.text`
+ * - while the cap is the [PHONE_CACHE_DISABLED_MAX_BYTES] sentinel, `null` otherwise (the caller
  * formats the bytes). `null` (the phone's `Unlimited`) hides the bar before the label.
  */
 internal fun phoneCacheCapLabelId(maxBytes: Long?): StringResource? =

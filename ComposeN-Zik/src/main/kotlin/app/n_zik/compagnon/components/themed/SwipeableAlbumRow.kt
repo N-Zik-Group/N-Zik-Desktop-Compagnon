@@ -68,13 +68,13 @@ internal fun albumSwipeCallback(
  * `spec-fill-pc-ui-gaps-home` #61): an Albums card behind a `SwipeToDismissBox` with the phone's
  * 25 % positional threshold, always snap-back (the phone's `confirmValueChange = false`), the
  * action icon of the chosen [AlbumSwipeAction] revealed on the card's background while dragging in
- * the accent (the [AlbumSwipeAction.Bookmark] bookmark fills with the album's bookmarked state —
+ * the accent (the [AlbumSwipeAction.Bookmark] bookmark fills with the album's bookmarked state -
  * the phone's `getStateIcon(bookmarkedAt)`, the PC's contract carrying the boolean
  * [bookmarkedState] instead of the phone's nullable timestamp). The phone's doubled touch slop
  * (its `LocalViewConfiguration` override, so the grid's vertical scroll wins a slow diagonal drag)
  * is kept; its haptics are not (no haptic device). The action runs once per gesture through the
- * ported [SwipeActionLatch] (issue #818 on the phone — see [SwipeableRow]). (The phone defines
- * `SwipeableAlbumItem` but never wraps its home Albums grid with it — the spec ports the component
+ * ported [SwipeActionLatch] (issue #818 on the phone - see [SwipeableRow]). (The phone defines
+ * `SwipeableAlbumItem` but never wraps its home Albums grid with it - the spec ports the component
  * as the real PC Albums cards' swipe, the phone's `albumSwipeLeft/RightActionKey` keys having no
  * other home surface.)
  */

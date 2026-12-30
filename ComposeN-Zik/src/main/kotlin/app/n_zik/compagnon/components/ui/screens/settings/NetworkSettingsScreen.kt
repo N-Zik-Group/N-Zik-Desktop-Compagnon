@@ -35,23 +35,23 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * The Réseau tab (the phone's `NetworkSettings.kt`, spec `spec-fill-pc-ui-gaps-settings` §A3): the
- * tab-style header, the description and the search, then the phone's cards in the phone's order —
+ * tab-style header, the description and the search, then the phone's cards in the phone's order -
  * **PC server** (NS:165-179, WIRED nav: the click opens the window's own Serveur PC page through
  * [onOpenServer], the phone's label / description / icon ported as is), **Network status** (NS:183,
  * its 3 read-only rows: the audio row live with the PC's current `audioQualityFormat`, image /
- * download the phone's default — no PC key), the **Quality** card (NS:250, existing — extended with
+ * download the phone's default - no PC key), the **Quality** card (NS:250, existing - extended with
  * the phone's "Image quality format" and "Download quality format" inert rows and its "Update
  * downloads" inert action), **Download** (NS:405, its inert "Auto-download song" toggle) and
  * **Settings reset** (NS:469, inert).
  *
  * The phone entries without a PC key are **inert** (the PC's inert-entry convention): their normal
- * appearance, the phone's default state / value shown, no effect on a click — a long click toasts
+ * appearance, the phone's default state / value shown, no effect on a click - a long click toasts
  * the phone's description string (the entries whose phone row shows a value instead of a
  * description have no toast, as the phone has none for them). The phone's "Enable on metered
- * connection" (NS:345, ⛔ the Android metered-connection API) is not rendered — a KDoc at the site
+ * connection" (NS:345, ⛔ the Android metered-connection API) is not rendered - a KDoc at the site
  * names the phone entry (file:line) and the reason; its section (Connection settings, NS:340) has
  * no rendered entry, so it is not rendered either. The phone's auto-download sub-entries (NS:436 /
- * 448) are only shown when `autoDownloadSong`, false on the phone's default and with no PC key —
+ * 448) are only shown when `autoDownloadSong`, false on the phone's default and with no PC key -
  * not rendered (KDoc).
  */
 @Composable
@@ -125,7 +125,7 @@ fun NetworkSettingsScreen(
                 title = stringResource(Res.string.bridge_server),
                 icon = Res.drawable.server,
                 content = {
-                    // "PC server" (NS:168 / 172, the phone's `bridge_server`) — WIRED (nav): the click
+                    // "PC server" (NS:168 / 172, the phone's `bridge_server`) - WIRED (nav): the click
                     // opens the window's own Serveur PC page (the phone navigates to its
 
                     // `bridgeServer` route), its label / description / icon ported as is
@@ -151,7 +151,7 @@ fun NetworkSettingsScreen(
                     // The phone's status rows (NS:205 / 222 / 239) show the format plus its detected
                     // network quality; the PC has neither a network-quality detection nor image /
 
-                    // download quality keys (the PC's image / download qualities are the phone's) —
+                    // download quality keys (the PC's image / download qualities are the phone's) -
                     // read-only rows: the audio row live with the PC's current `audioQualityFormat`,
 
                     // image / download the phone's default ("Auto")
@@ -174,7 +174,7 @@ fun NetworkSettingsScreen(
             )
         }
 
-        // Quality Settings Section (the phone's NS:250, extended — spec §A3)
+        // Quality Settings Section (the phone's NS:250, extended - spec §A3)
         AnimatedVisibility(
             visible = qualityCtx,
             enter = fadeIn(animationSpec = tween(800)) + scaleIn(animationSpec = tween(800), initialScale = 0.9f),
@@ -183,8 +183,8 @@ fun NetworkSettingsScreen(
                 title = stringResource(Res.string.settings_network_quality_title),
                 icon = Res.drawable.audio_quality,
                 content = {
-                    // "Audio quality format" (NS:256, `audioQualityFormatKey`): WIRED — the quality
-                    // asked when the PC forges an audio URL — unchanged
+                    // "Audio quality format" (NS:256, `audioQualityFormatKey`): WIRED - the quality
+                    // asked when the PC forges an audio URL - unchanged
                     OtherSettingsEntry(
                         title = stringResource(Res.string.audio_quality_format),
                         text = when (audioQualityFormat) {
@@ -196,7 +196,7 @@ fun NetworkSettingsScreen(
                         onClick = { showAudioQualityDialog = true },
                     )
 
-                    // "Image quality format" (NS:270, `imageQualityFormatKey`, Auto) — INERT: the
+                    // "Image quality format" (NS:270, `imageQualityFormatKey`, Auto) - INERT: the
                     // phone's default (Auto) shown, no dialog, a click has no effect (no PC key: the
 
                     // PC's image quality is the phone's); the phone's row shows a value, not a
@@ -208,7 +208,7 @@ fun NetworkSettingsScreen(
                         onClick = {},
                     )
 
-                    // "Download quality format" (DQS:48, `downloadQualityFormatKey`, Auto) — INERT:
+                    // "Download quality format" (DQS:48, `downloadQualityFormatKey`, Auto) - INERT:
                     // the phone's default (Auto) shown, no dialog, a click has no effect (no PC key:
 
                     // the PC has no download cache); the phone's row shows a value, not a
@@ -220,7 +220,7 @@ fun NetworkSettingsScreen(
                         onClick = {},
                     )
 
-                    // "Update downloads" (DQS:95, action) — INERT: the phone re-downloads its
+                    // "Update downloads" (DQS:95, action) - INERT: the phone re-downloads its
                     // non-compliant downloads; the PC has none, a click has no effect, a long click
 
                     // toasts the phone's description
@@ -234,7 +234,7 @@ fun NetworkSettingsScreen(
 
                     /**
                      * NOT RENDERED (spec §A3): the phone's "Restart player service" prompt
-                     * (`RestartPlayerService`, NS:288-290) — it restarts the phone's own player
+                     * (`RestartPlayerService`, NS:288-290) - it restarts the phone's own player
                      * service; the PC has no player service to restart (its audio-quality change
                      * takes effect on the next URL).
                      */
@@ -244,8 +244,8 @@ fun NetworkSettingsScreen(
 
         /**
          * NOT RENDERED ⛔ (no rendered entry, spec §A3): the phone's section "Connection settings"
-         * (NS:340) — its only entry, "Enable on metered connection" (NS:345,
-         * `isConnectionMeteredEnabledKey`, off) — the Android metered-connection API; there is no
+         * (NS:340) - its only entry, "Enable on metered connection" (NS:345,
+         * `isConnectionMeteredEnabledKey`, off) - the Android metered-connection API; there is no
          * equivalent on the PC. A section with no rendered entry is not rendered.
          */
 
@@ -258,7 +258,7 @@ fun NetworkSettingsScreen(
                 title = stringResource(Res.string.downloads_title),
                 icon = Res.drawable.arrow_down,
                 content = {
-                    // "Auto-download song" (NS:410, `autoDownloadSongKey`, off by default) — INERT:
+                    // "Auto-download song" (NS:410, `autoDownloadSongKey`, off by default) - INERT:
                     // the default switch state, a click has no effect, a long click toasts the
 
                     // phone's description
@@ -275,7 +275,7 @@ fun NetworkSettingsScreen(
                     /**
                      * NOT RENDERED (static, spec §A3): the phone's "Auto-download when liked"
                      * (NS:436, `autoDownloadSongWhenLikedKey`, off) and "Auto-download when album
-                     * bookmarked" (NS:448, `autoDownloadSongWhenAlbumBookmarkedKey`, off) — both
+                     * bookmarked" (NS:448, `autoDownloadSongWhenAlbumBookmarkedKey`, off) - both
                      * only shown when `autoDownloadSong`, off on the phone's default and with no PC
                      * key (the condition is statically false on the PC).
                      */
@@ -292,7 +292,7 @@ fun NetworkSettingsScreen(
                 title = stringResource(Res.string.settings_reset),
                 icon = Res.drawable.refresh,
                 content = {
-                    // "Settings reset" (NS:476) — INERT: the phone resets ITS settings here (its
+                    // "Settings reset" (NS:476) - INERT: the phone resets ITS settings here (its
                     // `DefaultNetworkSettings`); on the PC a click has no effect, a long click toasts
 
                     // the phone's description

@@ -28,7 +28,7 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * The Compagnon's settings page (spec `spec-settings-navigation` NAV-1/NAV-3/NAV-9/NAV-13): a navigation
  * destination of the main window (the home content and the connection banner replaced, the window
- * header's back arrow closes it) with the phone's settings screens as **7 sub-tabs** — Général /
+ * header's back arrow closes it) with the phone's settings screens as **7 sub-tabs** - Général /
  * User Interface / Player appearance / Données / Réseau / Autres / About, a mirror of the phone's
  * tabs (the 2 new phone tabs ported by spec `spec-fill-pc-ui-gaps-settings`). The floating bar is the
  * home's [HorizontalNavigationBar] (the phone's `BottomFloating` / `IconOnly` default), sliding out
@@ -37,33 +37,33 @@ import org.jetbrains.compose.resources.stringResource
  * state is owned by the window ([settingsTab] / [onTabChanged]) and reset to 0 when the page is closed.
  *
  * This file is the **container only** (NAV-13): the 7 sub-tabs are 7 page files mirroring the phone's
- * file structure — [GeneralSettingsScreen] (the phone's `GeneralSettings.kt`), [UiSettingsScreen]
+ * file structure - [GeneralSettingsScreen] (the phone's `GeneralSettings.kt`), [UiSettingsScreen]
  * (`UiSettings.kt`), [AppearanceSettingsScreen] (`AppearanceSettings.kt`), [DataSettingsScreen]
  * (`DataSettings.kt`), [NetworkSettingsScreen] (`NetworkSettings.kt`), [OtherSettingsScreen]
- * (`OtherSettings.kt`) and [AboutScreen] (`About.kt`) — each keeping its phone screen's structure (its
+ * (`OtherSettings.kt`) and [AboutScreen] (`About.kt`) - each keeping its phone screen's structure (its
  * `HeaderWithIcon(enabled = false)` + `SettingsDescription` + the section cards). The About tab is the
  * [AboutScreen] itself (NAV-3); the update page is a sub-destination of this navigation, opened from it
  * (NAV-4).
  *
- * The search (NAV-12): each content tab has the phone's `Search()` of its own toolbar row — the
+ * The search (NAV-12): each content tab has the phone's `Search()` of its own toolbar row - the
  * standalone toolbar button right after the description (the phone's `search.ToolBarButton()` +
- * `search.SearchBar`, its `GeneralSettings.kt` 307-308) — its query preserved per tab across tab
+ * `search.SearchBar`, its `GeneralSettings.kt` 307-308) - its query preserved per tab across tab
  * switches (the phone keeps one `Search` per tab, its destination's state surviving the change), and
  * its [settingsSearchCtx] filter hiding the cards whose titles no longer match (the phone's
  * `searchCtx` pattern, its `AnimatedVisibility` fadeIn + scaleIn 600 ms). The About tab and the update
  * page have none (the phone has none there).
  *
- * The settings logic (state, dialogs, the `CacheSpaceIndicator`) is unchanged from the v1 overlay —
- * only its container moved into the tabs. Dropped (NAV-1, PC scope): 2 of the phone's 9 tabs — AI
+ * The settings logic (state, dialogs, the `CacheSpaceIndicator`) is unchanged from the v1 overlay -
+ * only its container moved into the tabs. Dropped (NAV-1, PC scope): 2 of the phone's 9 tabs - AI
  * recommendations, Accounts (`SettingsScreen.kt` 129-137; User Interface + Player appearance are now
- * ported, spec `spec-fill-pc-ui-gaps-settings`) — and the deep links to a setting; the phone's
+ * ported, spec `spec-fill-pc-ui-gaps-settings`) - and the deep links to a setting; the phone's
  * settings search over its 9 tabs (here it is functional over the 6 ported ones). The tab switch
  * follows the phone's `transitionEffect` (`EffectHandler.kt` `transition()`, `ui.settings` since
  * 1.10.0).
  *
  * The Réseau tab's "PC server" entry (spec `spec-fill-pc-ui-gaps-settings` §A3, the phone's
  * `NetworkSettings.kt` 175 navigation to its `bridgeServer` route) opens the window's own Serveur PC
- * page through [onOpenServer] — the same transition as the header's "Serveur PC" button.
+ * page through [onOpenServer] - the same transition as the header's "Serveur PC" button.
  */
 @Composable
 fun SettingsScreen(

@@ -40,7 +40,7 @@ object Dimensions {
     /**
      * `navBarBottomPadding(isFloating = true)`: `(systemBottom + 5.dp).coerceAtLeast(25.dp)`. A desktop
      * window has no system bar (`systemBottom` = 0), hence 25 dp. The non-floating bar's padding is
-     * `systemBottom` itself — 0 here.
+     * `systemBottom` itself - 0 here.
      */
     val navBarBottomPadding: Dp = 25.dp
 
@@ -81,8 +81,8 @@ object Dimensions {
 
 /**
  * The phone's `bottomSpacer` formula (the [Dimensions.bottomSpacer] branch table, without its
- * state reads): with the floating bar, `barHeight + barBottom + visualGap` — the icon-only bar
- * height or the one with labels — plus the mini-player's 72 dp while a track is current; with a
+ * state reads): with the floating bar, `barHeight + barBottom + visualGap` - the icon-only bar
+ * height or the one with labels - plus the mini-player's 72 dp while a track is current; with a
  * fixed bar (any position), a flat 100 dp.
  */
 internal fun bottomSpacerDp(isFloating: Boolean, isIconOnly: Boolean, miniPlayerActive: Boolean): Dp {

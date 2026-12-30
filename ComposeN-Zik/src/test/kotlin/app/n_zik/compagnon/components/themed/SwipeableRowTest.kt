@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 /**
- * The queue rows' mapping of the swipe direction to its action ([queueSwipeAction]) — with the phone's
+ * The queue rows' mapping of the swipe direction to its action ([queueSwipeAction]) - with the phone's
  * default settings (left = RemoveFromQueue, right = PlayNext): a swipe to the left removes the track
  * from the queue, one to the right moves it after the current track, and at rest nothing happens. The
  * direction always picks the *configured* action for that side (the phone's `queueSwipeLeftAction` /

@@ -101,21 +101,21 @@ import org.jetbrains.compose.resources.stringResource
  * like the phone), reorder lock,
  * Repeat, Shuffle and "Remove from queue" (empties the queue after the phone's confirmation, `queue/clear`).
  * The toolbar holds the phone's full order, Discover included (hidden by the phone's default
- * preferences, shown here — spec #46): the download buttons, the item selector and the CSV export are
+ * preferences, shown here - spec #46): the download buttons, the item selector and the CSV export are
  * placeholders without a contract route, a click does nothing; "Add to playlist" opens the
  * [PlaylistsMenu] layer (spec #47, the phone's `Queue.kt` 43-72): the playlists already read, everything
  * inert there.
  * Kept: the swipe actions (phone's `SwipeableContent.kt` 82-155, 158-269, ported as
  * [SwipeableRow]: the 25 % positional threshold, always snap-back, the revealed icon by the
  * phone's `queueSwipeLeftAction` / `queueSwipeRightAction` keys, off with the phone's
- * `isSwipeToActionEnabled` key — left `RemoveFromQueue` resolves the row's actual index by id at
+ * `isSwipeToActionEnabled` key - left `RemoveFromQueue` resolves the row's actual index by id at
  * the swipe then removes it and toasts the phone's "deleted" of the cleaned title, right
  * `PlayNext` moves the row after the current track (the phone's `moveMediaItem(index, current + 1)`
  * with its after / before cases), `Enqueue` appends it, `Favourite` likes it (the rotation, a no-op
  * without `library.write`), `Download` is a no-op (no download on the PC)). "Remove from queue"
  * also moves to the item's menu (PC only, no swipe there).
  * Dropped: the multi-selection, the radio's loading placeholders (kept rendered, the condition
- * `false` — the wire carries no radio loading state, the radio plays like any track), the
+ * `false` - the wire carries no radio loading state, the radio plays like any track), the
  * remembered scroll position across openings (the list opens on the current track). Clearing shows
  * the phone's "Deleted" toast (its `Queue.kt` 301-303).
  * Without the `queue` feature the item menu still opens (as on the phone) with inert entries; queue actions do
@@ -205,8 +205,8 @@ fun Queue(
         val buttonsList = buildList {
             add(locator)
             add(search)
-            // Spec #46: the phone's "Discover" (its `Queue.kt` 345-350, 3rd position — the phone's default
-            // preferences hide it): inert — no contract route, no discovery on the PC
+            // Spec #46: the phone's "Discover" (its `Queue.kt` 345-350, 3rd position - the phone's default
+            // preferences hide it): inert - no contract route, no discovery on the PC
             add(InertButton(Res.drawable.discover, Res.string.queue_discover_title, descriptionId = Res.string.queue_discover_description))
             add(InertButton(Res.drawable.downloaded, Res.string.downloads_action_download_all))
             add(InertButton(Res.drawable.download, Res.string.downloads_action_remove_all))
@@ -220,7 +220,7 @@ fun Queue(
                 add(deleteDialog)
             }
             // Spec #47: the phone's "Add to playlist" (its `Queue.kt` 43-72): opens the [PlaylistsMenu]
-            // layer — the playlists already read, everything inert there (no add route in the contract)
+            // layer - the playlists already read, everything inert there (no add route in the contract)
             add(
                 InertButton(
                     Res.drawable.add_in_playlist,
@@ -331,7 +331,7 @@ fun Queue(
                             swipeEnabled = isSwipeToActionEnabled,
                             onPlayNext = {
                                 // The phone's "Play next" swipe (its `Queue.kt` 477-494): a move after
-                                // the current track — if the song is already after the current, only
+                                // the current track - if the song is already after the current, only
 
                                 // when it is not already in the next position
                                 if (actionsEnabled) {

@@ -47,7 +47,7 @@ import app.n_zik.compagnon.generated.resources.*
  * Playlists (each hidden without its `library.*` feature), their content switched with the phone's tab
  * transition (its `transitionEffect`, `ui.settings` since 1.10.0; `Fade` 350 ms by default), each tab's
  * state kept (`rememberSaveableStateHolder`), and the list of the tab that just became visible re-read
- * from the phone (its own tabs always are: they read its database; the PC's are REST snapshots —
+ * from the phone (its own tabs always are: they read its database; the PC's are REST snapshots -
  * `LibraryLists.reload`).
  * The navigation bar is drawn in the position and type of the settings (spec
  * `spec-fill-pc-ui-gaps-home` #45, the phone's `Skeleton.Draw`): `BottomFloating` = the floating bar
@@ -56,7 +56,7 @@ import app.n_zik.compagnon.generated.resources.*
  * `Left`/`Right` = the vertical rail next to the content. The start tab (#46) is the phone's
  * `indexNavigationTab` while [UserSettings.homeScreenTabIndex] is unset, then the last tab used
  * (persisted on tab change); both are applied once, at the first composition (the phone's
- * `rememberPreference` semantics — a live change of the start tab applies on the next launch).
+ * `rememberPreference` semantics - a live change of the start tab applies on the next launch).
  * An opened playlist, album or artist ([detail], held by the window for the header's back button)
  * replaces the home with the phone's page transition (its `transitionEffect`, the pop transitions on
  * the way back, `AppNavigation.kt` 183-229), as the phone's navigation to its own screen (which has
@@ -93,7 +93,7 @@ fun HomeScreen(
     // #46: the start tab (the phone's `indexNavigationTab`) applies while the last tab used
     // (`homeScreenTabIndex`) has never been written; a persisted value (including 0) then takes
 
-    // precedence. Computed once, at the first composition — a live change applies on the next launch.
+    // precedence. Computed once, at the first composition - a live change applies on the next launch.
     val initialTabIndex = remember {
         initialHomeTabIndex(settings.homeScreenTabIndex, settings.indexNavigationTabValue, tabs.map { it.name.lowercase() })
     }
@@ -236,7 +236,7 @@ fun HomeScreen(
 }
 
 /**
- * #46: the home's first tab, with the phone's `rememberPreference` precedence — a persisted
+ * #46: the home's first tab, with the phone's `rememberPreference` precedence - a persisted
  * last-used tab ([lastUsed], written on every tab change) wins, including 0; while it is `null`
  * (never written) the start tab ([startTab], the phone's `indexNavigationTab`) resolves among the
  * visible [tabIds].
@@ -256,9 +256,9 @@ private fun tabIdForIndex(index: Int): String? = when (index) {
 
 /**
  * The phone's `resolveInitialTabIndex` (its `HomeScreen.kt` 82-102), without the launcher shortcut
- * input (the PC has none): the preferred tab's index is mapped to a home tab id —
+ * input (the PC has none): the preferred tab's index is mapped to a home tab id -
  * [HomeScreenTabs.Default] resolving to the phone's Quick Picks id, which the PC has no tab for, so
- * the first visible tab — and looked up among the visible tabs; an absent tab falls back to the
+ * the first visible tab - and looked up among the visible tabs; an absent tab falls back to the
  * first one.
  */
 internal fun resolveInitialTabIndex(preferredTab: HomeScreenTabs, activeTabIds: List<String>): Int {

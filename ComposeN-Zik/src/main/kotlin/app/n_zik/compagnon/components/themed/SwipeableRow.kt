@@ -77,18 +77,18 @@ internal fun queueSwipeCallback(
  * `app/it/fast4x/rimusic/ui/components/SwipeableContent.kt` 82-155, 158-269): a queue row behind a
  * `SwipeToDismissBox` with the phone's 25 % positional threshold, always snap-back (the phone's
  * `confirmValueChange = false`), the action icon of the chosen [QueueSwipeAction] revealed on the
- * row's background while dragging — `download_progress` drawn as the phone's 20 dp wavy ring with
+ * row's background while dragging - `download_progress` drawn as the phone's 20 dp wavy ring with
  * its 2 dp strokes (its `DOWNLOAD_INDICATOR_SIZE_SWIPE` / `DOWNLOAD_INDICATOR_STROKE_WIDTH`), the
  * other icons in the accent. The phone's doubled touch slop (its `LocalViewConfiguration`
  * override, so the list's vertical scroll wins a slow diagonal drag) is kept; its haptics are not
  * (no haptic device). `rememberSwipeToDismissBoxState` keeps the `confirmValueChange` it got at the
  * first composition: the actions and the row's callbacks are read through `rememberUpdatedState`
- * (the phone's "Compose gotcha" — its index-by-id resolution at the call site plays the same role).
+ * (the phone's "Compose gotcha" - its index-by-id resolution at the call site plays the same role).
  * The action runs once per gesture through the ported [SwipeActionLatch] (issue #818 on the phone:
  * `SwipeToDismissBox` re-invokes `confirmValueChange` on every drag delta once the positional
  * threshold is crossed and the box never settles because the callback answers false, so the action
- * would otherwise repeat — `Enqueue` would duplicate the track, `Favourite` cycle the like, `PlayNext`
- * re-issue the `move`). Dropped: the download action (no download on the PC — the
+ * would otherwise repeat - `Enqueue` would duplicate the track, `Favourite` cycle the like, `PlayNext`
+ * re-issue the `move`). Dropped: the download action (no download on the PC - the
  * [QueueSwipeAction.Download] swipe is a no-op), the like-state / download-state database queries
  * (the PC's [Track] already carries the wire's tri-state like and download state, mapped by
  * [QueueSwipeAction.getStateIcon]).

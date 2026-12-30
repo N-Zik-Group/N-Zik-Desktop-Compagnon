@@ -67,11 +67,11 @@ import app.n_zik.compagnon.utils.formatDecimal
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * The inputs of the PC's Player-appearance visibility conditions — everything a live condition
+ * The inputs of the PC's Player-appearance visibility conditions - everything a live condition
  * evaluates, so [apVisibleEntries] stays pure and testable in both orientations (spec
  * `spec-fill-pc-ui-gaps-settings`, Design Notes §1-2).
  *
- * [isLandscape] is the window's orientation (`BoxWithConstraints`, recomputed on every resize —
+ * [isLandscape] is the window's orientation (`BoxWithConstraints`, recomputed on every resize -
  * the window can be resized taller than wide, user decision 2026-10-12).
  */
 data class ApVisibilityInput(
@@ -89,27 +89,27 @@ data class ApVisibilityInput(
  * flag here.
  */
 data class ApVisibility(
-    /** "Appearance Presets" (AS:1130) — the phone's `!isLandscape`. */
+    /** "Appearance Presets" (AS:1130) - the phone's `!isLandscape`. */
     val appearancePresets: Boolean,
-    /** "Show top actions bar" (AS:2056) — the phone's `!isLandscape`. */
+    /** "Show top actions bar" (AS:2056) - the phone's `!isLandscape`. */
     val showTopActionsBar: Boolean,
-    /** "Thumbnail Size" landscape branch (AS:1446) — the phone's `isLandscape`. */
+    /** "Thumbnail Size" landscape branch (AS:1446) - the phone's `isLandscape`. */
     val thumbnailSizeLandscape: Boolean,
-    /** "Thumbnail Size" portrait branch (AS:1488) — the phone's `!isLandscape`. */
+    /** "Thumbnail Size" portrait branch (AS:1488) - the phone's `!isLandscape`. */
     val thumbnailSizePortrait: Boolean,
-    /** "Show thumbnail" (AS:1287) — `playerBackgroundColors == BlurredCoverColor`. */
+    /** "Show thumbnail" (AS:1287) - `playerBackgroundColors == BlurredCoverColor`. */
     val showThumbnail: Boolean,
-    /** "Rotating album cover" (AS:1916) — `playerBackgroundColors == BlurredCoverColor`. */
+    /** "Rotating album cover" (AS:1916) - `playerBackgroundColors == BlurredCoverColor`. */
     val rotatingAlbumCover: Boolean,
-    /** "Black Gradient at Bottom" (AS:1935) — the background is one of the two color gradients. */
+    /** "Black Gradient at Bottom" (AS:1935) - the background is one of the two color gradients. */
     val blackGradientAtBottom: Boolean,
-    /** "Enable action bar gradient" (AS:1969) — `playerBackgroundColors == BlurredCoverColor`. */
+    /** "Enable action bar gradient" (AS:1969) - `playerBackgroundColors == BlurredCoverColor`. */
     val enableActionBarGradient: Boolean,
-    /** "Gradient Type" (AS:1886) — `playerBackgroundColors == AnimatedGradient`. */
+    /** "Gradient Type" (AS:1886) - `playerBackgroundColors == AnimatedGradient`. */
     val gradientType: Boolean,
-    /** "Theme Shake Sensitivity" (AS:1902) — the background is the animated gradient AND the gradient is an M3E one. */
+    /** "Theme Shake Sensitivity" (AS:1902) - the background is the animated gradient AND the gradient is an M3E one. */
     val themeShakeSensitivity: Boolean,
-    /** "Cover animation type" (AS:1423) — `showCoverThumbnailAnimation` (its parent toggle). */
+    /** "Cover animation type" (AS:1423) - `showCoverThumbnailAnimation` (its parent toggle). */
     val coverAnimationType: Boolean,
     /** The Desktop preview note is shown when the timeline is set to Visualizer bar. */
     val visualizerPreviewInfo: Boolean,
@@ -123,11 +123,11 @@ val AnimatedGradient.isM3E: Boolean
     get() = this == AnimatedGradient.M3EMorphingTheme || this == AnimatedGradient.M3EMorphingCover
 
 /**
- * The pure visibility of the Player-appearance tab's dynamic entries — the phone's
+ * The pure visibility of the Player-appearance tab's dynamic entries - the phone's
  * `AppearanceSettings.kt` conditions (AS:1130 / 2056 / 1446 / 1488 / 1287 / 1916 / 1935 / 1969 /
  * 1886 / 1902 / 1423 / 1759), evaluated from [ApVisibilityInput] only, so the screen re-evaluates
  * them live on every resize / setting change without any side effect (spec
- * `spec-fill-pc-ui-gaps-settings` §C + Design Notes §2 — tested in both orientations in
+ * `spec-fill-pc-ui-gaps-settings` §C + Design Notes §2 - tested in both orientations in
  * `ApVisibleEntriesTest.kt`).
  */
 fun apVisibleEntries(input: ApVisibilityInput): ApVisibility = ApVisibility(
@@ -157,7 +157,7 @@ private fun phoneRoundnessShape(roundnessDp: Float): Shape =
 
 /**
  * The phone's `AppearanceSettings.kt` 1456 / 1498 thumbnail-size slider preview, ported with the
- * inert row's fixed value and the phone's default roundness (12 dp — `thumbnailRoundnessDpKey` is
+ * inert row's fixed value and the phone's default roundness (12 dp - `thumbnailRoundnessDpKey` is
  * inert on the PC): a 36 dp accent border around an inner accent box shrunk by the value.
  */
 @Composable
@@ -215,7 +215,7 @@ private fun InertUiRoundnessPreview(roundnessDp: Float) {
  * The phone's `SliderSettingsEntry` (its `SettingsScreen.kt` 639-718) + the quick-value button row
  * the phone's `AppearanceSettings.kt` 1459-1475 / 1501-1516 / 1545-1561 / 1587-1602 / 1629-1645
  * attach to its sliders, ported as one inert block: the row shows the title + the phone's default
- * value (the phone renders `" ($value)"`), a click has no effect (the phone opens its value dialog —
+ * value (the phone renders `" ($value)"`), a click has no effect (the phone opens its value dialog -
  * there is no PC key to set), the [SliderControl] is disabled at the phone's default (the PC's
  * inert-slider convention) and the quick-value buttons keep the phone's selected highlight, their
  * clicks no-ops. The whole block is at alpha 0.5 (the inert-entry convention).
@@ -285,19 +285,19 @@ private fun InertSliderSettingsEntry(
  * search, spec `spec-fill-pc-ui-gaps-settings` §C): the tab-style header (the phone's
  * `player_appearance` label + `appearance_settings_description` + the tab's own `color_palette`
  * icon), the description, the search, then the phone's 8 rendered section cards in the phone's
- * order — **Presets & Layout** (AS:847), **Cover & Thumbnail** (AS:1275), **Timeline & Controls**
+ * order - **Presets & Layout** (AS:847), **Cover & Thumbnail** (AS:1275), **Timeline & Controls**
  * (AS:1694), **Colors & Background** (AS:1857), **Player Behavior & Visuals** (AS:2044), **Lyrics**
- * (AS:2341), **Player action bar** (AS:2487) and **Reset** (AS:2777) — each with the phone's
+ * (AS:2341), **Player action bar** (AS:2487) and **Reset** (AS:2777) - each with the phone's
  * animation duration.
  *
  * `isLandscape` is evaluated **dynamically** from the window's size (a `BoxWithConstraints`,
- * `maxWidth > maxHeight`, recomputed on every resize — user decision 2026-10-12), and the live-key
+ * `maxWidth > maxHeight`, recomputed on every resize - user decision 2026-10-12), and the live-key
  * conditions (the PC keys `playerBackgroundColors`, `animatedGradient` + `isM3E`,
  * `showCoverThumbnailAnimation`, `playerTimelineType`) are evaluated from `settings` at
- * composition, as on the phone — both through the pure [apVisibleEntries].
+ * composition, as on the phone - both through the pure [apVisibleEntries].
  *
  * The phone entries without a PC key are **inert** (the PC's inert-entry convention): their normal
- * appearance, the phone's default value / state shown, no effect on a click — a long click toasts
+ * appearance, the phone's default value / state shown, no effect on a click - a long click toasts
  * the phone's description string (the entries whose phone row shows a value instead of a
  * description have no toast). The 8 wired entries act on the PC's own settings:
  *
@@ -309,13 +309,13 @@ private fun InertSliderSettingsEntry(
  * - "Cover animation type" (AS:1423, the PC key `coverThumbnailAnimation`, 3 values, conditionally
  *   shown)
  * - "Player Swipe Sensitivity" (AS:2163, the PC key `playerSwipeSensitivity`, 4 values)
- * - "Disable scrolling text" (AS:2137, the PC key `disableScrollingText`) — MOVED from the PC's
+ * - "Disable scrolling text" (AS:2137, the PC key `disableScrollingText`) - MOVED from the PC's
  *   former "Others" card (the old Autres tab)
  *
  * plus the "MiniPlayer buttons" action (AS:1724) opening the ported [MiniPlayerButtonsSettingsDialog].
  *
  * The phone entries whose condition is false on the phone's defaults, or Android-only (⛔), are not
- * rendered — a KDoc at the site names the phone entry (file:line) and the reason.
+ * rendered - a KDoc at the site names the phone entry (file:line) and the reason.
  *
  * This screen is the 3rd tab of [SettingsScreen]'s 7-tab bar (the 5 → 7 tab bar of the spec,
  * inserted after Général + the User Interface tab, the phone's order).
@@ -332,7 +332,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
 
     BoxWithConstraints {
         // The phone's `isLandscape`, DYNAMIC (user decision 2026-10-12): the window can be resized
-        // taller than wide (min 1000×750 is a minimum, not a ratio) — recomputed on every resize,
+        // taller than wide (min 1000×750 is a minimum, not a ratio) - recomputed on every resize,
 
         // never static
         val isLandscape = maxWidth > maxHeight
@@ -353,7 +353,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
 
         val search = Search(query, onQuery, lazyListState = null)
         // The cards' search ctx (spec §C): the card's title + its rendered entries' titles (the
-        // phone's search quirks — e.g. the literal "artist ui roundness", AS:1565 / 1570 — are NOT
+        // phone's search quirks - e.g. the literal "artist ui roundness", AS:1565 / 1570 - are NOT
 
         // ported)
         val presetsLayoutCtx = settingsSearchCtx(
@@ -480,9 +480,9 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                     icon = Res.drawable.ui,
                     content = {
                         // "Appearance Presets" (AS:1130, action → the phone's `AppearancePresetDialog`)
-                        // — INERT, shown only in PORTRAIT (the phone's `!isLandscape`, DYNAMIC): the
+                        // - INERT, shown only in PORTRAIT (the phone's `!isLandscape`, DYNAMIC): the
 
-                        // phone's 6 preset bundles write ~30 phone keys with no PC equivalent — a
+                        // phone's 6 preset bundles write ~30 phone keys with no PC equivalent - a
                         // click has no effect, a long click toasts the phone's description
                         if (vis.appearancePresets) {
                             OtherSettingsEntry(
@@ -494,7 +494,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             )
                         }
 
-                        // "Player type" (AS:1146, the phone's `playerTypeKey`, Essential) — INERT:
+                        // "Player type" (AS:1146, the phone's `playerTypeKey`, Essential) - INERT:
                         // the PC's player is coded Essential (the phone's default); the phone's
 
                         // default is shown, no dialog, a click has no effect; no description → no
@@ -506,7 +506,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             onClick = {},
                         )
 
-                        // "Queue type" (AS:1163, the phone's `queueTypeKey`, Modern) — INERT: the
+                        // "Queue type" (AS:1163, the phone's `queueTypeKey`, Modern) - INERT: the
                         // phone's default (Modern) shown, no dialog, a click has no effect; no
 
                         // description → no toast
@@ -517,7 +517,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             onClick = {},
                         )
 
-                        // "Thumbnail type" (AS:1180, the phone's `thumbnailTypeKey`, Modern) —
+                        // "Thumbnail type" (AS:1180, the phone's `thumbnailTypeKey`, Modern) -
                         // INERT: the phone's default (Modern) shown, no dialog, a click has no
 
                         // effect; no description → no toast
@@ -529,7 +529,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             modifier = Modifier.padding(start = subIndent),
                         )
 
-                        // "Header style" (AS:1198, the phone's `playerInfoTypeKey`, Modern) — INERT:
+                        // "Header style" (AS:1198, the phone's `playerInfoTypeKey`, Modern) - INERT:
                         // the phone's default (Modern) shown, no dialog, a click has no effect; no
 
                         // description → no toast
@@ -541,7 +541,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                         )
 
                         // "Album and Artist header" (AS:1206, the phone's bare `SettingsDescription`)
-                        // — read-only info row, as on the phone
+                        // - read-only info row, as on the phone
                         SettingsInfoEntry(
                             title = stringResource(Res.string.settings_player_header_album_artist_description),
                             text = "",
@@ -549,9 +549,9 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                         )
 
                         // "Show info with icons" (AS:1218, the phone's `playerInfoShowIconsKey`, on)
-                        // — INERT: the phone's condition (`playerInfoType == Modern`) is met (the
+                        // - INERT: the phone's condition (`playerInfoType == Modern`) is met (the
 
-                        // PC's header is coded Modern) — the default switch state, a click has no
+                        // PC's header is coded Modern) - the default switch state, a click has no
                         // effect; the phone's row shows no description → no toast
                         ToggleSettingsEntry(
                             title = stringResource(Res.string.settings_player_header_icons_visible_label),
@@ -564,7 +564,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                         )
 
                         // "Control style" (AS:1239, the phone's `playerControlsTypeKey`, Essential)
-                        // — INERT: the phone's default (Essential) shown, no dialog, a click has no
+                        // - INERT: the phone's default (Essential) shown, no dialog, a click has no
 
                         // effect; no description → no toast
                         OtherSettingsEntry(
@@ -575,7 +575,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                         )
 
                         // "Favorite button" (AS:1256, the phone's `iconLikeTypeKey`, Essential, 7
-                        // values) — INERT: the phone's default (Essential) shown, no dialog, a
+                        // values) - INERT: the phone's default (Essential) shown, no dialog, a
 
                         // click has no effect; no description → no toast
                         OtherSettingsEntry(
@@ -597,7 +597,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                     title = stringResource(Res.string.settings_player_artwork_section_title),
                     icon = Res.drawable.album,
                     content = {
-                        // "Show thumbnail" (AS:1287, the phone's `showthumbnailKey`) — INERT, shown
+                        // "Show thumbnail" (AS:1287, the phone's `showthumbnailKey`) - INERT, shown
                         // only while the background is the blurred cover (LIVE from the PC key):
 
                         // the phone's effective value is always on (its composition effects
@@ -615,16 +615,16 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             )
                         }
 
-                        /** NOT RENDERED (static, spec §C): the phone's "Swipe Animation" (AS:1303) — only shown when `!showthumbnail && playerType == Modern && !isLandscape`; the effective thumbnail is always on and the PC's player is coded Essential, so the condition is statically false. The PC key `swipeAnimationsNoThumbnail` exists (used by the player, `Thumbnail.kt`) but has no entry here. */
+                        /** NOT RENDERED (static, spec §C): the phone's "Swipe Animation" (AS:1303) - only shown when `!showthumbnail && playerType == Modern && !isLandscape`; the effective thumbnail is always on and the PC's player is coded Essential, so the condition is statically false. The PC key `swipeAnimationsNoThumbnail` exists (used by the player, `Thumbnail.kt`) but has no entry here. */
 
-                        /** NOT RENDERED (static, spec §C): the phone's "Fading edge" (AS:1330) — only shown when `showthumbnail && playerType == Modern`; the PC's player is coded Essential. */
+                        /** NOT RENDERED (static, spec §C): the phone's "Fading edge" (AS:1330) - only shown when `showthumbnail && playerType == Modern`; the PC's player is coded Essential. */
 
-                        /** NOT RENDERED (static, spec §C): the phone's "Carousel view" (AS:1348) and "Thumbnail Size in Expanded Mode" (AS:1364) — only shown when `showthumbnail && playerType == Modern && !isLandscape && (expandedPlayerToggle || expandedPlayer)`; the PC's player is coded Essential. */
+                        /** NOT RENDERED (static, spec §C): the phone's "Carousel view" (AS:1348) and "Thumbnail Size in Expanded Mode" (AS:1364) - only shown when `showthumbnail && playerType == Modern && !isLandscape && (expandedPlayerToggle || expandedPlayer)`; the PC's player is coded Essential. */
 
                         // "Shrink thumbnail when paused" (AS:1382, the phone's `thumbnailpauseKey`,
-                        // on) — INERT: the phone's condition (`showthumbnail && playerType ==
+                        // on) - INERT: the phone's condition (`showthumbnail && playerType ==
 
-                        // Essential`) is met (the PC's player is coded Essential) — the default
+                        // Essential`) is met (the PC's player is coded Essential) - the default
                         // switch state, a click has no effect; the phone's row shows no description
 
                         // → no toast
@@ -638,7 +638,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             modifier = Modifier.padding(start = subIndent),
                         )
 
-                        // "Crop video thumbnails" (AS:1395, on) — INERT: the default switch state, a
+                        // "Crop video thumbnails" (AS:1395, on) - INERT: the default switch state, a
                         // click has no effect; the phone's row shows no description → no toast
                         ToggleSettingsEntry(
                             title = stringResource(Res.string.settings_player_crop_video_artwork_label),
@@ -651,7 +651,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                         )
 
                         // "Show cover thumbnail animation" (AS:1411, the PC key
-                        // `showCoverThumbnailAnimation`, off) — WIRED
+                        // `showCoverThumbnailAnimation`, off) - WIRED
                         ToggleSettingsEntry(
                             title = stringResource(Res.string.settings_player_artwork_animation_enabled_label),
                             text = "",
@@ -664,7 +664,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                         )
 
                         // "Cover animation type" (AS:1423, the PC key `coverThumbnailAnimation`, 3
-                        // values) — WIRED, shown only while "Show cover thumbnail animation" is on
+                        // values) - WIRED, shown only while "Show cover thumbnail animation" is on
 
                         // (LIVE from the PC key)
                         if (vis.coverAnimationType) {
@@ -678,7 +678,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                         }
 
                         // "Thumbnail Size" (AS:1446 landscape / AS:1488 portrait, DYNAMIC from the
-                        // window's orientation) — INERT: the phone's slider ported with its
+                        // window's orientation) - INERT: the phone's slider ported with its
 
                         // quick-value buttons, disabled at the phone's default (landscape 0 /
                         // portrait 90); no PC key, a click has no effect; the phone's row shows no
@@ -711,7 +711,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                         }
 
                         // "Thumbnail roundness" (AS:1532, the phone's `thumbnailRoundnessDpKey`,
-                        // 12f) — INERT: the phone's slider ported with its quick-value buttons,
+                        // 12f) - INERT: the phone's slider ported with its quick-value buttons,
 
                         // disabled at the phone's default (12); no PC key, a click has no effect;
                         // the phone's row shows no description → no toast
@@ -728,13 +728,13 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                         )
 
                         // "Artist roundness" (AS:1574, the phone's `artistThumbnailRoundnessDpKey`,
-                        // 48f) — INERT: the phone's slider ported with its quick-value buttons,
+                        // 48f) - INERT: the phone's slider ported with its quick-value buttons,
 
-                        // disabled at the phone's default (48 — the preview is a circle); no PC key,
+                        // disabled at the phone's default (48 - the preview is a circle); no PC key,
                         // a click has no effect; the phone's row shows no description → no toast
 
                         // (the phone's search quirk, the literal "artist ui roundness", AS:1565 /
-                        // 1570, is NOT ported — the ctx uses the entry's real label)
+                        // 1570, is NOT ported - the ctx uses the entry's real label)
                         InertSliderSettingsEntry(
                             title = stringResource(Res.string.artist_roundness),
                             icon = Res.drawable.image,
@@ -747,7 +747,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             modifier = Modifier.padding(start = subIndent),
                         )
 
-                        // "UI Roundness" (AS:1615, the phone's `uiRoundnessDpKey`, 25f) — INERT:
+                        // "UI Roundness" (AS:1615, the phone's `uiRoundnessDpKey`, 25f) - INERT:
                         // the phone's slider ported with its quick-value buttons, disabled at the
 
                         // phone's default (25); no PC key, a click has no effect; the phone's row
@@ -764,9 +764,9 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             modifier = Modifier.padding(start = subIndent),
                         )
 
-                        /** NOT RENDERED (static, spec §C): the phone's "Remove background blur when lyrics is disabled" (AS:1659, `noblurKey`) — only shown when `!showthumbnail`; the effective thumbnail is always on. */
+                        /** NOT RENDERED (static, spec §C): the phone's "Remove background blur when lyrics is disabled" (AS:1659, `noblurKey`) - only shown when `!showthumbnail`; the effective thumbnail is always on. */
 
-                        /** NOT RENDERED (static, spec §C): the phone's "Stats for Nerds" (AS:1678, `statsfornerdsKey`) — only shown when `!(showthumbnail && playerType == Essential)`; both halves of the condition are met on the PC. */
+                        /** NOT RENDERED (static, spec §C): the phone's "Stats for Nerds" (AS:1678, `statsfornerdsKey`) - only shown when `!(showthumbnail && playerType == Essential)`; both halves of the condition are met on the PC. */
                     },
                 )
             }
@@ -781,7 +781,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                     icon = Res.drawable.horizontal_straight_line,
                     content = {
                         // "Player Timeline Size" (AS:1705, the phone's `playerTimelineSizeKey`,
-                        // Biggest, 5 values) — INERT: the phone's default (Biggest) shown, no
+                        // Biggest, 5 values) - INERT: the phone's default (Biggest) shown, no
 
                         // dialog, a click has no effect; no description → no toast
                         OtherSettingsEntry(
@@ -791,7 +791,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             onClick = {},
                         )
 
-                        // "MiniPlayer buttons" (AS:1724, action → the ported dialog, spec §D) —
+                        // "MiniPlayer buttons" (AS:1724, action → the ported dialog, spec §D) -
                         // WIRED: its 2 functional rows (Discover / Visualizer) act on their PC keys
                         OtherSettingsEntry(
                             title = stringResource(Res.string.player_mini_buttons_config),
@@ -800,7 +800,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             onClick = { showMpbDialog = true },
                         )
 
-                        // "Swap the controls with the timeline" (AS:1738, off) — INERT: the default
+                        // "Swap the controls with the timeline" (AS:1738, off) - INERT: the default
                         // switch state, a click has no effect; the phone's row shows no
 
                         // description → no toast
@@ -813,7 +813,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             onCheckedChange = {},
                         )
 
-                        // "Timeline" (AS:1753, the PC key `playerTimelineType`, 8 values) — WIRED
+                        // "Timeline" (AS:1753, the PC key `playerTimelineType`, 8 values) - WIRED
                         OtherSettingsEntry(
                             title = stringResource(Res.string.settings_player_timeline_label),
                             text = stringResource(settings.playerTimelineTypeValue.textId),
@@ -829,7 +829,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             )
                         }
 
-                        // "Transparent Timeline Bar" (AS:1771, on) — INERT: the default switch
+                        // "Transparent Timeline Bar" (AS:1771, on) - INERT: the default switch
                         // state, a click has no effect; the phone's row shows no description → no
 
                         // toast
@@ -842,7 +842,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             onCheckedChange = {},
                         )
 
-                        // "Player controls colors" (AS:1788, Monochrome, 3 values) — INERT: the
+                        // "Player controls colors" (AS:1788, Monochrome, 3 values) - INERT: the
                         // phone's default (Monochrome) shown, no dialog, a click has no effect; no
 
                         // description → no toast
@@ -854,7 +854,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                         )
 
                         // "Play button" (AS:1806, the phone's `playerPlayButtonTypeKey`,
-                        // CircularRibbed, 5 values) — INERT: the phone's default shown (the phone's
+                        // CircularRibbed, 5 values) - INERT: the phone's default shown (the phone's
 
                         // "Wavy circle" label), no dialog, a click has no effect; no description →
                         // no toast
@@ -865,7 +865,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             onClick = {},
                         )
 
-                        // "Button zoom-out animation" (AS:1824, on) — INERT: the default switch
+                        // "Button zoom-out animation" (AS:1824, on) - INERT: the default switch
                         // state, a click has no effect; the phone's row shows no description → no
 
                         // toast
@@ -878,10 +878,10 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             onCheckedChange = {},
                         )
 
-                        // "Favorite button" (the phone's DUPLICATE row, AS:1840 — ported as-is,
+                        // "Favorite button" (the phone's DUPLICATE row, AS:1840 - ported as-is,
                         // spec §C: the phone's search conditions are inconsistent (AS:1832 /
 
-                        // 1837), so the phone renders the entry twice) — INERT, as the AS:1256 row
+                        // 1837), so the phone renders the entry twice) - INERT, as the AS:1256 row
                         OtherSettingsEntry(
                             title = stringResource(Res.string.settings_player_favorite_button_style_label),
                             text = stringResource(Res.string.player_controls_style_essential),
@@ -902,7 +902,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                     icon = Res.drawable.color_palette,
                     content = {
                         // "Background colors" (AS:1868, the PC key `playerBackgroundColors`, 7
-                        // values) — WIRED
+                        // values) - WIRED
                         OtherSettingsEntry(
                             title = stringResource(Res.string.settings_player_background_colors_label),
                             text = stringResource(settings.playerBackgroundColorsValue.textId),
@@ -910,7 +910,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             onClick = { showBackgroundColorsDialog = true },
                         )
 
-                        // "Gradient Type" (AS:1886, the PC key `animatedGradient`, 17 values) —
+                        // "Gradient Type" (AS:1886, the PC key `animatedGradient`, 17 values) -
                         // WIRED, shown only while the background is the animated gradient (LIVE
 
                         // from the PC key, true by default)
@@ -925,7 +925,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                         }
 
                         // "Theme Shake Sensitivity" (AS:1902, the phone's `ShakeSensitivityTheme`,
-                        // Disabled, 5 values) — INERT, shown only while the background is the
+                        // Disabled, 5 values) - INERT, shown only while the background is the
 
                         // animated gradient AND the gradient is an M3E one (LIVE, both keys PC,
                         // true by default): the phone's default (Disabled) is shown, no dialog (the
@@ -941,7 +941,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             )
                         }
 
-                        // "Rotating album cover" (AS:1916, the PC key `rotatingAlbumCover`, off) —
+                        // "Rotating album cover" (AS:1916, the PC key `rotatingAlbumCover`, off) -
                         // WIRED, shown only while the background is the blurred cover (LIVE from
 
                         // the PC key)
@@ -959,7 +959,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                         }
 
                         // "Black Gradient at Bottom" (AS:1935, the phone's `blackgradientKey`,
-                        // off) — INERT, shown only while the background is one of the two color
+                        // off) - INERT, shown only while the background is one of the two color
 
                         // gradients (LIVE from the PC key): the default switch state, a click has
                         // no effect; the phone's row shows no description → no toast
@@ -974,10 +974,10 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             )
                         }
 
-                        /** NOT RENDERED (static, spec §C): the phone's "Background Rotation Animation" (AS:1951, `albumCoverRotationKey`) — only shown when `bg == BlurredCoverColor && playerType == Modern`; the PC's player is coded Essential. */
+                        /** NOT RENDERED (static, spec §C): the phone's "Background Rotation Animation" (AS:1951, `albumCoverRotationKey`) - only shown when `bg == BlurredCoverColor && playerType == Modern`; the PC's player is coded Essential. */
 
                         // "Enable action bar gradient" (AS:1969, the phone's `bottomgradientKey`,
-                        // off) — INERT, shown only while the background is the blurred cover (LIVE
+                        // off) - INERT, shown only while the background is the blurred cover (LIVE
 
                         // from the PC key): the default switch state, a click has no effect; the
                         // phone's row shows no description → no toast
@@ -992,7 +992,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             )
                         }
 
-                        // "Enable Text Outline" (AS:1983, off) — INERT: the default switch state,
+                        // "Enable Text Outline" (AS:1983, off) - INERT: the default switch state,
                         // a click has no effect; the phone's row shows no description → no toast
                         ToggleSettingsEntry(
                             title = stringResource(Res.string.settings_player_text_outline_label),
@@ -1003,7 +1003,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             onCheckedChange = {},
                         )
 
-                        // "Show total queue duration" (AS:1998, on) — INERT: the default switch
+                        // "Show total queue duration" (AS:1998, on) - INERT: the default switch
                         // state, a click has no effect; the phone's row shows no description → no
 
                         // toast
@@ -1016,7 +1016,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             onCheckedChange = {},
                         )
 
-                        // "Show remaining song duration" (AS:2013, on) — INERT: the default switch
+                        // "Show remaining song duration" (AS:2013, on) - INERT: the default switch
                         // state, a click has no effect; the phone's row shows no description → no
 
                         // toast
@@ -1029,7 +1029,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             onCheckedChange = {},
                         )
 
-                        // "Skip time buttons" (AS:2027, on) — INERT: the default switch state, a
+                        // "Skip time buttons" (AS:2027, on) - INERT: the default switch state, a
                         // click has no effect; the phone's row shows no description → no toast
                         ToggleSettingsEntry(
                             title = stringResource(Res.string.settings_player_seek_time_buttons_label),
@@ -1053,7 +1053,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                     icon = Res.drawable.equalizer,
                     content = {
                         // "Show top actions bar" (AS:2056, the phone's `showTopActionsBarKey`, on)
-                        // — INERT, shown only in PORTRAIT (the phone's `!isLandscape`, DYNAMIC):
+                        // - INERT, shown only in PORTRAIT (the phone's `!isLandscape`, DYNAMIC):
 
                         // the default switch state, a click has no effect; the phone's row shows
                         // no description → no toast
@@ -1068,9 +1068,9 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             )
                         }
 
-                        /** NOT RENDERED (static, spec §C): the phone's "Blank Space at Top" (AS:2072, `topPaddingKey`) — only shown when `!isLandscape && !showTopActionsBar`; `showTopActionsBar` is on by default on the phone, so the condition is statically false. */
+                        /** NOT RENDERED (static, spec §C): the phone's "Blank Space at Top" (AS:2072, `topPaddingKey`) - only shown when `!isLandscape && !showTopActionsBar`; `showTopActionsBar` is on by default on the phone, so the condition is statically false. */
 
-                        // "Show next song queue" (AS:2089, off) — INERT: the default switch state,
+                        // "Show next song queue" (AS:2089, off) - INERT: the default switch state,
                         // a click has no effect; the phone's row shows no description → no toast
                         ToggleSettingsEntry(
                             title = stringResource(Res.string.settings_player_next_queue_visible_label),
@@ -1081,9 +1081,9 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             onCheckedChange = {},
                         )
 
-                        /** NOT RENDERED (static, spec §C): the phone's "Songs displayed" (AS:2100, `showsongsKey`) and "Show album cover" (AS:2119, `showalbumcoverKey`) — only shown when `showNextSongsInPlayer`; off by default on the phone. */
+                        /** NOT RENDERED (static, spec §C): the phone's "Songs displayed" (AS:2100, `showsongsKey`) and "Show album cover" (AS:2119, `showalbumcoverKey`) - only shown when `showNextSongsInPlayer`; off by default on the phone. */
 
-                        // "Disable scrolling text" (AS:2137, the PC key `disableScrollingText`) —
+                        // "Disable scrolling text" (AS:2137, the PC key `disableScrollingText`) -
                         // WIRED: MOVED from the PC's former "Others" card (the old Autres tab),
 
                         // re-ported with the phone's description as its text
@@ -1098,9 +1098,9 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                         )
 
                         // "Disable song switching via swipe" (AS:2152, the phone's
-                        // `disablePlayerHorizontalSwipeKey`, off) — INERT: `playerType` is
+                        // `disablePlayerHorizontalSwipeKey`, off) - INERT: `playerType` is
 
-                        // statically Essential, so it is never the phone's vertical-swipe variant —
+                        // statically Essential, so it is never the phone's vertical-swipe variant -
                         // the default switch state, a click has no effect, a long click toasts the
 
                         // phone's description
@@ -1115,7 +1115,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                         )
 
                         // "Player Swipe Sensitivity" (AS:2163, the PC key
-                        // `playerSwipeSensitivity`, 4 values) — WIRED: the phone's condition
+                        // `playerSwipeSensitivity`, 4 values) - WIRED: the phone's condition
 
                         // (`!disablePlayerHorizontalSwipe`) is met (its key is off by default)
                         OtherSettingsEntry(
@@ -1126,7 +1126,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             modifier = Modifier.padding(start = 25.dp),
                         )
 
-                        // "Rotating buttons" (AS:2180, off) — INERT: the default switch state, a
+                        // "Rotating buttons" (AS:2180, off) - INERT: the default switch state, a
                         // click has no effect, a long click toasts the phone's description
                         ToggleSettingsEntry(
                             title = stringResource(Res.string.player_rotating_buttons),
@@ -1139,7 +1139,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                         )
 
                         // "Background progress bar" (AS:2197, the phone's `backgroundProgressKey`,
-                        // MiniPlayer, 4 values) — INERT: the phone's default (the phone's
+                        // MiniPlayer, 4 values) - INERT: the phone's default (the phone's
 
                         // "Minimized player" label) shown, no dialog, a click has no effect; no
                         // description → no toast
@@ -1150,7 +1150,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             onClick = {},
                         )
 
-                        // "Visualizer" (AS:2214, the phone's `visualizerEnabledKey`, off) — INERT
+                        // "Visualizer" (AS:2214, the phone's `visualizerEnabledKey`, off) - INERT
                         // (no PC key): the default switch state, a click has no effect; the
 
                         // phone's row shows no description → no toast
@@ -1163,7 +1163,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             onCheckedChange = {},
                         )
 
-                        /** NOT RENDERED (static, spec §C): the phone's 7 visualizer sub-entries — "Save visualizer state" (AS:2227), "Visualizers Color" (AS:2237), "Visualizer Line Thickness" (AS:2249), "Custom Color" (AS:2268, the color picker is not ported), "Show thumbnail for visualizer" (AS:2295), "Dark background for visualizer" (AS:2306) and "Auto-hide visualizer buttons" (AS:2317) — all only shown when `visualizerEnabled`, off by default on the phone. */
+                        /** NOT RENDERED (static, spec §C): the phone's 7 visualizer sub-entries - "Save visualizer state" (AS:2227), "Visualizers Color" (AS:2237), "Visualizer Line Thickness" (AS:2249), "Custom Color" (AS:2268, the color picker is not ported), "Show thumbnail for visualizer" (AS:2295), "Dark background for visualizer" (AS:2306) and "Auto-hide visualizer buttons" (AS:2317) - all only shown when `visualizerEnabled`, off by default on the phone. */
 
                         // Explain the static Desktop preview beside the unavailable toggle.
                         SettingsDescription(
@@ -1184,9 +1184,9 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                     icon = Res.drawable.song_lyrics,
                     content = {
                         // "Show thumbnail for lyrics" (AS:2352, the phone's
-                        // `showlyricsthumbnailKey`, on) — INERT: the phone only forces it off for
+                        // `showlyricsthumbnailKey`, on) - INERT: the phone only forces it off for
 
-                        // the Modern player type / no thumbnail → never on the PC — the default
+                        // the Modern player type / no thumbnail → never on the PC - the default
                         // switch state, a click has no effect; the phone's row shows no
 
                         // description → no toast
@@ -1199,7 +1199,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             onCheckedChange = {},
                         )
 
-                        // "Toggle lyrics" (AS:2367, on) — INERT: the default switch state, a click
+                        // "Toggle lyrics" (AS:2367, on) - INERT: the default switch state, a click
                         // has no effect, a long click toasts the phone's description
                         ToggleSettingsEntry(
                             title = stringResource(Res.string.settings_player_tap_artwork_toggle_lyrics_label),
@@ -1211,7 +1211,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             onLongClick = { Toaster.i(Res.string.settings_player_tap_artwork_toggle_lyrics_description) },
                         )
 
-                        // "Jump to lyrics by pressing the line" (AS:2382, on) — INERT: the default
+                        // "Jump to lyrics by pressing the line" (AS:2382, on) - INERT: the default
                         // switch state, a click has no effect; the phone's row shows no
 
                         // description → no toast
@@ -1224,7 +1224,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             onCheckedChange = {},
                         )
 
-                        // "Lyrics Color" (AS:2391, the phone's `LyricsColor`, White, 4 values) —
+                        // "Lyrics Color" (AS:2391, the phone's `LyricsColor`, White, 4 values) -
                         // INERT: the phone's default (White) shown, no dialog (the color picker is
 
                         // not ported), a click has no effect; no description → no toast
@@ -1235,9 +1235,9 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             onClick = {},
                         )
 
-                        /** NOT RENDERED (static, spec §C): the phone's "Custom Color" (AS:2404) — only shown when `lyricsColor == Custom`; White is the phone's default and the color picker is not ported. */
+                        /** NOT RENDERED (static, spec §C): the phone's "Custom Color" (AS:2404) - only shown when `lyricsColor == Custom`; White is the phone's default and the color picker is not ported. */
 
-                        // "Save lyrics state" (AS:2436, off) — INERT: the default switch state, a
+                        // "Save lyrics state" (AS:2436, off) - INERT: the default switch state, a
                         // click has no effect, a long click toasts the phone's description
                         ToggleSettingsEntry(
                             title = stringResource(Res.string.settings_lyrics_remember_state_label),
@@ -1250,9 +1250,9 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                         )
 
                         // "Match Lyrics background color with Player" (AS:2452, the phone's
-                        // `showBackgroundLyricsKey`, off) — INERT: the phone's condition
+                        // `showBackgroundLyricsKey`, off) - INERT: the phone's condition
 
-                        // (`showlyricsthumbnail`) is met (on by default) — the default switch
+                        // (`showlyricsthumbnail`) is met (on by default) - the default switch
                         // state, a click has no effect; the phone's row shows no description → no
 
                         // toast
@@ -1265,7 +1265,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             onCheckedChange = {},
                         )
 
-                        // "Enable lyrics popup message" (AS:2467, on) — INERT: the default switch
+                        // "Enable lyrics popup message" (AS:2467, on) - INERT: the default switch
                         // state, a click has no effect; the phone's row shows no description → no
 
                         // toast
@@ -1290,7 +1290,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                     title = stringResource(Res.string.player_action_bar),
                     icon = Res.drawable.ellipsis_vertical,
                     content = {
-                        // "Transparent background" (AS:2499, on) — INERT: the default switch
+                        // "Transparent background" (AS:2499, on) - INERT: the default switch
                         // state, a click has no effect; the phone's row shows no description → no
 
                         // toast
@@ -1303,7 +1303,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             onCheckedChange = {},
                         )
 
-                        // "Spaced evenly" (AS:2514, on) — INERT: the default switch state, a click
+                        // "Spaced evenly" (AS:2514, on) - INERT: the default switch state, a click
                         // has no effect; the phone's row shows no description → no toast
                         ToggleSettingsEntry(
                             title = stringResource(Res.string.settings_player_actions_spaced_evenly_label),
@@ -1314,7 +1314,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             onCheckedChange = {},
                         )
 
-                        // "Tap to open queue" (AS:2529, on) — INERT: the default switch state, a
+                        // "Tap to open queue" (AS:2529, on) - INERT: the default switch state, a
                         // click has no effect; the phone's row shows no description → no toast
                         ToggleSettingsEntry(
                             title = stringResource(Res.string.settings_player_queue_tap_to_open_label),
@@ -1325,7 +1325,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                             onCheckedChange = {},
                         )
 
-                        // "Swipe up to open queue" (AS:2544, on) — INERT: the default switch
+                        // "Swipe up to open queue" (AS:2544, on) - INERT: the default switch
                         // state, a click has no effect; the phone's row shows no description → no
 
                         // toast
@@ -1339,7 +1339,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                         )
 
                         // "Button visibility" (AS:2559, action → the phone's
-                        // `PlayerActionBarSettingsDialog`) — INERT: the dialog is 100 %
+                        // `PlayerActionBarSettingsDialog`) - INERT: the dialog is 100 %
 
                         // phone-side (it reorders / shows / hides the phone's action-bar buttons);
                         // on the PC a click has no effect, a long click toasts the phone's
@@ -1356,10 +1356,10 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                 )
             }
 
-            /** NOT RENDERED (static, spec §C): the phone's "Fullscreen lyrics components" section (AS:2580, 7 entries: AS:2593 / 2609 / 2624 / 2639 / 2656 / 2686 / 2704) — only shown when `!showlyricsthumbnail`; on by default on the phone. */
+            /** NOT RENDERED (static, spec §C): the phone's "Fullscreen lyrics components" section (AS:2580, 7 entries: AS:2593 / 2609 / 2624 / 2639 / 2656 / 2686 / 2704) - only shown when `!showlyricsthumbnail`; on by default on the phone. */
 
             /**
-             * NOT RENDERED ⛔ (spec §C): the phone's "Notification Player" section (AS:2729) — its
+             * NOT RENDERED ⛔ (spec §C): the phone's "Notification Player" section (AS:2729) - its
              * "First button" (AS:2741) and "Second button" (AS:2753) select the Android
              * notification's buttons; the PC has no notification player (and the phone's
              * service-restart side effect has no equivalent).
@@ -1374,11 +1374,11 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                     title = stringResource(Res.string.settings_reset),
                     icon = Res.drawable.refresh,
                     content = {
-                        // "Reset" (AS:2784) — INERT: the phone resets ITS appearance settings here
+                        // "Reset" (AS:2784) - INERT: the phone resets ITS appearance settings here
                         // (its `DefaultAppearanceSettings` + the phone-side `reset()` of the MPB /
 
-                        // action-bar dialogs); on the PC a click has no effect — the 2 MPB keys are
-                        // NOT reset (there is no PC default bundle) — a long click toasts the
+                        // action-bar dialogs); on the PC a click has no effect - the 2 MPB keys are
+                        // NOT reset (there is no PC default bundle) - a long click toasts the
 
                         // phone's description
                         OtherSettingsEntry(
@@ -1464,7 +1464,7 @@ fun AppearanceSettingsScreen(preferences: Preferences, query: String, onQuery: (
                 )
             }
 
-            // "MiniPlayer buttons" (AS:1724, spec §D) — the ported dialog, opened from the card
+            // "MiniPlayer buttons" (AS:1724, spec §D) - the ported dialog, opened from the card
             if (showMpbDialog) {
                 MiniPlayerButtonsSettingsDialog(
                     preferences = preferences,

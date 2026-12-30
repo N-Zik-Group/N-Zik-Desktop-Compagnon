@@ -31,7 +31,7 @@ import app.n_zik.compagnon.uiRoundnessShape
 import app.n_zik.compagnon.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
 
-/** Not paired, QR mode (contract §4.2–§4.4): QR, editable PC name, status, "Manual entry". */
+/** Not paired, QR mode (contract §4.2-§4.4): QR, editable PC name, status, "Manual entry". */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun PairPcCard(
@@ -60,7 +60,7 @@ fun PairPcCard(
                     Box(modifier = Modifier.size(288.dp), contentAlignment = Alignment.Center) {
                         if (state.validDeviceName != null) {
                             // The phone's big loader (its `themed/Loader.kt` 20-40: the Expressive
-                            // `LoadingIndicator`, 100 dp, `accent`) — renegotiated 2026-10-11, the PC's
+                            // `LoadingIndicator`, 100 dp, `accent`) - renegotiated 2026-10-11, the PC's
 
                             // page loads show it, not a small circular
                             LoadingIndicator(

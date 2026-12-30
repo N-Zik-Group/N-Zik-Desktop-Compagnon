@@ -72,8 +72,8 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * Port of `ConfirmationDialog` (the phone's `app/n_zik/android/components/dialog/common/
  * ConfirmationDialog.kt`): a message + the Cancel (danger) / Confirm (primary) [ButtonRow] on the
- * shared [DialogFrame] (the phone's parity — the cancel pill is the red `danger`, the confirm the
- * accent `primary`). PC only: the frame's fixed max width (560 dp default — a window is much
+ * shared [DialogFrame] (the phone's parity - the cancel pill is the red `danger`, the confirm the
+ * accent `primary`). PC only: the frame's fixed max width (560 dp default - a window is much
  * wider than a phone). Dropped: the unused gen-1 `cancelBackgroundPrimary` /
  * `confirmBackgroundPrimary` parameters. Story 12 adds [ValueSelectorDialog] and
  * [InputNumericDialog] (with [textFieldColors]) below.
@@ -100,7 +100,7 @@ fun ConfirmationDialog(
                 .padding(bottom = 24.dp),
         )
 
-        // Action buttons (the phone's parity — both pills via the shared [ButtonRow])
+        // Action buttons (the phone's parity - both pills via the shared [ButtonRow])
         ButtonRow(
             buttons = listOf(
                 DialogButton(
@@ -141,7 +141,7 @@ fun textFieldColors(colorPalette: ColorPalette, errorText: String) =
  * ValueSelectorDialog.kt`): a title + secondary line, the radio list (its n_zik radio language)
  * and the Cancel [ButtonRow] on the shared [DialogFrame]. PC only: the phone's `lockedValues` /
  * `lockedLabel` parameters (the PC's screens do not lock rows) and the frame's fixed max width
- * (560 dp default — a window is much wider than a phone).
+ * (560 dp default - a window is much wider than a phone).
  */
 @Composable
 fun <T> ValueSelectorDialog(
@@ -233,7 +233,7 @@ fun <T> ValueSelectorDialog(
 /**
  * The phone's `InputNumericDialog` confirm check (inlined in its `components/dialog/common/
  * InputNumericDialog.kt`): an empty field is refused, a value under [valueMin] is refused,
- * anything else is kept as typed — the phone has no maximum check, so neither does the PC
+ * anything else is kept as typed - the phone has no maximum check, so neither does the PC
  * (`valueMax` is only shown by the caller). PC only: a non-number reads as empty instead of
  * crashing (the phone's `toInt()` throws).
  */
@@ -254,9 +254,9 @@ sealed interface NumericInput {
 /**
  * Port of `InputNumericDialog` (the phone's `app/n_zik/android/components/dialog/common/
  * InputNumericDialog.kt`), on the shared [DefaultDialog] and [ButtonRow] (Confirm secondary,
- * Cancel danger — the phone's roles), without its leading icon and border; its confirm check is
+ * Cancel danger - the phone's roles), without its leading icon and border; its confirm check is
  * [NumericInput.check] (no maximum, as on the phone). It keeps the phone's own inner title
- * (`s.semiBold`, the phone's `InputNumericDialog.kt:55-60`) instead of the frame's `l` title —
+ * (`s.semiBold`, the phone's `InputNumericDialog.kt:55-60`) instead of the frame's `l` title -
  * parity, not a deviation.
  */
 @Composable
@@ -342,7 +342,7 @@ fun InputNumericDialog(
 /**
  * Port of `DefaultDialog` (the phone's `app/n_zik/android/components/dialog/common/
  * DefaultDialog.kt`): a vertically scrolling body on the shared [DialogFrame] (no title, no
- * built-in buttons — the content decides). The frame body itself stays non-scrollable; the
+ * built-in buttons - the content decides). The frame body itself stays non-scrollable; the
  * scrollable column keeps tall content inside the frame's 80 % height cap.
  * Ported ahead for `spec-home-songs-toolbar-actions` (decision 5 exception agreed for that spec):
  * no PC screen opens it yet.
@@ -479,7 +479,7 @@ fun TextFieldDialog(
 data class Info(val id: String, val name: String?)
 
 /**
- * A title, the distinct [values], "Cancel" — a port of the phone's gen-1 `SelectorDialog` (its
+ * A title, the distinct [values], "Cancel" - a port of the phone's gen-1 `SelectorDialog` (its
  * `components/themed/Dialog.kt` 576-650), migrated onto the shared [DialogFrame] and [ButtonRow].
  * Kept for `spec-home-songs-toolbar-actions` (decision 5 exception agreed for that spec); no
  * living phone source (deleted in the phone's #896 centralization). The title now renders in the
@@ -694,7 +694,7 @@ fun StringListDialog(
 }
 
 /**
- * A title, [content], one text button — a port of the phone's gen-1 `GenericDialog` (its
+ * A title, [content], one text button - a port of the phone's gen-1 `GenericDialog` (its
  * `components/themed/Dialog.kt` 1094-1130), migrated onto the shared [DialogFrame] and
  * [ButtonRow]. Kept for `spec-home-songs-toolbar-actions` (decision 5 exception agreed for that
  * spec); no living phone source (deleted in the phone's #896 centralization). The title now

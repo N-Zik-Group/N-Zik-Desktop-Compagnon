@@ -23,9 +23,9 @@ import org.jetbrains.compose.resources.stringResource
  * `HomeArtist.kt` 553-578, `HomeLibrary.kt` 730-759, all reading its `HomeSyncState`): the
  * `syncing_item` name on a marquee, the `syncing_progress` ("index / total") beside the red
  * `syncing_failed` (shown when [failed] > 0) and, below, the Material3
- * [LinearWavyProgressIndicator] ([progress] 0..1) in the accent over the `background2` track — the
+ * [LinearWavyProgressIndicator] ([progress] 0..1) in the accent over the `background2` track - the
  * phone's 16 dp horizontal / 12 dp vertical padding and its `xxs` semi-bold `textSecondary`
- * labels. The sync state is not in the contract, so it is never shown on the PC — the component is
+ * labels. The sync state is not in the contract, so it is never shown on the PC - the component is
  * present, never displayed (G1 placeholders pattern).
  */
 @Composable

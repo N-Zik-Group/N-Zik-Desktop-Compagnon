@@ -21,9 +21,9 @@ import app.n_zik.compagnon.core.network.ArtworkKey
  * Port of `Playlist` (phone's `app/it/fast4x/rimusic/ui/components/themed/Playlist.kt` 40), the playlist card
  * of the playlist screen: one image when [thumbnails] holds a single one, else the 2×2 mosaic. Since 1.7,
  * the origin icon, the pin and the bookmark badge come from the contract's [origin] / [isPinned] /
- * [isBookmarked] and — since 1.7.1 — the phone's [isEditable]: the "locked" badge of a non-editable
+ * [isBookmarked] and - since 1.7.1 - the phone's [isEditable]: the "locked" badge of a non-editable
  * YouTube playlist (the contract now carries the flag). Since 1.7.2: the phone's custom cover (its
- * `thumbnail/playlist_<id>`, [customCover] — read with `GET /library/playlists/{id}/artwork`, a missing
+ * `thumbnail/playlist_<id>`, [customCover] - read with `GET /library/playlists/{id}/artwork`, a missing
  * one keeps the mosaic, as on the phone).
  */
 @Composable
@@ -41,7 +41,7 @@ fun Playlist(
     isPinned: Boolean = false,
     /** Since 1.7: a bookmarked YouTube playlist, for its bookmark badge. */
     isBookmarked: Boolean = false,
-    /** Since 1.7.1: the phone's `isEditable` — the lock badge on a non-editable YouTube playlist. */
+    /** Since 1.7.1: the phone's `isEditable` - the lock badge on a non-editable YouTube playlist. */
     isEditable: Boolean = true,
     /** Since 1.7.2: the phone's custom cover (`ArtworkKey.playlist`); a missing one (a `404`) keeps [thumbnails], as on the phone. */
     customCover: ArtworkKey? = null,

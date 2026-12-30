@@ -44,13 +44,13 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * The phone's `AppShortcutsSettingsDialog` (order + toggle of the app shortcuts), on the PC the
- * shortcuts of the tray menu: the same rules (Rescue locked, the phone's toast — but no 4-shortcut
+ * shortcuts of the tray menu: the same rules (Rescue locked, the phone's toast - but no 4-shortcut
  * cap, see [AppShortcut]), the same Reset / Cancel / Confirm. PC adaptation: the rows move with up / down
  * arrows instead of the phone's drag handle (no reorderable-list library on the PC). The choice is
  * stored in `settings.json` (the phone's two CSV keys); the tray re-reads it live.
  *
  * The chrome renders through the shared [DialogFrame] and the Reset / Cancel / Confirm row through
- * the shared [ButtonRow] (the phone's `ToggleListDialog` roles — Reset secondary, Cancel the red
+ * the shared [ButtonRow] (the phone's `ToggleListDialog` roles - Reset secondary, Cancel the red
  * `danger`, Confirm the accent `primary`), spec `spec-dialog-framework-port`.
  */
 @Composable

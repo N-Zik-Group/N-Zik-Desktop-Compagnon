@@ -108,23 +108,23 @@ import org.jetbrains.compose.resources.stringResource
  * Port of `HomeLibrary` (phone's `app/n_zik/android/components/ui/screens/home/HomeLibrary.kt`, the
  * phone's "Playlists" tab; header 601-762, grid 764-952).
  *
- * Chips: the phone's playlist types in the phone's order (`playlistsDefaultOrder`) — "All"
+ * Chips: the phone's playlist types in the phone's order (`playlistsDefaultOrder`) - "All"
  * (`all`), "Pinned" (`pinned`), "Rewind" (`rewind`), "YT/YTM" (`youtube`; the `filter` of contract §10,
  * since 1.6). A click switches the list's `filter`; on a phone without `library.sort` (contract < 1.6)
  * only "All" is served (its `/library/playlists` ignores the unknown `filter`), so the other chips are
  * inert there. The chip is not persisted, and the phone's own visibility/order preferences are dropped,
  * as on the other tabs.
  *
- * Toolbar: the phone's toolbar of the active tab — the same thirteen buttons for the four chips, in
+ * Toolbar: the phone's toolbar of the active tab - the same thirteen buttons for the four chips, in
  * the phone's order (`HomeLibraryToolbarSettingsDialog.allButtonIds`), with the phone's show
- * conditions (position lock only while the chip's sort is `Custom`; "Auto Sync" never shows — the
- * phone gates it on its YouTube sync, which the PC has no route for, spec #45) — then
+ * conditions (position lock only while the chip's sort is `Custom`; "Auto Sync" never shows - the
+ * phone gates it on its YouTube sync, which the PC has no route for, spec #45) - then
  * the Compagnon's "Refresh". Wired: sort, refresh and item size (the per-tab grid size, a Compagnon-local
  * setting) and search (the phone's `text`, since 1.7.2); the rest (shuffle, item selector, play next,
- * enqueue, add to playlist, import, export, delete playlists) are placeholders without a contract route —
+ * enqueue, add to playlist, import, export, delete playlists) are placeholders without a contract route -
  * a click does nothing.
  *
- * Sort: the phone keeps one sort per tab — the chip's sort and direction live in the user settings
+ * Sort: the phone keeps one sort per tab - the chip's sort and direction live in the user settings
  * (`chipSorts`, key `playlists:<chip>`), applied to the list on every change and on the first
  * composition (a cold start opens in the chip's own sort). On a phone without `library.sort`
  * (contract < 1.6) the arrow is inert (the phone sorts its tabs itself).
@@ -138,34 +138,34 @@ import org.jetbrains.compose.resources.stringResource
  *
  * The sort overlays (contract 1.7.1, the phone's `HomeLibrary.kt` 872-919): while the chip's sort is
  * the count / play count / listening time, the sorted value is shown over the thumbnail, like on the
- * phone (the multi-select check overlay is dropped — no contract route for the item selector).
+ * phone (the multi-select check overlay is dropped - no contract route for the item selector).
  *
  * Since 1.7.2: the phone's search (its toolbar `search` button, the header's search bar and its
  * `text`), the Rewind month / year row (only under the Rewind chip while the phone's two creation
- * toggles are on — its `GET /library/rewind` state, feature `library.rewind`; a pick is applied and
+ * toggles are on - its `GET /library/rewind` state, feature `library.rewind`; a pick is applied and
  * persisted by the phone) and the custom cover of a playlist (its `GET /library/playlists/{id}/artwork`,
  * else the mosaic).
  *
- * Dropped (contract v1): the YouTube sync itself and its progress (the sync button is never shown —
+ * Dropped (contract v1): the YouTube sync itself and its progress (the sync button is never shown -
  * the phone gates it on its YouTube sync, spec #45), the actual reorder.
- * Pass 5 (audit 2026-10-10): dropped — the phone's pull-to-refresh (its 505: the toolbar's Refresh
+ * Pass 5 (audit 2026-10-10): dropped - the phone's pull-to-refresh (its 505: the toolbar's Refresh
  * instead, no touch on the PC), the landscape bars toggle (`landscapeBarsToggleButton`, its 955: touch
  * landscape only). "Delete playlists" opens the phone's confirmation of the shown playlists (NOT LINKED).
  *
  * Spec `spec-fill-pc-ui-gaps-home` #63: the toolbar's position lock (the phone's `HomeLibrary.kt` 448)
- * is a real local-state toggle — no command, nothing persisted; the lock is re-created on a
+ * is a real local-state toggle - no command, nothing persisted; the lock is re-created on a
  * sort-direction change (the phone's remember key), so its color always reflects the sort direction
  * (a tap while descending toasts the phone's "reorder is only possible in ascending sort"). The
  * cards' reorder handle (the phone's `HomeLibrary.kt` 797-826) is shown while the lock is off, the
- * chip's sort custom and ascending — its drag is inert (no contract route for the list order: one
+ * chip's sort custom and ascending - its drag is inert (no contract route for the list order: one
  * toast per gesture, nothing persisted).
  *
- * Spec #65: the phone's sync banner (its `HomeSyncState`, `HomeLibrary.kt` 730-759) under the chips —
+ * Spec #65: the phone's sync banner (its `HomeSyncState`, `HomeLibrary.kt` 730-759) under the chips -
  * the sync state is not in the contract, so it never shows on the PC (the component is present,
  * never displayed).
  *
  * Spec #64: the phone's floating multi-action icon (its `HomeLibrary.kt` 962-969; on by default on
- * the PC): "Recherche" runs the tab's own search (the phone's `text`, since 1.7.2) — "Réglages" is
+ * the PC): "Recherche" runs the tab's own search (the phone's `text`, since 1.7.2) - "Réglages" is
  * inert (no contract route, a long press toasts its title).
  */
 @OptIn(ExperimentalFoundationApi::class)
@@ -203,7 +203,7 @@ fun HomeLibrary(
     var rewindState by remember { mutableStateOf<RewindState?>(null) }
 
     /** The chip's list query: its own sort (the persisted [sort]), its `filter`, the current search
-     *  text and, on the Rewind chip, the phone's row filter (contract 1.7.2 — absent, the phone keeps
+     *  text and, on the Rewind chip, the phone's row filter (contract 1.7.2 - absent, the phone keeps
      *  its own setting; present, it applies and persists it). */
     fun applyChipQuery(target: PlaylistsChip, sort: ChipSort) {
         activeList.setQuery(
@@ -217,7 +217,7 @@ fun HomeLibrary(
         )
     }
 
-    /** The phone's chip change; "All" is the only `filter` a phone without `library.sort` serves — its other chips are inert there (its `/library/playlists` ignores the unknown parameter). */
+    /** The phone's chip change; "All" is the only `filter` a phone without `library.sort` serves - its other chips are inert there (its `/library/playlists` ignores the unknown parameter). */
     fun selectChip(target: PlaylistsChip) {
         if (target == chip) return
         if (!sortsOnPhone && target != PlaylistsChip.All) return
@@ -270,7 +270,7 @@ fun HomeLibrary(
     val itemSelector = rememberItemSelector()
 
     // Spec #63: the phone's position lock (its `remember(sort.sortOrder) { PositionLock(sort.sortOrder) }`):
-    // a local-state toggle — no command, nothing persisted; re-created on a sort-direction change
+    // a local-state toggle - no command, nothing persisted; re-created on a sort-direction change
 
     // (the phone's remember key), so its color always reflects the current direction (a tap while
     // descending toasts the phone's "reorder is only possible in ascending sort")
@@ -285,15 +285,15 @@ fun HomeLibrary(
         PLAYLISTS_TOOLBAR_BUTTON_IDS.forEach { id ->
             when (id) {
                 "sort" -> add(sortButton)
-                // Spec #63: the phone's lock — a local-state toggle, its color the sort direction
+                // Spec #63: the phone's lock - a local-state toggle, its color the sort direction
                 "position_lock" -> if (chipSort.playlistSort == PlaylistSort.Custom) {
                     add(positionLock)
                 }
                 "search" -> add(search)
                 // The phone's "Auto Sync" (its `HomeLibrary.kt` 547, icon `sync`): the phone shows it
-                // only while its YouTube sync is enabled — never on the PC (no YouTube sync, no
+                // only while its YouTube sync is enabled - never on the PC (no YouTube sync, no
 
-                // contract route — spec `spec-fill-pc-ui-gaps-menus` #45, renegotiated: not shown)
+                // contract route - spec `spec-fill-pc-ui-gaps-menus` #45, renegotiated: not shown)
                 "sync" -> {
                 }
                 "shuffle" -> add(InertButton(Res.drawable.shuffle, Res.string.player_action_shuffle, descriptionId = Res.string.player_action_shuffle_hint))
@@ -452,7 +452,7 @@ fun HomeLibrary(
                             }
 
                             // Spec #65: the phone's sync banner (its `HomeSyncState`): the sync state is
-                            // not in the contract, so it never shows on the PC — the component is
+                            // not in the contract, so it never shows on the PC - the component is
 
                             // present, never displayed
                             val isSyncing = false
@@ -519,7 +519,7 @@ fun HomeLibrary(
                                         onLongClick = { openMenu?.invoke() },
                                     ),
                             )
-                            // Spec #63: the phone's reorder handle (its `HomeLibrary.kt` 797-826) —
+                            // Spec #63: the phone's reorder handle (its `HomeLibrary.kt` 797-826) -
                             // its drag is inert (no contract route for the list order)
                             if (showReorderHandle) {
                                 Box(
@@ -569,7 +569,7 @@ fun HomeLibrary(
 
 /**
  * The phone's sort overlay of the Playlists grid (`HomeLibrary.kt` 872-919, since 1.7.1): the sorted
- * value over the thumbnail — the track count for [PlaylistSort.SongCount], the play count for
+ * value over the thumbnail - the track count for [PlaylistSort.SongCount], the play count for
  * [PlaylistSort.PlayCount], the listening time for [PlaylistSort.ListeningTime].
  */
 @Composable

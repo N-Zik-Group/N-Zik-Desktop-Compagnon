@@ -33,7 +33,7 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * Reference label for the header channel badge: the rendered width of this title at the badge
  * style caps the badge's width (spec `spec-updater` AD-6, port of the phone's
- * `HEADER_BADGE_REF_TITLE` in `HeaderVersionBadge.kt` L38) — no badge may be wider than the
+ * `HEADER_BADGE_REF_TITLE` in `HeaderVersionBadge.kt` L38) - no badge may be wider than the
  * "DEBUG" badge; a longer label scrolls in a finite marquee instead.
  */
 internal const val HEADER_BADGE_REF_TITLE = "DEBUG"
@@ -43,17 +43,17 @@ private const val HEADER_BADGE_V_PADDING = 1
 
 /**
  * Finite marquee for the header badge: a few full passes, then the scroll stops and the label
- * settles back at its start position — the badge must not spin forever in the action bar (port
+ * settles back at its start position - the badge must not spin forever in the action bar (port
  * of the phone's `HEADER_BADGE_MARQUEE_ITERATIONS`, the platform default: 3 iterations).
  */
 private const val HEADER_BADGE_MARQUEE_ITERATIONS = 3
 
-/** The badge style: 14sp bold (port of the phone's `headerBadgeStyle`, the "Rescue Center" burger item size — the maximum text size for header badges). */
+/** The badge style: 14sp bold (port of the phone's `headerBadgeStyle`, the "Rescue Center" burger item size - the maximum text size for header badges). */
 @Composable
 private fun headerBadgeStyle(): TextStyle = typography().xs.bold
 
 /**
- * Rendered width of [reference] at [style] — a hard width cap for the label: any wider label is
+ * Rendered width of [reference] at [style] - a hard width cap for the label: any wider label is
  * clamped to it and scrolls in a marquee. The header badge uses the "DEBUG" badge title as
  * reference (port of the phone's `clampedLabelMaxWidth`); measuring at the same style keeps the
  * cap exact for whatever font is loaded.
@@ -109,11 +109,11 @@ fun HeaderChannelBadge(
                 vertical = HEADER_BADGE_V_PADDING.dp,
             ),
     ) {
-        // Uppercase per the phone's build-type badges ("BETA" / "DEV" / "MINIFIED" — the phone's
+        // Uppercase per the phone's build-type badges ("BETA" / "DEV" / "MINIFIED" - the phone's
         // build-type strings are uppercase; the desktop's *_title strings are uppercase in
 
         // the English localization catalogs, but the localized catalogs stay mixed-case until the next
-        // Crowdin resync, so the case is applied at render — round-4 audit MINOR-1, consistent
+        // Crowdin resync, so the case is applied at render - round-4 audit MINOR-1, consistent
 
         // with the About card badge and the update flow)
         BasicText(
@@ -124,7 +124,7 @@ fun HeaderChannelBadge(
             modifier = Modifier
                 .widthIn(max = maxWidth)
                 // Finite marquee: scrolls a few full passes, then stops on the start position
-                // (BasicMarquee snaps the offset back to zero when done) — dropped when the
+                // (BasicMarquee snaps the offset back to zero when done) - dropped when the
 
                 // global "Disable scrolling text" setting is on (the phone's
                 // `disableScrollingTextKey`, its `HeaderBadgeBox` L90, L119)

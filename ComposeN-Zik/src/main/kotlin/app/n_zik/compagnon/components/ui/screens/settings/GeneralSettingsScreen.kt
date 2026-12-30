@@ -39,17 +39,17 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * The Général tab: the phone's `GeneralSettings.kt` (its 289-308 header / description / search and
  * the Languages card 310-348, with the PC's own "App language" entry) + the phone's 6 cards ported
- * in the phone's order between the Languages card and the PC-only cards (Window / App shortcuts) —
+ * in the phone's order between the Languages card and the PC-only cards (Window / App shortcuts) -
  * Playback (GS:362), Player controls (GS:659), Queue management (GS:735), App behavior (GS:879),
  * Audio effects (GS:995) and Settings reset (GS:1396) (spec `spec-fill-pc-ui-gaps-settings` §A1).
  *
  * The phone entries without a PC key are **inert** (the PC's inert-entry convention): their normal
- * appearance, the phone's default state / value shown, no effect on a click — a long click toasts
+ * appearance, the phone's default state / value shown, no effect on a click - a long click toasts
  * the phone's description string (the entries whose phone row shows a value instead of a
  * description have no toast, as the phone has none for them). The only wired entry is "Playlist
  * indicator" (the PC's `playlistIndicator`, aligned to the phone's off default at step 1). The
  * entries whose phone condition is false on the phone's defaults, or Android-only (⛔), are not
- * rendered — a KDoc at the site names the phone entry (file:line) and the reason; a section with no
+ * rendered - a KDoc at the site names the phone entry (file:line) and the reason; a section with no
  * rendered entry (Gestures & events, Picture in picture, App shortcuts) is not rendered either.
  */
 @Composable
@@ -109,7 +109,7 @@ fun GeneralSettingsScreen(preferences: Preferences, query: String, onQuery: (Str
     )
     val settingsResetCtx = settingsSearchCtx(search.inputValue, stringResource(Res.string.settings_reset))
     // The window close-behavior setting only exists where a tray exists (the frozen spec: on Wayland
-    // the card is hidden and the X quits the app — the decision lives in the window's onCloseRequest)
+    // the card is hidden and the X quits the app - the decision lives in the window's onCloseRequest)
     val traySupported = isSystemTraySupported()
     val windowCtx = settingsSearchCtx(
         search.inputValue,
@@ -173,7 +173,7 @@ fun GeneralSettingsScreen(preferences: Preferences, query: String, onQuery: (Str
                 title = stringResource(Res.string.common_playback_section_title),
                 icon = Res.drawable.play_forward,
                 content = {
-                    // "Jump previous" (GS:369, `jumpPreviousKey`, "3"): the phone's numeric input — INERT
+                    // "Jump previous" (GS:369, `jumpPreviousKey`, "3"): the phone's numeric input - INERT
                     // on the PC (no PC key): the default value shown, no dialog, a click has no effect;
 
                     // the phone's row shows a value, not a description → no long-press toast
@@ -184,7 +184,7 @@ fun GeneralSettingsScreen(preferences: Preferences, query: String, onQuery: (Str
                         onClick = {},
                     )
 
-                    // "Min listening time" (GS:395, `exoPlayerMinTimeForEventKey`, 20s) — INERT: the
+                    // "Min listening time" (GS:395, `exoPlayerMinTimeForEventKey`, 20s) - INERT: the
                     // phone's default value shown, no dialog, a click has no effect; no description →
 
                     // no toast
@@ -195,7 +195,7 @@ fun GeneralSettingsScreen(preferences: Preferences, query: String, onQuery: (Str
                         onClick = {},
                     )
 
-                    // "Exclude songs with duration limit" (GS:432, `DurationInMinutes.Disabled`) — INERT:
+                    // "Exclude songs with duration limit" (GS:432, `DurationInMinutes.Disabled`) - INERT:
                     // the default (Disabled) shown, no dialog, a click has no effect; no description →
 
                     // no toast
@@ -207,7 +207,7 @@ fun GeneralSettingsScreen(preferences: Preferences, query: String, onQuery: (Str
                     )
 
                     // The phone's Disliked exclusions (GS:476 / 503 / 530, `DislikeMode.Enabled` by
-                    // default) — INERT: the default (On) shown, no dialog, a click has no effect. The
+                    // default) - INERT: the default (On) shown, no dialog, a click has no effect. The
 
                     // phone's live `dislikeMode` display is not ported (contract read-only, spec
                     // decision); the phone's row shows a value, not a description → no toast
@@ -230,7 +230,7 @@ fun GeneralSettingsScreen(preferences: Preferences, query: String, onQuery: (Str
                         onClick = {},
                     )
 
-                    // "Pause between songs" (GS:557, `PauseBetweenSongs.0`) — INERT: the default (0s)
+                    // "Pause between songs" (GS:557, `PauseBetweenSongs.0`) - INERT: the default (0s)
                     // shown, no dialog, a click has no effect; no description → no toast
                     OtherSettingsEntry(
                         title = stringResource(Res.string.settings_playback_pause_between_songs_label),
@@ -239,7 +239,7 @@ fun GeneralSettingsScreen(preferences: Preferences, query: String, onQuery: (Str
                         onClick = {},
                     )
 
-                    // "Crossfade" (GS:599, `crossfadeEnabled`, off by default) — INERT: the default
+                    // "Crossfade" (GS:599, `crossfadeEnabled`, off by default) - INERT: the default
                     // switch state, a click has no effect, a long click toasts the phone's description
                     ToggleSettingsEntry(
                         title = stringResource(Res.string.settings_audio_crossfade_label),
@@ -254,7 +254,7 @@ fun GeneralSettingsScreen(preferences: Preferences, query: String, onQuery: (Str
                     /**
                      * NOT RENDERED (static, spec §A1): the phone's "Crossfade duration" (GS:614,
                      * `crossfadeDuration`, 3000) and "Crossfade gapless" (GS:634, `crossfadeGapless`,
-                     * off) — both only shown when `crossfadeEnabled`, false on the phone's default and
+                     * off) - both only shown when `crossfadeEnabled`, false on the phone's default and
                      * with no PC key (the condition is statically false on the PC).
                      */
                 },
@@ -270,7 +270,7 @@ fun GeneralSettingsScreen(preferences: Preferences, query: String, onQuery: (Str
                 title = stringResource(Res.string.player_controls),
                 icon = Res.drawable.player_control,
                 content = {
-                    // "Pause on volume zero" (GS:664, `isPauseOnVolumeZeroEnabled`, off by default) —
+                    // "Pause on volume zero" (GS:664, `isPauseOnVolumeZeroEnabled`, off by default) -
                     // INERT: the default switch state, a click has no effect, a long click toasts the
 
                     // phone's description
@@ -284,9 +284,9 @@ fun GeneralSettingsScreen(preferences: Preferences, query: String, onQuery: (Str
                         onLongClick = { Toaster.i(Res.string.settings_playback_pause_at_zero_volume_description) },
                     )
 
-                    /** NOT RENDERED ⛔ (spec §A1): the phone's "Pause on headphone disconnect" (GS:675, `pauseOnHeadphoneDisconnect`, on by default) — an Android BroadcastReceiver (the headphone-unplug event); there is no equivalent on the PC. */
+                    /** NOT RENDERED ⛔ (spec §A1): the phone's "Pause on headphone disconnect" (GS:675, `pauseOnHeadphoneDisconnect`, on by default) - an Android BroadcastReceiver (the headphone-unplug event); there is no equivalent on the PC. */
 
-                    // "Keep player minimized" (GS:686, `keepPlayerMinimized`, on by default) — INERT:
+                    // "Keep player minimized" (GS:686, `keepPlayerMinimized`, on by default) - INERT:
                     // the default switch state, a click has no effect, a long click toasts the
 
                     // phone's description
@@ -301,7 +301,7 @@ fun GeneralSettingsScreen(preferences: Preferences, query: String, onQuery: (Str
                     )
 
                     // "Disable closing player by swiping down" (GS:697, `disableClosingPlayerSwipingDown`,
-                    // off by default) — INERT: the default switch state, a click has no effect, a long
+                    // off by default) - INERT: the default switch state, a click has no effect, a long
 
                     // click toasts the phone's description
                     ToggleSettingsEntry(
@@ -314,7 +314,7 @@ fun GeneralSettingsScreen(preferences: Preferences, query: String, onQuery: (Str
                         onLongClick = { Toaster.i(Res.string.settings_player_prevent_collapsed_dismissal_description) },
                     )
 
-                    // "Auto load songs in queue" (GS:708, `autoLoadSongsInQueue`, on by default) —
+                    // "Auto load songs in queue" (GS:708, `autoLoadSongsInQueue`, on by default) -
                     // INERT: the default switch state, a click has no effect, a long click toasts the
 
                     // phone's description
@@ -340,7 +340,7 @@ fun GeneralSettingsScreen(preferences: Preferences, query: String, onQuery: (Str
                 title = stringResource(Res.string.settings_queue_management_title),
                 icon = Res.drawable.playlist,
                 content = {
-                    // "Max songs in queue" (GS:742, `MaxSongs.Unlimited`) — INERT: the default (Unlimited)
+                    // "Max songs in queue" (GS:742, `MaxSongs.Unlimited`) - INERT: the default (Unlimited)
                     // shown, no dialog, a click has no effect (the cap is applied on the phone's side,
 
                     // contract §9); no description → no toast
@@ -351,9 +351,9 @@ fun GeneralSettingsScreen(preferences: Preferences, query: String, onQuery: (Str
                         onClick = {},
                     )
 
-                    /** NOT RENDERED ⛔ (spec §A1): the phone's "Max songs in queue (Android Auto)" (GS:759, `maxSongsInQueueAndroidAuto`, Unlimited) — Android Auto only. */
+                    /** NOT RENDERED ⛔ (spec §A1): the phone's "Max songs in queue (Android Auto)" (GS:759, `maxSongsInQueueAndroidAuto`, Unlimited) - Android Auto only. */
 
-                    // "Discover" (GS:825, `discoverIsEnabled`, off by default) — INERT: no PC key, the
+                    // "Discover" (GS:825, `discoverIsEnabled`, off by default) - INERT: no PC key, the
                     // default switch state, a click has no effect, a long click toasts the phone's
 
                     // description (the same toast the inert Discover button of the mini-player uses)
@@ -367,7 +367,7 @@ fun GeneralSettingsScreen(preferences: Preferences, query: String, onQuery: (Str
                         onLongClick = { Toaster.i(Res.string.queue_discover_description) },
                     )
 
-                    // "Playlist indicator" (GS:834, the phone's `playlistindicator`, off by default) —
+                    // "Playlist indicator" (GS:834, the phone's `playlistindicator`, off by default) -
                     // WIRED to the PC's `playlistIndicator` (step 1 aligned the PC default to the
 
                     // phone's off): persisted, the song rows' "in a playlist" badge follows
@@ -382,7 +382,7 @@ fun GeneralSettingsScreen(preferences: Preferences, query: String, onQuery: (Str
                     )
 
                     // "Now playing indicator" (GS:846, `nowPlayingIndicator`, `MusicAnimationType.Bubbles`)
-                    // — INERT: the phone's default label (Bubbles) shown, no dialog, a click has no
+                    // - INERT: the phone's default label (Bubbles) shown, no dialog, a click has no
 
                     // effect; no description → no toast
                     OtherSettingsEntry(
@@ -407,11 +407,11 @@ fun GeneralSettingsScreen(preferences: Preferences, query: String, onQuery: (Str
                     /**
                      * NOT RENDERED ⛔ (spec §A1): the phone's "Resume playback when device connected"
                      * (GS:886, `resumePlaybackWhenDeviceConnected`, off; condition
-                     * `isAtLeastAndroid6`) — the Android "device connected" broadcast; there is no
+                     * `isAtLeastAndroid6`) - the Android "device connected" broadcast; there is no
                      * equivalent on the PC.
                      */
 
-                    // "Persistent queue" (GS:902, `persistentQueue`, off by default) — INERT: the
+                    // "Persistent queue" (GS:902, `persistentQueue`, off by default) - INERT: the
                     // default switch state, a click has no effect, a long click toasts the phone's
 
                     // description
@@ -427,16 +427,16 @@ fun GeneralSettingsScreen(preferences: Preferences, query: String, onQuery: (Str
 
                     /**
                      * NOT RENDERED (static, spec §A1): the phone's "Resume playback on start" (GS:919,
-                     * `resumePlaybackOnStart`, off) — only shown when `persistentQueue`, off on the
+                     * `resumePlaybackOnStart`, off) - only shown when `persistentQueue`, off on the
                      * phone's default and with no PC key (the condition is statically false on the PC).
                      *
                      * NOT RENDERED ⛔ (spec §A1): the phone's "Close app with back button" (GS:938,
                      * `closeWithBackButton`, on; condition `SDK_INT >= 33`) and "Close background
-                     * player" (GS:954, `closebackgroundPlayer`, off) — the Android back-button /
+                     * player" (GS:954, `closebackgroundPlayer`, off) - the Android back-button /
                      * task-swipe behaviors; there is no equivalent on the PC.
                      */
 
-                    // "Skip media on error" (GS:968, `skipMediaOnError`, off by default) — INERT: the
+                    // "Skip media on error" (GS:968, `skipMediaOnError`, off by default) - INERT: the
                     // default switch state, a click has no effect, a long click toasts the phone's
 
                     // description
@@ -462,7 +462,7 @@ fun GeneralSettingsScreen(preferences: Preferences, query: String, onQuery: (Str
                 title = stringResource(Res.string.audio_effects),
                 icon = Res.drawable.sound_effect,
                 content = {
-                    // "Skip silence" (GS:1000, `skipSilence`, off by default) — INERT: the default switch
+                    // "Skip silence" (GS:1000, `skipSilence`, off by default) - INERT: the default switch
                     // state, a click has no effect, a long click toasts the phone's description
                     ToggleSettingsEntry(
                         title = stringResource(Res.string.settings_audio_skip_silence_label),
@@ -476,12 +476,12 @@ fun GeneralSettingsScreen(preferences: Preferences, query: String, onQuery: (Str
 
                     /**
                      * NOT RENDERED (static, spec §A1): the phone's "Minimum silence length" (GS:1018,
-                     * `minimumSilenceDuration`, 2 000 000 ms slider) — only shown when `skipSilence`,
+                     * `minimumSilenceDuration`, 2 000 000 ms slider) - only shown when `skipSilence`,
                      * off on the phone's default and with no PC key (the condition is statically
                      * false on the PC).
                      */
 
-                    // "Loudness normalization" (GS:1043, `volumeNormalization`, off by default) — INERT:
+                    // "Loudness normalization" (GS:1043, `volumeNormalization`, off by default) - INERT:
                     // the default switch state, a click has no effect, a long click toasts the
 
                     // phone's description
@@ -498,11 +498,11 @@ fun GeneralSettingsScreen(preferences: Preferences, query: String, onQuery: (Str
                     /**
                      * NOT RENDERED (static, spec §A1): the phone's "Loudness base gain" (GS:1063,
                      * `loudnessBaseGain`, 5.00f) and "Loudness boost level" (GS:1103,
-                     * `volumeBoostLevel`, 0f) — only shown when `volumeNormalization`, off on the
+                     * `volumeBoostLevel`, 0f) - only shown when `volumeNormalization`, off on the
                      * phone's default and with no PC key (the condition is statically false on the PC).
                      */
 
-                    // "Bass boost" (GS:1146, `bassboostEnabled`, off by default) — INERT: the default
+                    // "Bass boost" (GS:1146, `bassboostEnabled`, off by default) - INERT: the default
                     // switch state, a click has no effect; the phone's row has no description text →
 
                     // no toast
@@ -517,11 +517,11 @@ fun GeneralSettingsScreen(preferences: Preferences, query: String, onQuery: (Str
 
                     /**
                      * NOT RENDERED (static, spec §A1): the phone's "Bass boost level" (GS:1163,
-                     * `bassboostLevel`, 0f slider) — only shown when `bassboostEnabled`, off on the
+                     * `bassboostLevel`, 0f slider) - only shown when `bassboostEnabled`, off on the
                      * phone's default and with no PC key (the condition is statically false on the PC).
                      */
 
-                    // "Audio reverb" (GS:1206, `audioReverb`, `PresetsReverb.NONE`) — INERT: the phone's
+                    // "Audio reverb" (GS:1206, `audioReverb`, `PresetsReverb.NONE`) - INERT: the phone's
                     // default label (None) shown, no dialog, a click has no effect; no description →
 
                     // no toast
@@ -534,7 +534,7 @@ fun GeneralSettingsScreen(preferences: Preferences, query: String, onQuery: (Str
 
                     /**
                      * NOT RENDERED ⛔ (spec §A1): the phone's "Audio focus" (GS:1230,
-                     * `audioFocusEnabled`, on) and "Equalizer" (GS:1242, no key) — the Android audio-
+                     * `audioFocusEnabled`, on) and "Equalizer" (GS:1242, no key) - the Android audio-
                      * focus management and the system equalizer intent; there is no equivalent on the
                      * PC (the PC only plays whatever the phone's server sends).
                      */
@@ -544,9 +544,9 @@ fun GeneralSettingsScreen(preferences: Preferences, query: String, onQuery: (Str
 
         /**
          * NOT RENDERED (no rendered entry, spec §A1): the phone's sections "Gestures & events"
-         * (GS:1263 — its only entry, the volume keys, GS:1268, ⛔ the Android volume-key broadcast),
-         * "Picture in picture" (GS:1295 — GS:1300 / 1317 / 1347, ⛔ the Android PiP API) and "App
-         * shortcuts" (GS:1374 — GS:1379, ⛔ the launcher's app shortcuts). A section with no rendered
+         * (GS:1263 - its only entry, the volume keys, GS:1268, ⛔ the Android volume-key broadcast),
+         * "Picture in picture" (GS:1295 - GS:1300 / 1317 / 1347, ⛔ the Android PiP API) and "App
+         * shortcuts" (GS:1374 - GS:1379, ⛔ the launcher's app shortcuts). A section with no rendered
          * entry is not rendered; the PC keeps its own "App shortcuts" (tray) card below.
          */
 
@@ -559,7 +559,7 @@ fun GeneralSettingsScreen(preferences: Preferences, query: String, onQuery: (Str
                 title = stringResource(Res.string.settings_reset),
                 icon = Res.drawable.refresh,
                 content = {
-                    // "Settings reset" (GS:1403) — INERT: the phone resets ITS settings here (its
+                    // "Settings reset" (GS:1403) - INERT: the phone resets ITS settings here (its
                     // `DefaultGeneralSettings`); on the PC a click has no effect, a long click toasts
 
                     // the phone's description
@@ -598,7 +598,7 @@ fun GeneralSettingsScreen(preferences: Preferences, query: String, onQuery: (Str
             }
         }
 
-        // The app shortcuts (the phone's General « App shortcuts » card): the tray menu's shortcuts —
+        // The app shortcuts (the phone's General « App shortcuts » card): the tray menu's shortcuts -
         // hidden where no tray exists
         val shortcutsCtx = settingsSearchCtx(search.inputValue, stringResource(Res.string.settings_launcher_shortcuts_title))
         if (traySupported) {

@@ -53,7 +53,7 @@ import org.jetbrains.compose.resources.stringResource
  * Port of the list of `HomeSongs` (phone's `app/n_zik/android/components/ui/screens/home/HomeSongs.kt`
  * 528-689): a `LazyColumn` of `SongItem` under the header, "No items" when empty.
  *
- * A click plays the list from that track — since contract 1.10.0 (`queue.fullList`) the phone's WHOLE
+ * A click plays the list from that track - since contract 1.10.0 (`queue.fullList`) the phone's WHOLE
  * list through its own click (`stopRadio` + `forcePlayAtIndex`), before the loaded pages (`queue/play`); a long
  * press (right click) opens `SongItemMenu`. Pages are read while scrolling (contract §1), with the
  * Compagnon's loading / error + "Retry" row at the end.
@@ -71,12 +71,12 @@ import org.jetbrains.compose.resources.stringResource
  *
  * Spec `spec-fill-pc-ui-gaps-home` #60 / #62: the phone's swipe actions of the rows (its
  * `SwipeablePlaylistItem`, the phone's `playlistSwipeLeftActionKey` / `playlistSwipeRightActionKey`,
- * the phone's `isSwipeToActionEnabled` toggle) — a swipe to the right plays the track next, one to
+ * the phone's `isSwipeToActionEnabled` toggle) - a swipe to the right plays the track next, one to
  * the left rotates its like (the phone's "disliked" mode deciding the rotation); the download
  * swipe is a no-op (no download on the PC).
  *
  * Spec #63: the phone's reorder handle of an unlocked, custom-sorted, ascending list off the Top
- * chip (its `HomeSongs.kt` 660-681) with its 24 dp row spacer — its drag is inert on the PC (no
+ * chip (its `HomeSongs.kt` 660-681) with its 24 dp row spacer - its drag is inert on the PC (no
  * contract route for the list order): one toast per gesture (the phone's
  * `info_lock_unlock_reorder_songs`), nothing is persisted.
  *
@@ -213,7 +213,7 @@ fun HomeSongs(
                         )
                     }
                     // The phone's reorder handle (its `HomeSongs.kt` 660-681): its drag is inert on
-                    // the PC (no contract route for the list order) — one toast per gesture
+                    // the PC (no contract route for the list order) - one toast per gesture
                     if (showReorderHandle) {
                         Icon(
                             painter = painterResource(Res.drawable.reorder),

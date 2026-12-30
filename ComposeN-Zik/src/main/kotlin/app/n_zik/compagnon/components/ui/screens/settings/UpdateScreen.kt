@@ -96,22 +96,22 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * The update page (spec `spec-settings-navigation` NAV-4 + `spec-updater` AD-9 revised — a 1:1
- * port of the phone's `updater/ui/UpdateScreen.kt`, adapted to the desktop conventions — the
+ * The update page (spec `spec-settings-navigation` NAV-4 + `spec-updater` AD-9 revised - a 1:1
+ * port of the phone's `updater/ui/UpdateScreen.kt`, adapted to the desktop conventions - the
  * navigation sub-page of the settings page (the settings page's state is kept underneath, back
  * lands on its About tab), no header of its own as the phone's Scaffold (the window header's back
  * arrow closes the page, [onClose]), the themed [DropdownMenu] /
  * [ValueSelectorDialog], the per-channel [AppVersion.channel] instead of the phone's runtime
  * beta toggle, the shared [ChangelogCard] / [InstallStep]):
  *
- *  * the top card — update available / up to date / no release yet, the ⋮ menu (the
+ *  * the top card - update available / up to date / no release yet, the ⋮ menu (the
  *    three-state check choice, the changelog translation language, the re-download, the cache
  *    clear);
- *  * the "What's new" card — the changelog (release / current, cached) with the phone's
+ *  * the "What's new" card - the changelog (release / current, cached) with the phone's
  *    section cards and the translate toggle (the sanctioned `translator` dependency through
  *    [ChangelogTranslator]);
- *  * the bottom action — the phone's bottomBar: the download progression (the wavy progress,
- *    the indeterminate byte counter + the wavy track — the phone keeps its bar visible in that
+ *  * the bottom action - the phone's bottomBar: the download progression (the wavy progress,
+ *    the indeterminate byte counter + the wavy track - the phone keeps its bar visible in that
  *    situation too, parked at 0 %) and the per-mode install gesture ([InstallStep], the
  *    Windows interactive install), the check-for-update action and the GitHub release link.
  *
@@ -122,8 +122,8 @@ import org.jetbrains.compose.resources.stringResource
  * the new version's release when an update exists (a channel-suffixed version keeps its own tag).
  *
  * The language choice + the translation toggle are persisted in `settings.json` (the phone's
- * `rememberPreference` keys — the loop-2 closure replaced the v1 in-memory `remember`): the
- * toggle's default is the phone's — active when the app language is not English.
+ * `rememberPreference` keys - the loop-2 closure replaced the v1 in-memory `remember`): the
+ * toggle's default is the phone's - active when the app language is not English.
  */
 @Composable
 fun UpdateScreen(
@@ -134,7 +134,7 @@ fun UpdateScreen(
     val downloadState by UpdateDownloadManager.downloadState.collectAsState()
 
     // The translation language + the toggle: persisted in `settings.json` (the phone's
-    // `rememberPreference` port, spec AD-9 — the loop-2 closure replaced the v1 in-memory
+    // `rememberPreference` port, spec AD-9 - the loop-2 closure replaced the v1 in-memory
 
     // `remember`); an unknown persisted code reads as `System`, and the toggle's never-set
     // default is the phone's: active when the app language is not English
@@ -152,10 +152,10 @@ fun UpdateScreen(
         else UpdateLanguage.fromLocale(appLocale)
     }
 
-    // The install gesture of this instance (detected once — the mode does not change at runtime)
+    // The install gesture of this instance (detected once - the mode does not change at runtime)
     val installMode = remember { currentInstallMode() }
-    // The package-manager probe (memoized — the blocking `--version` scan runs once per
-    // process) — off the composition thread, `null` until it resolves (the shared [InstallStep]
+    // The package-manager probe (memoized - the blocking `--version` scan runs once per
+    // process) - off the composition thread, `null` until it resolves (the shared [InstallStep]
 
     // waits on it)
     var packageManager by remember { mutableStateOf<PackageManager?>(null) }
@@ -166,7 +166,7 @@ fun UpdateScreen(
     }
 
     val currentVersion = AppVersion.versionName
-    // The display version of the pending update (the phone's `Updater.getDisplayVersion()` —
+    // The display version of the pending update (the phone's `Updater.getDisplayVersion()` -
     // keeps the tag's "v" and appends the channel suffix when the tag lacks it)
     val newVersion = Updater.getDisplayVersion()
     val hasUpdate = Updater.githubRelease != null &&
@@ -175,12 +175,12 @@ fun UpdateScreen(
     val currentSuffix = Updater.extractVersionSuffix(currentVersion)
     val fileSize = Updater.build?.let { formatShortFileSize(it.size.toLong()) }.orEmpty()
     // downloadingVersion carries the display version's "v" tag prefix (what startDownload was
-    // passed); currentVersion does not — strip it, or the comparison never matches
+    // passed); currentVersion does not - strip it, or the comparison never matches
     val isReinstalling = downloadState !is UpdateDownloadManager.DownloadState.Idle &&
         UpdateDownloadManager.downloadingVersion?.removePrefix(UpdaterConstants.PREFIX_VERSION) == currentVersion
 
     // The current changelog (the phone's trigger, L762-770): the cached changelog first, then
-    // the current one over the network — only when NOT showing the new update, and re-run when
+    // the current one over the network - only when NOT showing the new update, and re-run when
 
     // the reinstall/update flags change (the "What's new" card stays alive even with no update)
     LaunchedEffect(isReinstalling, hasUpdate) {
@@ -190,7 +190,7 @@ fun UpdateScreen(
         }
     }
 
-    // Cleanup state on exit — but NOT if the download is active or completed (the phone's
+    // Cleanup state on exit - but NOT if the download is active or completed (the phone's
     // DisposableEffect)
     DisposableEffect(Unit) {
         onDispose {
@@ -202,7 +202,7 @@ fun UpdateScreen(
     }
 
     // The page structure (the phone's `updater/ui/UpdateScreen.kt` Scaffold: the fixed header, the
-    // scrollable content, the bottom action fixed under it — the phone's bottomBar)
+    // scrollable content, the bottom action fixed under it - the phone's bottomBar)
     Column(
         modifier = Modifier
             .background(colorPalette().background0)
@@ -305,7 +305,7 @@ fun UpdateScreen(
                                     ) {
                                         showMenu = false
                                         // The package-manager probe (when still pending) is a blocking
-                                        // `--version` scan — the re-download runs off the composition
+                                        // `--version` scan - the re-download runs off the composition
 
                                         // thread
                                         NzikDispatchers.fireAndForget(NzikDispatchers.DATA).launch {
@@ -487,11 +487,11 @@ fun UpdateScreen(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Changelog Section — the release's changelog when an update is out, else the
-            // current version's (cached, then fetched — the phone's logic)
+            // Changelog Section - the release's changelog when an update is out, else the
+            // current version's (cached, then fetched - the phone's logic)
 
             // The phone's fallback chain (L775-782): the release's changelog, then its raw body,
-            // then the current version's — the card never goes blank when the release changelog
+            // then the current version's - the card never goes blank when the release changelog
 
             // was not fetched. (The phone's last-resort bundled `R.raw.release_notes` has no
             // desktop counterpart: no raw release-notes resource exists in this repo.)
@@ -666,7 +666,7 @@ fun UpdateScreen(
                                     }
                                     Spacer(modifier = Modifier.height(12.dp))
                                     // The phone's LinearWavyProgressIndicator (the same
-                                    // material3 wavy widget — spec AD-9, the ported component)
+                                    // material3 wavy widget - spec AD-9, the ported component)
                                     LinearWavyProgressIndicator(
                                         progress = { state.progress },
                                         modifier = Modifier.fillMaxWidth().height(8.dp).clip(uiRoundnessShape()),
@@ -698,7 +698,7 @@ fun UpdateScreen(
                                 }
 
                                 is UpdateDownloadManager.DownloadState.DownloadingIndeterminate -> {
-                                    // No Content-Length — the byte counter (loop 2)
+                                    // No Content-Length - the byte counter (loop 2)
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -718,9 +718,9 @@ fun UpdateScreen(
                                     }
                                     Spacer(modifier = Modifier.height(12.dp))
                                     // The phone keeps its wavy bar visible in this same situation
-                                    // (its state parks at 0 % — no Content-Length, the bar stays
+                                    // (its state parks at 0 % - no Content-Length, the bar stays
 
-                                    // on screen) — parity: the wavy track stays visible while the
+                                    // on screen) - parity: the wavy track stays visible while the
                                     // byte counter above it carries the progress the phone cannot
                                     LinearWavyProgressIndicator(
                                         progress = { 0f },
@@ -780,7 +780,7 @@ fun UpdateScreen(
                                     // same fix)
                                     val windowsHelperError =
                                         stringResource(Res.string.error_windows_install_helper)
-                                    // The exact command of this mode (`null` = the manual modes —
+                                    // The exact command of this mode (`null` = the manual modes -
                                     // the accent button keeps the "Open folder" fallback instead
 
                                     // of a misleading "Install")
@@ -809,7 +809,7 @@ fun UpdateScreen(
                                                         }
                                                     }
                                                     // The command-managed modes (flatpak / apt /
-                                                    // dnf / pacman): copy the exact command — the
+                                                    // dnf / pacman): copy the exact command - the
 
                                                     // user runs it in their terminal (never
                                                     // auto-run, privilege)
@@ -873,7 +873,7 @@ fun UpdateScreen(
                         if (hasUpdate) {
                             if (Updater.build == null) {
                                 // An update release exists but carries no downloadable build for
-                                // this installation (the release lacks this channel's asset) —
+                                // this installation (the release lacks this channel's asset) -
 
                                 // the card must not be a silent button: it shows the hint and
                                 // re-checks on click
@@ -923,7 +923,7 @@ fun UpdateScreen(
                                             val build = Updater.build
                                             if (build == null) {
                                                 // The asset disappeared in the meantime (a recheck replaced the
-                                                // release) — re-check instead of doing nothing
+                                                // release) - re-check instead of doing nothing
                                                 Toaster.i(Res.string.updates_checking_status)
                                                 Updater.checkForUpdate(isForced = true, showDialog = false)
                                             } else {
@@ -973,7 +973,7 @@ fun UpdateScreen(
                                     .clickable {
                                         Toaster.i(Res.string.updates_checking_status)
                                         // The phone's call (L402): the forced check WITHOUT
-                                        // the startup dialog — the page re-renders its
+                                        // the startup dialog - the page re-renders its
 
                                         // "Update available" state instead of a dialog over it
                                         Updater.checkForUpdate(isForced = true, showDialog = false)
@@ -1052,7 +1052,7 @@ fun UpdateScreen(
 }
 
 /**
- * The GitHub release URL of the shown version (the phone's tag logic, ported — with one fix:
+ * The GitHub release URL of the shown version (the phone's tag logic, ported - with one fix:
  * a channel-suffixed version links to its OWN release tag, the phone's `substringBefore('-')`
  * dropped the dev suffix and pointed at the stable tag).
  */
@@ -1065,10 +1065,10 @@ internal fun githubReleaseUrl(suffix: String, version: String): String {
 /**
  * The window back / Escape during an active download (the loop-2 closure, the phone's `BackHandler`
  * port, L142-148): the window's single [BackDispatcher] handler owns the back gesture, so the
- * decision + the cancel live here — when the update page is open AND a download is starting or
- * running, back toasts + cancels the download (the [UpdateDownloadManager.cancelDownload] — the
+ * decision + the cancel live here - when the update page is open AND a download is starting or
+ * running, back toasts + cancels the download (the [UpdateDownloadManager.cancelDownload] - the
  * same as the page's own cancel action) and the page then closes as usual (the activity's back
- * handler runs this, then pops the page stack — `NavPageState.back`). Same behavior as the
+ * handler runs this, then pops the page stack - `NavPageState.back`). Same behavior as the
  * phone: toast + cancel + leave.
  */
 internal fun cancelDownloadOnBack() {
@@ -1082,19 +1082,19 @@ internal fun cancelDownloadOnBack() {
     }
 }
 
-/** The release JSON format (GitHub serves extra fields — shared by the re-download's release read). */
+/** The release JSON format (GitHub serves extra fields - shared by the re-download's release read). */
 private val releaseJson = Json { ignoreUnknownKeys = true }
 
 /**
  * The update page's "Download again last update" gesture (the ⋮ menu's download item): re-fetches
- * the artifact of the RUNNING version — its own release tag's asset for the detected install
+ * the artifact of the RUNNING version - its own release tag's asset for the detected install
  * mode (the package-manager probe, when still pending, is the blocking `--version` scan, so the
  * call site runs this off the composition thread). The download itself rides the shared
  * [UpdateDownloadManager] state (the page's bottom action shows its progression).
  *
  * [isReleasePackage] adopts the release marker (spec `spec-arch-binary-package-release`,
  * loop 2 G14): a pacman install carries the Arch package asset only when it is a release-pkg
- * install — without the marker this gesture is a no-op, like every other check on an AUR
+ * install - without the marker this gesture is a no-op, like every other check on an AUR
  * install. The [client] and [changelogFetcher] are the test seams (the production defaults
  * are [updaterHttpClient] and the fire-and-forget [Updater.fetchCurrentChangelog]).
  */
@@ -1105,11 +1105,11 @@ internal suspend fun redownloadCurrentVersion(
     client: HttpClient = updaterHttpClient(),
     changelogFetcher: () -> Unit = { Updater.fetchCurrentChangelog() },
 ) {
-    // The re-download re-fetches the RUNNING version's artifact — its changelog too, so the
+    // The re-download re-fetches the RUNNING version's artifact - its changelog too, so the
     // "What's new" card shows the fresh (not cached) text of this version (spec AD-9; the
 
     // page entry already does this, but a re-download implies the cached artifact was stale).
-    // The seam (review loop 3 — L3-BH10): the tests pass a no-op so the unit test does no
+    // The seam (review loop 3 - L3-BH10): the tests pass a no-op so the unit test does no
 
     // live network call
     changelogFetcher()

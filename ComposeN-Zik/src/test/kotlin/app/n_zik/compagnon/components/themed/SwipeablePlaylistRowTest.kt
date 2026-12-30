@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 /**
- * The Songs rows' mapping of the swipe direction to its action ([playlistSwipeAction]) — with the
+ * The Songs rows' mapping of the swipe direction to its action ([playlistSwipeAction]) - with the
  * phone's default settings (left = Favourite, right = PlayNext): a swipe to the left rotates the
  * track's like, one to the right plays it next, and at rest nothing happens. The direction always
  * picks the *configured* action for that side (the phone's `playlistSwipeLeftAction` /

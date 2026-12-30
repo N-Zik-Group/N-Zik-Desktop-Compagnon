@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test
 
 /**
  * The phone-cache cap label rule (spec `spec-remove-ui-sync`): the wire's `maxText` is no longer
- * consumed, the label is computed from the phone's `maxBytes` — the `Disabled` cap (1 MB decimal,
+ * consumed, the label is computed from the phone's `maxBytes` - the `Disabled` cap (1 MB decimal,
  * the phone's `ExoPlayerDiskCacheMaxSize.Disabled`) reads "Turn off" ([Res.string.common_action_turn_off]), every
  * other cap is formatted (`null` label id), and `null` (the phone's `Unlimited`) hides the bar.
  */

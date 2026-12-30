@@ -479,7 +479,7 @@ class LibraryListsTest {
         advanceUntilIdle()
         assertEquals(listOf("a-1", "a-2", "a-3", "a-4", "a-5"), lists.albums.state.value.items.map { it.id })
 
-        // Library list: the row only flips its flag — even a bookmark, which clears the phone's dislike
+        // Library list: the row only flips its flag - even a bookmark, which clears the phone's dislike
         lists.patchAlbumBookmark("a-2", true)
         assertTrue(lists.albums.state.value.items.first { it.id == "a-2" }.isBookmarked)
         assertEquals(5, lists.albums.state.value.items.size)
@@ -511,7 +511,7 @@ class LibraryListsTest {
         advanceUntilIdle()
         assertEquals(listOf("ar-1", "ar-2", "ar-3", "ar-4", "ar-5"), lists.artists.state.value.items.map { it.id })
 
-        // Library list: the row only flips its flags — the phone keeps its disliked artists, shown in red
+        // Library list: the row only flips its flags - the phone keeps its disliked artists, shown in red
         lists.patchArtistFollow("ar-2", ArtistFollow.Followed)
         val followed = lists.artists.state.value.items.first { it.id == "ar-2" }
         assertTrue(followed.isBookmarked)

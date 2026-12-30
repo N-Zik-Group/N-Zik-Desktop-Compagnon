@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test
 
 /**
  * The Albums cards' bookmark swipe write ([albumSwipeDecision]): the three like states
- * (neutral / bookmarked / disliked) crossed with the three "disliked" modes — `null` (the
+ * (neutral / bookmarked / disliked) crossed with the three "disliked" modes - `null` (the
  * pre-1.7.2 display: the binary toggle through the phone's `bookmark` endpoint), a mode covering
  * the albums (the tri-state rotation through the `like` endpoint) and a mode off for the albums
  * (the binary toggle through the `like` endpoint).

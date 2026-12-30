@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test
 
 /**
  * Spec `spec-settings-navigation` NAV-1 / NAV-3 + `spec-fill-pc-ui-gaps-settings`: the 7 sub-tabs of
- * the settings page — the phone's label + icon of each, in the phone's order, About last (the 7th
+ * the settings page - the phone's label + icon of each, in the phone's order, About last (the 7th
  * tab). The 2 new phone tabs (User Interface / Player appearance) are inserted after Général.
  */
 class SettingsTabsTest {

@@ -63,7 +63,7 @@ fun PairedScreen(state: PairingState.Paired, onRetry: () -> Unit, onForget: () -
                         // The phone's LT connecting state (its `ListenTogetherScreen.kt` 579-583,
                         // `InlineLoader` 1135-1140: the same 100 dp `LoadingIndicator`, centred in
 
-                        // full width) — renegotiated 2026-10-11, the PC's page loads show the big
+                        // full width) - renegotiated 2026-10-11, the PC's page loads show the big
                         // loader, not a small circular
                         modifier = Modifier.fillMaxWidth(),
                     ) {
@@ -135,7 +135,7 @@ private fun ForgetEntry(onForget: () -> Unit) {
 }
 
 /**
- * Paired but `meta` unreachable (contract §4.7): Retry, or edit the IP only — token and port kept
+ * Paired but `meta` unreachable (contract §4.7): Retry, or edit the IP only - token and port kept
  * and prefilled. Never a loss of pairing.
  */
 @Composable
@@ -242,10 +242,10 @@ fun ConnectionBanner(connection: ConnectionState, onReconnect: () -> Unit) {
 }
 
 /**
- * The "Serveur PC" page (spec `spec-settings-navigation` NAV-2 — the "Paired" content of story 10, now
+ * The "Serveur PC" page (spec `spec-settings-navigation` NAV-2 - the "Paired" content of story 10, now
  * its own navigation page of the main window, reached from the header's "PC server" button): the phone's
  * name, the connection indicator, "Forget this phone" (confirmed). Like the phone's destinations it
- * replaces the home content (the window header's back arrow closes it — the v1 bottom close button is
+ * replaces the home content (the window header's back arrow closes it - the v1 bottom close button is
  * gone with the overlay).
  */
 @Composable

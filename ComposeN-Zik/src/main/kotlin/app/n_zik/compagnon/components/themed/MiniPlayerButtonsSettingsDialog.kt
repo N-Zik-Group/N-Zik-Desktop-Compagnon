@@ -46,7 +46,7 @@ import org.jetbrains.compose.resources.stringResource
 const val MPB_MAX_CHECKED = 4
 
 /**
- * The working state of the 2 FUNCTIONAL rows of the ported MiniPlayer buttons dialog — Discover
+ * The working state of the 2 FUNCTIONAL rows of the ported MiniPlayer buttons dialog - Discover
  * (the PC key `showMiniPlayerDiscover`) and Visualizer (the PC key `showMiniPlayerVisualizer`). The
  * 15 other rows are inert (no PC key), so they are frozen at the phone defaults and out of state
  * (spec `spec-fill-pc-ui-gaps-settings` §D).
@@ -55,7 +55,7 @@ data class MpbWiredState(
     val discover: Boolean,
     val visualizer: Boolean,
 ) {
-    /** How many functional rows are checked — the input of the max-checked gate [mpbRowCanToggle]. */
+    /** How many functional rows are checked - the input of the max-checked gate [mpbRowCanToggle]. */
     val functionalCheckedCount: Int
         get() = listOf(discover, visualizer).count { it }
 }
@@ -63,9 +63,9 @@ data class MpbWiredState(
 /**
  * The phone's MPB max-checked gate (its `MiniPlayerButtonsSettingsDialog.kt` 159 + its
  * `ToggleListDialog.kt` 110): an unchecked row is not togglable once the checked count reaches
- * [maxChecked]. On the PC the count covers the functional rows only — the 15 inert rows never
- * bind, so they are excluded from the count (the 4 inert rows checked on the phone's defaults —
- * skip_back / play_pause / skip_forward / audio_output — would otherwise permanently block the 2
+ * [maxChecked]. On the PC the count covers the functional rows only - the 15 inert rows never
+ * bind, so they are excluded from the count (the 4 inert rows checked on the phone's defaults -
+ * skip_back / play_pause / skip_forward / audio_output - would otherwise permanently block the 2
  * functional rows, breaking the acceptance criterion that Discover must be checkable).
  */
 fun mpbRowCanToggle(isChecked: Boolean, functionalCheckedCount: Int, maxChecked: Int = MPB_MAX_CHECKED): Boolean =
@@ -73,8 +73,8 @@ fun mpbRowCanToggle(isChecked: Boolean, functionalCheckedCount: Int, maxChecked:
 
 /**
  * The phone's in-dialog Reset (its `MiniPlayerButtonsSettingsDialog.kt` 207-213): the working
- * state only — the 2 functional rows back to off, nothing persisted (the phone's order has no PC
- * key either — there is no drag-reorder to reset).
+ * state only - the 2 functional rows back to off, nothing persisted (the phone's order has no PC
+ * key either - there is no drag-reorder to reset).
  */
 fun mpbResetState(): MpbWiredState = MpbWiredState(discover = false, visualizer = false)
 
@@ -116,7 +116,7 @@ private val MPB_ROWS: List<MpbRow> = listOf(
  * row is togglable, `textDisabled` otherwise), the label (xs semi-bold, marquee as on the phone,
  * `textDisabled` while the row is not togglable), the 20 dp check (the phone's
  * `checked_filled` / `unchecked_outline`, accent while checked and togglable). The phone's
- * drag-reorder handle is NOT ported (there is no PC order key — the 15 inert rows have no effect
+ * drag-reorder handle is NOT ported (there is no PC order key - the 15 inert rows have no effect
  * on the PC's rendering).
  */
 @OptIn(ExperimentalFoundationApi::class)
@@ -171,25 +171,25 @@ private fun MpbDialogRow(
  * Port of the phone's `MiniPlayerButtonsSettingsDialog` (its
  * `app/n_zik/android/components/dialog/settings/MiniPlayerButtonsSettingsDialog.kt`, spec
  * `spec-fill-pc-ui-gaps-settings` §D): the "MiniPlayer buttons" dialog opened from the
- * Player-appearance tab's "Timeline & Controls" card (AS:1724) — the title
+ * Player-appearance tab's "Timeline & Controls" card (AS:1724) - the title
  * `miniplayer_buttons_config` + its description, the 17 rows in the phone's default order
  * (MPB:45-67) with the phone's icons / labels, and its Reset / Cancel / Confirm row (the phone's
- * `ToggleListDialog` roles on the shared [ButtonRow] — Reset secondary, Cancel the red `danger`,
+ * `ToggleListDialog` roles on the shared [ButtonRow] - Reset secondary, Cancel the red `danger`,
  * Confirm the accent `primary`; the confirm label uses the PC's `confirm` string, as every
  * other PC dialog), on the shared [DialogFrame] (spec `spec-dialog-framework-port`).
  *
- * **Wired** (2 rows): Discover + Visualizer — the PC keys `showMiniPlayerDiscover` /
+ * **Wired** (2 rows): Discover + Visualizer - the PC keys `showMiniPlayerDiscover` /
  * `showMiniPlayerVisualizer` (both off by default). **Inert** (15 rows): the switch shows the
- * phone's default, a click has no effect — and there is **no toast** (the phone's rows have no
+ * phone's default, a click has no effect - and there is **no toast** (the phone's rows have no
  * description, so the PC's inert-entry convention toasts nothing).
  *
- * Ported verbatim: the max-4 constraint (the phone's MPB:159, counting the functional rows only —
- * see [mpbRowCanToggle]). **Reset** = the phone's MPB:207-213 semantics — the 2 functional rows
+ * Ported verbatim: the max-4 constraint (the phone's MPB:159, counting the functional rows only -
+ * see [mpbRowCanToggle]). **Reset** = the phone's MPB:207-213 semantics - the 2 functional rows
  * back to off in the working state only, nothing persisted. **Confirm** = the phone's
- * MPB:217-225 — persists the 2 keys, toasts `toast_preference_saved`, closes.
+ * MPB:217-225 - persists the 2 keys, toasts `toast_preference_saved`, closes.
  *
  * NOT ported (KDoc per spec §D): the phone's drag-reordering (there is no PC order key) and the
- * phone's side effect "checking the visualizer turns on the visualizer" (MPB:147-149 — there is no
+ * phone's side effect "checking the visualizer turns on the visualizer" (MPB:147-149 - there is no
  * PC `visualizerEnabled` key).
  */
 @Composable
@@ -198,7 +198,7 @@ fun MiniPlayerButtonsSettingsDialog(
     onDismiss: () -> Unit,
 ) {
     val settings by preferences.settings.collectAsState()
-    // The working state — the 2 functional rows only (the phone's MPB:163-165, ported); opened from
+    // The working state - the 2 functional rows only (the phone's MPB:163-165, ported); opened from
     // the current PC values
     var working by remember {
         mutableStateOf(MpbWiredState(settings.showMiniPlayerDiscover, settings.showMiniPlayerVisualizer))
@@ -220,7 +220,7 @@ fun MiniPlayerButtonsSettingsDialog(
         Spacer(modifier = Modifier.height(16.dp))
 
         // The 17 rows, in the phone's default order (MPB:45-67): bounded by BOTH the old 480 dp
-        // cap and the frame's remaining space (`weight(1f, fill = false)` — the frame body is not
+        // cap and the frame's remaining space (`weight(1f, fill = false)` - the frame body is not
 
         // scrollable, so the list scrolls here and the button row below always stays visible)
         Column(
@@ -238,8 +238,8 @@ fun MiniPlayerButtonsSettingsDialog(
                 // The 15 inert rows are frozen at the phone defaults (never togglable);
                 // the 2 functional rows follow the max-checked gate (functional count
 
-                // only — see [mpbRowCanToggle]). The `when (row.id)` / else mapping below
-                // targets exactly those 2 functional rows (discover / visualizer) —
+                // only - see [mpbRowCanToggle]). The `when (row.id)` / else mapping below
+                // targets exactly those 2 functional rows (discover / visualizer) -
 
                 // extend it if a third functional row is ever added
                 val enabled = row.functional && mpbRowCanToggle(isChecked, working.functionalCheckedCount)
@@ -266,7 +266,7 @@ fun MiniPlayerButtonsSettingsDialog(
         // dialog)
         ButtonRow(
             buttons = listOf(
-                // Reset: the working state only (the phone's MPB:207-213 — no persist, no
+                // Reset: the working state only (the phone's MPB:207-213 - no persist, no
                 // toast)
                 DialogButton(
                     text = stringResource(Res.string.common_action_reset),

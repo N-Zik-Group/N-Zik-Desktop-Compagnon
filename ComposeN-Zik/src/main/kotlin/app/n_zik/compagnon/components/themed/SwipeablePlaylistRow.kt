@@ -75,7 +75,7 @@ internal fun playlistSwipeCallback(
  * `app/it/fast4x/rimusic/ui/components/SwipeableContent.kt` 82-155, 272-380; spec
  * `spec-fill-pc-ui-gaps-home` #60): a Songs row behind a `SwipeToDismissBox` with the phone's
  * 25 % positional threshold, always snap-back (the phone's `confirmValueChange = false`), the
- * action icon of the chosen [PlaylistSwipeAction] revealed on the row's background while dragging —
+ * action icon of the chosen [PlaylistSwipeAction] revealed on the row's background while dragging -
  * `download_progress` drawn as the phone's 20 dp wavy ring with its 2 dp strokes, the other icons in
  * the accent. The phone's doubled touch slop (its `LocalViewConfiguration` override, so the list's
  * vertical scroll wins a slow diagonal drag) is kept; its haptics are not (no haptic device).
@@ -84,8 +84,8 @@ internal fun playlistSwipeCallback(
  * gotcha"). The action runs once per gesture through the ported [SwipeActionLatch] (issue #818 on
  * the phone: `SwipeToDismissBox` re-invokes `confirmValueChange` on every drag delta once the
  * positional threshold is crossed and the box never settles because the callback answers false, so
- * the action would otherwise repeat — `Enqueue` would duplicate the track, `Favourite` cycle the
- * like, `PlayNext` re-issue the `move`). Dropped: the download action (no download on the PC — the
+ * the action would otherwise repeat - `Enqueue` would duplicate the track, `Favourite` cycle the
+ * like, `PlayNext` re-issue the `move`). Dropped: the download action (no download on the PC - the
  * [PlaylistSwipeAction.Download] swipe is a no-op), the like-state / download-state database
  * queries (the PC's [Track] already carries the wire's tri-state like and download state, mapped by
  * [PlaylistSwipeAction.getStateIcon]).

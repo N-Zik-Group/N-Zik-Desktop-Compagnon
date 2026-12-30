@@ -40,10 +40,10 @@ import app.n_zik.compagnon.utils.Toaster
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * The PC's User-Interface tab visibility inputs — everything a live condition evaluates, so
+ * The PC's User-Interface tab visibility inputs - everything a live condition evaluates, so
  * [uiVisibleEntries] stays pure and testable (spec `spec-fill-pc-ui-gaps-settings` §B).
  *
- * @param isSwipeToActionEnabled the PC key `isSwipeToActionEnabled` — live
+ * @param isSwipeToActionEnabled the PC key `isSwipeToActionEnabled` - live
  */
 data class UiVisibilityInput(
     val isSwipeToActionEnabled: Boolean,
@@ -52,7 +52,7 @@ data class UiVisibilityInput(
 /**
  * The visibility of the User-Interface tab's conditional entries: the 6 swipe-action sub-entries
  * (the phone's `UiSettings.kt` 1435-1556), shown only while "Swipe for action" is on (spec
- * `spec-fill-pc-ui-gaps-settings` §B — the condition is dynamic, never static).
+ * `spec-fill-pc-ui-gaps-settings` §B - the condition is dynamic, never static).
  */
 data class UiVisibility(
     val swipeSubEntries: Boolean,
@@ -71,35 +71,35 @@ fun uiVisibleEntries(input: UiVisibilityInput): UiVisibility = UiVisibility(
  * The User Interface tab (the phone's `UiSettings.kt` 680-1795 header / description / search, spec
  * `spec-fill-pc-ui-gaps-settings` §B): the tab-style header (the phone's `user_interface` label +
  * `ui_settings_description` + the tab's own `ui` icon), the description, the search, then the phone's
- * 8 section cards in the phone's order — **Theme** (UIS:748), **User interface** (UIS:1112), **Font
+ * 8 section cards in the phone's order - **Theme** (UIS:748), **User interface** (UIS:1112), **Font
  * type** (UIS:1357), **Swipe for action** (UIS:1422), **Home page** (UIS:1576), **Sort Menu**
- * (UIS:1636), **Toolbar** (UIS:1703) and **Reset** (UIS:1758) — each with the phone's animation
+ * (UIS:1636), **Toolbar** (UIS:1703) and **Reset** (UIS:1758) - each with the phone's animation
  * duration.
  *
  * The phone entries without a PC key are **inert** (the PC's inert-entry convention): their normal
- * appearance, the phone's default value / state shown, no effect on a click — a long click toasts the
+ * appearance, the phone's default value / state shown, no effect on a click - a long click toasts the
  * phone's description string (the entries whose phone row shows a value instead of a description have
  * no toast, as the phone has none for them). The 11 wired entries act on the PC's own settings:
  *
  * - "Navigation bar position" (UIS:1118, the PC key `navigationBarPosition`, 5-value
- *   `NavigationBarPosition` dialog) — MOVED from the PC's former "Others" card (the old Autres tab)
+ *   `NavigationBarPosition` dialog) - MOVED from the PC's former "Others" card (the old Autres tab)
  * - "Navigation bar style" (UIS:1138, the PC key `navigationBarType`, 2-value `NavigationBarType`
- *   dialog) — MOVED, idem
- * - "Default page" (UIS:1218, the PC key `indexNavigationTab`) — MOVED, idem — PC constraint on the
+ *   dialog) - MOVED, idem
+ * - "Default page" (UIS:1218, the PC key `indexNavigationTab`) - MOVED, idem - PC constraint on the
  *   value list: `HomeScreenTabs.Default` + Songs / Artists / Albums / Playlists (the phone's Quick
  *   Picks and Search tabs are absent on the PC, so not offered)
  * - "Show floating search icon" (UIS:1323, the PC key `showFloatingIcon`, off by default, aligned to
  *   the phone)
- * - "Swipe for action" (UIS:1427, the PC key `isSwipeToActionEnabled`) — MOVED from the old Autres
+ * - "Swipe for action" (UIS:1427, the PC key `isSwipeToActionEnabled`) - MOVED from the old Autres
  *   tab (G2 #62)
  * - its 6 sub-entries (UIS:1440 / 1460 / 1480 / 1500 / 1520 / 1540, the PC keys
  *   `queueSwipeLeftAction` / `playlistSwipeLeftAction` / `playlistSwipeRightAction` /
  *   `albumSwipeLeftAction` / `albumSwipeRightAction` / `queueSwipeRightAction`), each with the
- *   phone's value-selector dialog of its own enum — shown only while `isSwipeToActionEnabled` is on,
+ *   phone's value-selector dialog of its own enum - shown only while `isSwipeToActionEnabled` is on,
  *   evaluated **live** from the PC key (the condition is dynamic, never static)
  *
  * The phone entries whose condition is false on the phone's defaults, or Android-only (⛔), are not
- * rendered — a KDoc at the site names the phone entry (file:line) and the reason.
+ * rendered - a KDoc at the site names the phone entry (file:line) and the reason.
  *
  * This screen is the 2nd tab of [SettingsScreen]'s 7-tab bar (the 5 → 7 tab bar of the spec,
  * inserted after Général, the phone's order).
@@ -226,7 +226,7 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
                 title = stringResource(Res.string.common_color_source_theme),
                 icon = Res.drawable.color_palette,
                 content = {
-                    // "Interface in use" (UIS:754, the phone's `UiTypeKey`, RiMusic) — INERT: the PC is
+                    // "Interface in use" (UIS:754, the phone's `UiTypeKey`, RiMusic) - INERT: the PC is
                     // always the RiMusic interface (there is no `UiType` on the PC), so the phone's
 
                     // default is shown as a static value, no dialog, a click has no effect; the phone's
@@ -238,7 +238,7 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
                         onClick = {},
                     )
 
-                    // "Theme" (UIS:840, the phone's `colorPaletteNameKey`, Dynamic) — INERT: the PC's
+                    // "Theme" (UIS:840, the phone's `colorPaletteNameKey`, Dynamic) - INERT: the PC's
                     // color palettes are coded (the phone's palette selector has no PC equivalent), so
 
                     // the phone's default is shown, no dialog, a click has no effect; no description →
@@ -253,7 +253,7 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
                     /**
                      * NOT RENDERED (static, spec §B): the phone's "Custom colors" block, 23 rows, all
                      * only shown when `colorPaletteName` is `CustomColor` or `Customized` (both false on
-                     * the phone's default Dynamic, and with no PC key — the condition is statically
+                     * the phone's default Dynamic, and with no PC key - the condition is statically
                      * false on the PC; the color pickers are not ported): "Custom Color" (UIS:869,
                      * `customColorKey`), "Reset customized light colors" (UIS:885), Background 1-5
                      * Light (UIS:894 / 902 / 910 / 918 / 926) + Text / Text secondary / Text disabled /
@@ -264,7 +264,7 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
                      * 1057, the phone's `customThemeDark_*Key`).
                      */
 
-                    // "Theme mode" (UIS:1075, the phone's `colorPaletteModeKey`, Dark) — INERT: the
+                    // "Theme mode" (UIS:1075, the phone's `colorPaletteModeKey`, Dark) - INERT: the
                     // phone's condition (`themeModeEnabled`, true with the default Dynamic ≠
 
                     // PureBlack / ModernBlack) is met, so the entry is rendered; the PC's palettes are
@@ -290,7 +290,7 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
                 title = stringResource(Res.string.settings_interface_title),
                 icon = Res.drawable.ui,
                 content = {
-                    // "Navigation bar position" (UIS:1118) — WIRED to the PC's `navigationBarPosition`
+                    // "Navigation bar position" (UIS:1118) - WIRED to the PC's `navigationBarPosition`
                     // (the phone's `NavigationBarPosition`, 5 values): MOVED from the PC's former
 
                     // "Others" card (the old Autres tab), re-ported with its value-selector dialog
@@ -301,7 +301,7 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
                         onClick = { showNavPosDialog = true },
                     )
 
-                    // "Navigation bar style" (UIS:1138) — WIRED to the PC's `navigationBarType` (the
+                    // "Navigation bar style" (UIS:1138) - WIRED to the PC's `navigationBarType` (the
                     // phone's `NavigationBarType`, 2 values): MOVED from the old Autres tab, idem
                     OtherSettingsEntry(
                         title = stringResource(Res.string.settings_navigation_style_label),
@@ -310,7 +310,7 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
                         onClick = { showNavTypeDialog = true },
                     )
 
-                    // "Player position" (UIS:1158, the phone's `playerPositionKey`, Bottom) — INERT:
+                    // "Player position" (UIS:1158, the phone's `playerPositionKey`, Bottom) - INERT:
                     // the phone's default (Bottom) shown, no dialog, a click has no effect; no
 
                     // description → no toast
@@ -321,7 +321,7 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
                         onClick = {},
                     )
 
-                    // "Menu style" (UIS:1178, the phone's `menuStyleKey`, List) — INERT: the phone's
+                    // "Menu style" (UIS:1178, the phone's `menuStyleKey`, List) - INERT: the phone's
                     // default (List) shown, no dialog, a click has no effect; no description → no toast
                     OtherSettingsEntry(
                         title = stringResource(Res.string.settings_menu_style_label),
@@ -330,7 +330,7 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
                         onClick = {},
                     )
 
-                    // "Popup message style" (UIS:1198, the phone's `messageTypeKey`, Modern) — INERT:
+                    // "Popup message style" (UIS:1198, the phone's `messageTypeKey`, Modern) - INERT:
                     // the phone's default (Modern) shown, no dialog, a click has no effect; no
 
                     // description → no toast
@@ -341,8 +341,8 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
                         onClick = {},
                     )
 
-                    // "Default page" (UIS:1218) — WIRED to the PC's `indexNavigationTab`: MOVED from
-                    // the old Autres tab, re-ported with its value-selector dialog — PC constraint on
+                    // "Default page" (UIS:1218) - WIRED to the PC's `indexNavigationTab`: MOVED from
+                    // the old Autres tab, re-ported with its value-selector dialog - PC constraint on
 
                     // the value list: `HomeScreenTabs.Default` + the four visible tabs (the phone's
                     // Quick Picks and Search tabs are absent on the PC, so not offered)
@@ -353,7 +353,7 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
                         onClick = { showStartTabDialog = true },
                     )
 
-                    // "Home page" (UIS:1237, the phone's `HomeTabsSettingsDialog`) — INERT: the phone's
+                    // "Home page" (UIS:1237, the phone's `HomeTabsSettingsDialog`) - INERT: the phone's
                     // dialog is 100 % phone-side (it reorders / shows / hides the phone's home tabs); on
 
                     // the PC a click has no effect, a long click toasts the phone's description
@@ -365,8 +365,8 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
                         onLongClick = { Toaster.i(Res.string.home_tabs_settings_description) },
                     )
 
-                    // "Transition effect" (UIS:1247, the phone's `transitionEffectKey`, Fade) — INERT:
-                    // the phone's default (Fade) shown (it equals the PC's coded default —
+                    // "Transition effect" (UIS:1247, the phone's `transitionEffectKey`, Fade) - INERT:
+                    // the phone's default (Fade) shown (it equals the PC's coded default -
 
                     // `spec-remove-ui-sync`: the phone's appearance never reaches the PC's UI, so no
                     // live read of the contract), no dialog, a click has no effect; no description →
@@ -380,7 +380,7 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
                     )
 
                     // "Go back directly to home" (UIS:1266, the phone's `disableNavigationBackStackKey`,
-                    // off by default) — INERT: the default switch state, a click has no effect, a long
+                    // off by default) - INERT: the default switch state, a click has no effect, a long
 
                     // click toasts the phone's description
                     ToggleSettingsEntry(
@@ -394,7 +394,7 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
                     )
 
                     // "Online search display order" (UIS:1277, the phone's `searchDisplayOrderKey`,
-                    // SuggestionsFirst) — INERT: the phone's default (Suggestions first) shown, no
+                    // SuggestionsFirst) - INERT: the phone's default (Suggestions first) shown, no
 
                     // dialog, a click has no effect; the phone's row shows a value, not a description →
                     // no toast
@@ -408,12 +408,12 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
                     /**
                      * NOT RENDERED ⛔ (spec §B): the phone's "Show the search button in the navigation
                      * bar" (UIS:1302, `showSearchTab`, off) and "Show statistics in navigation bar"
-                     * (UIS:1311, `showStatsInNavbar`, off) — both only shown when
+                     * (UIS:1311, `showStatsInNavbar`, off) - both only shown when
                      * `UiType.ViMusic.isCurrent()`; the PC is always the RiMusic interface, so the
                      * condition is never true on the PC.
                      */
 
-                    // "Show floating search icon" (UIS:1323) — WIRED to the PC's `showFloatingIcon`
+                    // "Show floating search icon" (UIS:1323) - WIRED to the PC's `showFloatingIcon`
                     // (off by default, aligned to the phone): MOVED from the old Autres tab; the phone's
 
                     // row shows no description → no toast
@@ -428,7 +428,7 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
                     )
 
                     // "Remember queue scroll position" (UIS:1334, the phone's
-                    // `rememberQueueScrollPositionKey`, on by default) — INERT: the default switch
+                    // `rememberQueueScrollPositionKey`, on by default) - INERT: the default switch
 
                     // state, a click has no effect, a long click toasts the phone's description
                     ToggleSettingsEntry(
@@ -453,7 +453,7 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
                 title = stringResource(Res.string.settings_use_font_type),
                 icon = Res.drawable.text,
                 content = {
-                    // "Font type" (UIS:1363, the phone's `fontTypeKey`, Rubik) — INERT: the phone's
+                    // "Font type" (UIS:1363, the phone's `fontTypeKey`, Rubik) - INERT: the phone's
                     // default (the phone shows the enum name) shown, no dialog, a click has no effect;
 
                     // no description → no toast
@@ -464,7 +464,7 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
                         onClick = {},
                     )
 
-                    // "Use system font" (UIS:1382, the phone's `useSystemFont`, off by default) —
+                    // "Use system font" (UIS:1382, the phone's `useSystemFont`, off by default) -
                     // INERT: the default switch state, a click has no effect, a long click toasts the
 
                     // phone's description
@@ -478,7 +478,7 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
                         onLongClick = { Toaster.i(Res.string.settings_font_use_system_description) },
                     )
 
-                    // "Apply font padding" (UIS:1392, the phone's `applyFontPadding`, off by default) —
+                    // "Apply font padding" (UIS:1392, the phone's `applyFontPadding`, off by default) -
                     // INERT: the default switch state, a click has no effect, a long click toasts the
 
                     // phone's description
@@ -492,7 +492,7 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
                         onLongClick = { Toaster.i(Res.string.settings_font_include_padding_description) },
                     )
 
-                    /** NOT RENDERED ⛔ (spec §B): the phone's "Hide status bar" (UIS:1402, `hideStatusBar`, off) — the Android status bar; there is no equivalent on the PC. */
+                    /** NOT RENDERED ⛔ (spec §B): the phone's "Hide status bar" (UIS:1402, `hideStatusBar`, off) - the Android status bar; there is no equivalent on the PC. */
                 },
             )
         }
@@ -506,7 +506,7 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
                 title = stringResource(Res.string.settings_swipe_actions_title),
                 icon = Res.drawable.arrow_forward,
                 content = {
-                    // "Swipe for action" (UIS:1427) — WIRED to the PC's `isSwipeToActionEnabled`:
+                    // "Swipe for action" (UIS:1427) - WIRED to the PC's `isSwipeToActionEnabled`:
                     // MOVED from the old Autres tab (G2 #62), re-ported as its own section with its
 
                     // sub-entries
@@ -521,7 +521,7 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
                     )
 
                     // The phone's 6 sub-entries (UIS:1435-1556), each WIRED to its own PC key, with the
-                    // phone's value-selector dialog of its enum — shown only while
+                    // phone's value-selector dialog of its enum - shown only while
 
                     // `isSwipeToActionEnabled` is on, evaluated LIVE from the PC key (the condition is
                     // dynamic, never static): a toggle flip makes them appear / disappear in place
@@ -598,7 +598,7 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
                     // the `QuickPicksContentSettingsDialog` / `HomeSongsSettingsDialog` /
 
                     // `HomeArtistsSettingsDialog` / `HomeAlbumsSettingsDialog` /
-                    // `HomePlaylistsSettingsDialog`) — all 100 % phone-side: INERT, a click has no
+                    // `HomePlaylistsSettingsDialog`) - all 100 % phone-side: INERT, a click has no
 
                     // effect, a long click toasts the phone's description
                     OtherSettingsEntry(
@@ -641,7 +641,7 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
         }
 
         // Sort Menu Section (the phone's UIS:1636, spec §B): the phone's search quirk (the literal
-        // "sort" in its ctx, UIS:1624) is NOT ported — the ctx is computed from the entries' labels,
+        // "sort" in its ctx, UIS:1624) is NOT ported - the ctx is computed from the entries' labels,
 
         // as on the PC
         AnimatedVisibility(
@@ -656,7 +656,7 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
                     // `HomeSongsSortSettingsDialog` / `HomeArtistsSortSettingsDialog` /
 
                     // `HomeAlbumsSortSettingsDialog` / `HomeLibrarySortSettingsDialog` /
-                    // `LocalPlaylistSortSettingsDialog` / `HistorySortSettingsDialog`) — all 100 %
+                    // `LocalPlaylistSortSettingsDialog` / `HistorySortSettingsDialog`) - all 100 %
 
                     // phone-side: INERT, a click has no effect, a long click toasts the phone's
                     // description
@@ -719,7 +719,7 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
                     // `HomeSongsToolbarSettingsDialog` / `HomeArtistsToolbarSettingsDialog` /
 
                     // `HomeAlbumsToolbarSettingsDialog` / `HomeLibraryToolbarSettingsDialog` /
-                    // `LocalPlaylistToolbarSettingsDialog`) — all 100 % phone-side: INERT, a click has
+                    // `LocalPlaylistToolbarSettingsDialog`) - all 100 % phone-side: INERT, a click has
 
                     // no effect, a long click toasts the phone's description
                     OtherSettingsEntry(
@@ -770,7 +770,7 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
                 title = stringResource(Res.string.settings_reset),
                 icon = Res.drawable.refresh,
                 content = {
-                    // "Reset" (UIS:1765) — INERT: the phone resets ITS ~50 UI settings here (its
+                    // "Reset" (UIS:1765) - INERT: the phone resets ITS ~50 UI settings here (its
                     // `DefaultUiSettings` + its per-tab dialog resets); on the PC a click has no effect
 
                     // (the PC keeps its own settings), a long click toasts the phone's description
@@ -819,7 +819,7 @@ fun UiSettingsScreen(preferences: Preferences, query: String, onQuery: (String) 
             ValueSelectorDialog(
                 title = stringResource(Res.string.settings_home_default_page_label),
                 // Default plus the four visible tabs (the phone's Quick Picks and Search tabs are
-                // absent on the PC, so not offered — spec `spec-fill-pc-ui-gaps-settings` §B, the
+                // absent on the PC, so not offered - spec `spec-fill-pc-ui-gaps-settings` §B, the
 
                 // constraint of the old Autres tab's dialog)
                 values = listOf(HomeScreenTabs.Default, HomeScreenTabs.Songs, HomeScreenTabs.Artists, HomeScreenTabs.Albums, HomeScreenTabs.Playlists),

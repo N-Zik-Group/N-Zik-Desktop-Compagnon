@@ -81,16 +81,16 @@ import org.jetbrains.compose.resources.stringResource
  * the artist's "Library" tab, with its `ArtistHeader` (703).
  *
  * Kept: the header (full-width 4:3 cover with faded edges in portrait only, `AutoResizeText` name
- * 32–38 sp), "N Songs • duration" (`bodyLarge`), the `SongItem` list and "No songs available".
+ * 32-38 sp), "N Songs • duration" (`bodyLarge`), the `SongItem` list and "No songs available".
  * Action row: the phone's Library-tab row (`ArtistLocalSongs.kt` 209-273) in a SpaceEvenly row (12/12/12/8 dp
- * of padding): the follow pill (100 × 32 dp, `FollowButton.kt` 139-181 — "Following" in accent / onAccent
+ * of padding): the follow pill (100 × 32 dp, `FollowButton.kt` 139-181 - "Following" in accent / onAccent
  * when followed, "Disliked" in red / onAccent when disliked, "Follow" in background2 / text otherwise;
- * since 1.7 a tap rotates the state — neutral → followed → disliked → neutral — and writes the phone's
+ * since 1.7 a tap rotates the state - neutral → followed → disliked → neutral - and writes the phone's
  * target (`library.write`), toasting the phone's `added_to_favorites` / `added_to_dislikes` /
  * `removed_from_favorites` (its `FollowButton.kt` 97-115), while without the feature it stays inert) and,
  * in the phone's order, the
  * download-all and remove-downloads buttons (a click opens the phone's confirmation dialog; NOT LINKED: no
- * download route, so its Confirm starts nothing — the PC never fakes a download; a long press / right click
+ * download route, so its Confirm starts nothing - the PC never fakes a download; a long press / right click
  * shows the phone's help) and the enqueue and shuffle buttons wired to the contract (since 1.10.0 on the
  * artist's whole list; greyed without the `queue` feature or while the list is empty; the app-wide
  * `shuffle_ok` flash, issue #866), all with the phone's clipped ripple and help.

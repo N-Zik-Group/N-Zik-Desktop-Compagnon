@@ -71,7 +71,7 @@ fun AppHeader(
         CompositionLocalProvider(
             LocalContentColor provides colorPalette().text,
         ) {
-            // Back button — animates in from the left, pushes title smoothly
+            // Back button - animates in from the left, pushes title smoothly
             AnimatedVisibility(
                 visible = !isHome,
                 enter = fadeIn(animationSpec = tween(220)) +

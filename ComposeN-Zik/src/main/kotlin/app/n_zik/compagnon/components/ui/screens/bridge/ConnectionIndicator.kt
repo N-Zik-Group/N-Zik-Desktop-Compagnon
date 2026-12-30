@@ -25,7 +25,7 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * The connection to the phone, in the style of the phone's server status (`BridgeStatusCard`,
  * `app/n_zik/android/components/ui/screens/bridge/BridgeServerScreen.kt` 173-248): a 10 dp dot, 10 dp, the
- * label in s.semiBold, both in the state's colour — `accent` when live (the phone's "running"), `accent` at
+ * label in s.semiBold, both in the state's colour - `accent` when live (the phone's "running"), `accent` at
  * 60 % while connecting or reconnecting (its "starting" / "stopping"), `textDisabled` when the server
  * stopped (its "stopped"), `red` otherwise (its "failed"). PC only (the phone has no client connection).
  */

@@ -20,8 +20,8 @@ import app.n_zik.compagnon.exactUiRoundnessShape
 
 /**
  * Port of the phone's themed switch (phone's `app/n_zik/android/components/ui/toggles/Switch.kt`): a
- * 52 × 32 dp track in `exactUiRoundnessShape` — `accent` over `onAccent` when on, `textSecondary`
- * (track at 30 % alpha) when off — with the thumb growing 16 → 24 dp on a 150 ms tween, instead of
+ * 52 × 32 dp track in `exactUiRoundnessShape` - `accent` over `onAccent` when on, `textSecondary`
+ * (track at 30 % alpha) when off - with the thumb growing 16 → 24 dp on a 150 ms tween, instead of
  * material3's default switch.
  */
 @Composable

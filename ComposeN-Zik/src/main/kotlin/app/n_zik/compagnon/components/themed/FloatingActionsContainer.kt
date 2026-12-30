@@ -84,7 +84,7 @@ import org.jetbrains.compose.resources.stringResource
  * floating multi-action icon of the phone's
  * `app/it/fast4x/rimusic/ui/components/themed/FloatingActionsContainer.kt` (128-300, 196-246).
  * Dropped (scroll to top): the landscape bars toggle. Dropped (multi-FAB): the phone's
- * `useAsActionsMenu` shortcut, its `BackHandler`, its per-frame offset persistence — see
+ * `useAsActionsMenu` shortcut, its `BackHandler`, its per-frame offset persistence - see
  * [MultiFloatingActionsContainer].
  */
 
@@ -171,7 +171,7 @@ class FabItem(
 /**
  * The phone's `floatingActionsBottomPadding()` (its `FloatingActionsContainer.kt` 55-70),
  * PC-adapted: no system-bar inset, the collapsed mini player (72 dp), and the phone's 40 dp of
- * extra space over a bottom navigation bar — the PC's bar position (the phone's
+ * extra space over a bottom navigation bar - the PC's bar position (the phone's
  * `navigationBarPosition`) decides (`Bottom` / `BottomFloating` only, like the phone).
  */
 @Composable
@@ -199,13 +199,13 @@ private fun multiFabBottomPadding(): Dp {
  * being reserved for its `useAsActionsMenu` variant):
  * - the phone's `useAsActionsMenu` flag is dropped: the main tap always toggles the expansion
  *   (the spec's "tap → expansion"), the main icon is always the phone's `search`;
- * - the phone's `BackHandler` (collapsing on the back key) is dropped (no back key on the PC) —
+ * - the phone's `BackHandler` (collapsing on the back key) is dropped (no back key on the PC) -
  *   tapping the scrim collapses it, as on the phone;
  * - the phone's per-drag-delta offset persistence (its `multiFloatActionIconOffsetX/Y` written on
  *   every drag delta) becomes local state during the long-press drag, persisted once on the drag
- *   end — the PC's settings update rewrites the whole file, the phone's preference manager wrote
+ *   end - the PC's settings update rewrites the whole file, the phone's preference manager wrote
  *   one key;
- * - the "Réglages" item is inert (no contract route for the phone's home dialogs — its
+ * - the "Réglages" item is inert (no contract route for the phone's home dialogs - its
  *   `UiSettings` is a phone build): a long press toasts the phone's `settings`
  *   title, like the PC's other inert placeholders; the "Recherche" item runs the tab's own search
  *   ([onClickSearch], a no-op on a tab without a wired search).
@@ -234,7 +234,7 @@ fun BoxScope.MultiFloatingActionsContainer(
                 FabItem(
                     icon = Res.drawable.settings,
                     label = stringResource(Res.string.settings_debug_title),
-                    // Inert — no contract route for the phone's home dialogs
+                    // Inert - no contract route for the phone's home dialogs
                     onFabItemClicked = {},
                     onFabItemLongClicked = { Toaster.i(Res.string.settings_debug_title) },
                 ),
@@ -285,13 +285,13 @@ private fun MultiFloatingActionsButton(
     // The phone's long-press drag offsets (its `multiFloatActionIconOffsetX/Y`): read once from the
     // settings, moved locally during the drag, persisted on the drag end (the phone persists on
 
-    // every drag delta — see the KDoc above)
+    // every drag delta - see the KDoc above)
     val settings by (preferences?.settings ?: remember { MutableStateFlow(UserSettings()) }).collectAsState()
     var offsetX by remember { mutableFloatStateOf(settings.multiFloatActionIconOffsetX) }
     var offsetY by remember { mutableFloatStateOf(settings.multiFloatActionIconOffsetY) }
 
     // The phone's scrim of the expanded state: tapping anywhere on the screen collapses it (its
-    // back handler is dropped — no back key on the PC)
+    // back handler is dropped - no back key on the PC)
     Box(
         modifier = if (currentState == MultiFabState.Expanded) {
             Modifier
@@ -377,7 +377,7 @@ private fun MultiFloatingActionsButton(
 
 /**
  * The phone's `SmallFloatingActionButtonRow` (its `MultiFloatingActionsButton.kt` 240-293): the
- * item's label (the PC's inert long press for "Réglages") and its `SmallFloatingActionButton` —
+ * item's label (the PC's inert long press for "Réglages") and its `SmallFloatingActionButton` -
  * both fading / scaling in on the expansion with the phone's 50 ms.
  */
 @Composable

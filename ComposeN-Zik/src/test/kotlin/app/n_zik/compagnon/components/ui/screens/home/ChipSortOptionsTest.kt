@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
 /**
- * The chip's sort options (spec `spec-remove-ui-sync`): the phone's static options — the wire's
+ * The chip's sort options (spec `spec-remove-ui-sync`): the phone's static options - the wire's
  * `sortMenu` is no longer consumed. "Downloaded" is hidden on the downloaded / cached chips, as on
  * the phone; on a phone without `library.sort`, the legacy options stand in. The "On device" chip
  * offers the phone's five `OnDeviceSongSortBy` (spec `spec-fill-pc-ui-gaps-menus` écart 1).

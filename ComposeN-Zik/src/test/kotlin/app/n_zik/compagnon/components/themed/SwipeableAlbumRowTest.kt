@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 /**
- * The Albums cards' mapping of the swipe direction to its action ([albumSwipeAction]) — with the
+ * The Albums cards' mapping of the swipe direction to its action ([albumSwipeAction]) - with the
  * phone's default settings (left = PlayNext, right = Bookmark): a swipe to the left plays the
  * album next, one to the right rotates its bookmark, and at rest nothing happens. The direction
  * always picks the *configured* action for that side (the phone's `albumSwipeLeftAction` /
