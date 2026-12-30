@@ -1,6 +1,6 @@
 # Maintainer: N-Zik Group
 #
-# N-Zik Desktop Compagnon — release-tarball AUR entry.
+# N-Zik Desktop Compagnon - release-tarball AUR entry.
 #
 # Installs the portable Linux app-image (the jpackage app-image, shipped as a gzip tarball in the
 # GitHub releases) to /opt, plus the .desktop menu entry ("raccourci") and the icon. No VLC is
@@ -9,7 +9,7 @@
 #
 # Release chore (one-shot, per release):
 #   1. bump `pkgver` to the new release version
-#   2. recompute ALL THREE `sha256sums` (the portable tarball, the icon and the LICENSE text —
+#   2. recompute ALL THREE `sha256sums` (the portable tarball, the icon and the LICENSE text -
 #      all are pinned to the tag `v<pkgver>`, which must exist for the `releases/download` URL to
 #      resolve)
 #

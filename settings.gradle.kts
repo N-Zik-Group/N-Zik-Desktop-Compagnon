@@ -11,7 +11,7 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
         // The in-app updater's changelog-translation library (sanctioned by spec `spec-updater`,
-        // loop 2 — the phone's `com.github.rebelonion:translator`) is published on JitPack.
+        // loop 2 - the phone's `com.github.rebelonion:translator`) is published on JitPack.
         maven { url = uri("https://jitpack.io") }
     }
 }

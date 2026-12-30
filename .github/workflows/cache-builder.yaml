@@ -109,7 +109,7 @@ jobs:
             ~/.gradle/wrapper
             ./build
             ./ComposeN-Zik/build
-          # Same key contract as build.yml — this pre-warmed cache is
+          # Same key contract as build.yml - this pre-warmed cache is
           # restored by the Build workflow.
           key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', 'gradle/libs.versions.toml') }}
           restore-keys: gradle-${{ runner.os }}-
@@ -120,7 +120,7 @@ jobs:
       # Test execution is not cacheable, so it is skipped: the Build
       # workflow runs the tests on top of the restored cache.
       # PowerShell (the default run shell on Windows) does not resolve
-      # executables from the current directory — the .\ prefix is required.
+      # executables from the current directory - the .\ prefix is required.
       - name: Build with Gradle (Windows, cache only)
         if: runner.os == 'Windows'
         run: .\gradlew.bat build -x test --build-cache

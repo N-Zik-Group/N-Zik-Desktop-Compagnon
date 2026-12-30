@@ -4,12 +4,12 @@ name: VLC Linux Tarball Builder
 # scripts/build-vlc-linux-tarball.sh is bumped on main, this pipeline builds the tarball,
 # publishes the prerelease staging release vlc-<v>-tarball, and opens the catalog-only bot PR
 # bot/vlc-pin-<v> (exactly the 2 pin lines of gradle/libs.versions.toml). The bot never merges:
-# the merge is the human verification gate. Prerelease is mandatory — a non-prerelease would
+# the merge is the human verification gate. Prerelease is mandatory - a non-prerelease would
 # become "latest" and shadow the app releases for the /releases/latest readers (the CI
 # version guards + the metrics); the in-app updater reads the full /releases list and is
 # protected by its same-channel tag filter, not by this flag. The no-op verdict includes a
 # HEAD-check of the pinned asset: same version + asset live = a green no-op; same version +
-# asset MISSING (HTTP 404) = self-heal (rebuild + republish + re-open the pin PR — the version
+# asset MISSING (HTTP 404) = self-heal (rebuild + republish + re-open the pin PR - the version
 # is unchanged, the SHA may move). The Sunday 23:30 (UTC)
 # schedule run is the periodic no-op / self-heal check.
 
@@ -51,14 +51,14 @@ jobs:
           # || true: a missing line falls through to the curated guard below (set -e would
           # otherwise abort the step at the parse line, making the explicit ERROR unreachable).
           SCRIPT_VERSION="$(sed -n 's/^VLC_VERSION=//p' scripts/build-vlc-linux-tarball.sh | head -n1 | grep -oE '[0-9]+(\.[0-9]+)+' | head -n1 || true)"
-          # The current pin is derived from the catalog URL's asset name (vlc-<v>-linux-x64.tar.gz) — no further parse.
+          # The current pin is derived from the catalog URL's asset name (vlc-<v>-linux-x64.tar.gz) - no further parse.
           CATALOG_URL="$(sed -n 's/^vlc-linux-tarball-url *= *"\(.*\)" *$/\1/p' gradle/libs.versions.toml | head -n1)"
           CATALOG_VERSION="$(basename "$CATALOG_URL")"
           CATALOG_VERSION="${CATALOG_VERSION#vlc-}"
           CATALOG_VERSION="${CATALOG_VERSION%-linux-x64.tar.gz}"
           CATALOG_VERSION="$(echo "$CATALOG_VERSION" | grep -oE '[0-9]+(\.[0-9]+)+' | head -n1 || true)"
           if [ -z "$SCRIPT_VERSION" ] || [ -z "$CATALOG_VERSION" ]; then
-            echo "ERROR: could not parse the VLC version (script='$SCRIPT_VERSION', catalog='$CATALOG_VERSION') — failing loud." >&2
+            echo "ERROR: could not parse the VLC version (script='$SCRIPT_VERSION', catalog='$CATALOG_VERSION') - failing loud." >&2
             exit 1
           fi
           echo "script version : $SCRIPT_VERSION"
@@ -66,26 +66,26 @@ jobs:
           echo "version=$SCRIPT_VERSION" >> "$GITHUB_OUTPUT"
           echo "catalog-version=$CATALOG_VERSION" >> "$GITHUB_OUTPUT"
           if [ "$SCRIPT_VERSION" != "$CATALOG_VERSION" ]; then
-            echo "VLC version bump detected: $CATALOG_VERSION -> $SCRIPT_VERSION — building the tarball."
+            echo "VLC version bump detected: $CATALOG_VERSION -> $SCRIPT_VERSION - building the tarball."
             echo "action=build" >> "$GITHUB_OUTPUT"
             echo "reason=bump" >> "$GITHUB_OUTPUT"
           else
             # Same version: is the pinned asset still live on GitHub? The no-op verdict must not
             # hide a missing asset (a deleted release, or the one-shot upload that never
-            # happened) — a missing asset means the tarball gets rebuilt + republished +
+            # happened) - a missing asset means the tarball gets rebuilt + republished +
             # re-PRed (self-heal), not silently skipped. A transient check failure (5xx /
             # network) is NOT a missing asset: it fails loud and never triggers a rebuild.
             CODE="$(curl -sS -I -L -o /dev/null -w '%{http_code}' --max-time 30 "$CATALOG_URL" || true)"
             [ -n "$CODE" ] || CODE="000"
             if [ "$CODE" = "200" ]; then
-              echo "VLC version unchanged and the pinned asset is live (HTTP 200) — no-op: the pin is already at $SCRIPT_VERSION, no release, no PR."
+              echo "VLC version unchanged and the pinned asset is live (HTTP 200) - no-op: the pin is already at $SCRIPT_VERSION, no release, no PR."
               echo "action=skip" >> "$GITHUB_OUTPUT"
             elif [ "$CODE" = "404" ]; then
-              echo "VLC version unchanged but the pinned asset is MISSING (HTTP 404) — self-heal: rebuilding the tarball, republishing the release vlc-${CATALOG_VERSION}-tarball and re-opening the pin PR (the version is unchanged; the SHA may move — the producer is not byte-reproducible)."
+              echo "VLC version unchanged but the pinned asset is MISSING (HTTP 404) - self-heal: rebuilding the tarball, republishing the release vlc-${CATALOG_VERSION}-tarball and re-opening the pin PR (the version is unchanged; the SHA may move - the producer is not byte-reproducible)."
               echo "action=build" >> "$GITHUB_OUTPUT"
               echo "reason=self-heal" >> "$GITHUB_OUTPUT"
             else
-              echo "ERROR: the pinned asset check answered HTTP $CODE (not 200, not 404) — $CATALOG_URL. A 5xx / network-level failure is transient — re-dispatch before concluding. The pipeline does NOT rebuild on a hiccup (only a clean 404 = the asset is gone)." >&2
+              echo "ERROR: the pinned asset check answered HTTP $CODE (not 200, not 404) - $CATALOG_URL. A 5xx / network-level failure is transient - re-dispatch before concluding. The pipeline does NOT rebuild on a hiccup (only a clean 404 = the asset is gone)." >&2
               exit 1
             fi
           fi
@@ -113,7 +113,7 @@ jobs:
           fi
           SHA="$(sha256sum "$TARBALL" | cut -d' ' -f1)"
           cp "$TARBALL" "vlc-${VERSION}-linux-x64.tar.gz"
-          # The publish job reads the SHA from this file (the artifact) — the tarball's own hash
+          # The publish job reads the SHA from this file (the artifact) - the tarball's own hash
           # is the value the bot PR will pin.
           echo "$SHA" > vlc-tarball.sha256
           echo "tarball ready: vlc-${VERSION}-linux-x64.tar.gz (SHA-256 $SHA)"
@@ -135,7 +135,7 @@ jobs:
       contents: write
       pull-requests: write
     env:
-      # gh does NOT auto-use the runner's GITHUB_TOKEN — it must be passed explicitly
+      # gh does NOT auto-use the runner's GITHUB_TOKEN - it must be passed explicitly
       # (gh's own error message says so). One job-level env covers both gh steps below.
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -155,7 +155,7 @@ jobs:
           cat > release_body.md <<'BODY'
           ## Linux VLC @VERSION@ runtime tarball (staging)
 
-          Built on GitHub Actions by the committed scripts/build-vlc-linux-tarball.sh (the official VideoLAN source, the 35-file audio subset — including the 3 runtime libs the 24.08 base runtime lacks: the matroska pair + faad — the build-time rpath stripped, every DT_NEEDED verified against the frozen external-dependency contract).
+          Built on GitHub Actions by the committed scripts/build-vlc-linux-tarball.sh (the official VideoLAN source, the 35-file audio subset - including the 3 runtime libs the 24.08 base runtime lacks: the matroska pair + faad - the build-time rpath stripped, every DT_NEEDED verified against the frozen external-dependency contract).
 
           - Asset: vlc-@VERSION@-linux-x64.tar.gz
           - SHA-256: @SHA@
@@ -167,7 +167,7 @@ jobs:
             -e "s|@SHA@|${SHA}|g" \
             release_body.md
 
-      - name: Publish the staging release (prerelease — never "latest")
+      - name: Publish the staging release (prerelease - never "latest")
         uses: softprops/action-gh-release@v3
         with:
           files: release/vlc-${{ needs.check-version.outputs.version }}-linux-x64.tar.gz
@@ -176,13 +176,13 @@ jobs:
           prerelease: true
           make_latest: false
           # In-place re-publish: if the tag already carries a release, the action updates that
-          # release (the same-named asset is overwritten — overwrite_files defaults to true)
+          # release (the same-named asset is overwritten - overwrite_files defaults to true)
           # and the explicitly set name/body/prerelease are applied on top of the existing info.
           body_path: release_body.md
           fail_on_unmatched_files: true
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Close the open bot PRs (same version re-run or older version — deterministic replacement)
+      - name: Close the open bot PRs (same version re-run or older version - deterministic replacement)
         run: |
           set -euo pipefail
           # The branch is fixed per version
@@ -190,16 +190,16 @@ jobs:
           # re-push the branch, re-create the PR (gh has no update-PR semantic). This also
           # closes a bot PR left open for an OLDER version (superseded by this bump).
           VERSION="${{ needs.check-version.outputs.version }}"
-          # set -e does not fire inside a for-loop word-list substitution — a failed list call
+          # set -e does not fire inside a for-loop word-list substitution - a failed list call
           # must fail loud here, or the gh pr create below would die on the existing head branch.
           OPEN_BOT_PRS="$(gh pr list --state open --limit 100 --json number,headRefName \
               --jq '.[] | select(.headRefName | startswith("bot/vlc-pin-")) | .number')" || {
-            echo "ERROR: gh pr list failed — cannot verify the open bot PRs; failing loud (no publish)." >&2
+            echo "ERROR: gh pr list failed - cannot verify the open bot PRs; failing loud (no publish)." >&2
             exit 1
           }
           for n in $OPEN_BOT_PRS; do
             echo "closing open bot PR #${n} (superseded by this run for ${VERSION})"
-            gh pr close "$n" --comment "Superseded by the VLC tarball run for ${VERSION} — the pin PR is re-created deterministically on branch bot/vlc-pin-<version>. This PR was never merged (the bot never merges — the merge is the human verification gate)."
+            gh pr close "$n" --comment "Superseded by the VLC tarball run for ${VERSION} - the pin PR is re-created deterministically on branch bot/vlc-pin-<version>. This PR was never merged (the bot never merges - the merge is the human verification gate)."
           done
 
       - name: Prepare the catalog-only branch (exactly the 2 pin lines, nothing else)
@@ -213,7 +213,7 @@ jobs:
           git checkout -B "bot/vlc-pin-${VERSION}"
           sed -i -E "s|^(vlc-linux-tarball-url = ).*|\1\"${NEW_URL}\"|" gradle/libs.versions.toml
           sed -i -E "s|^(vlc-linux-tarball-sha256 = ).*|\1\"${SHA}\"|" gradle/libs.versions.toml
-          # Catalog-only guard: exactly one file changed, and it is the catalog — anything else fails the run loud.
+          # Catalog-only guard: exactly one file changed, and it is the catalog - anything else fails the run loud.
           CHANGED="$(git diff --name-only)"
           [ "$CHANGED" = "gradle/libs.versions.toml" ] || { echo "ERROR: the branch changes more than the catalog: $CHANGED" >&2; exit 1; }
           [ "$(git diff --numstat | awk '{s+=$1+$2} END {print s}')" -le 10 ] || { echo "ERROR: the catalog diff is larger than the 2 pin lines" >&2; exit 1; }
@@ -221,7 +221,7 @@ jobs:
           git commit -m "chore(catalog): pin the Linux VLC tarball to ${VERSION}"
           git push -f origin "bot/vlc-pin-${VERSION}"
 
-      - name: Open the bot PR (catalog-only — the merge is the human verification gate)
+      - name: Open the bot PR (catalog-only - the merge is the human verification gate)
         run: |
           set -euo pipefail
           VERSION="${{ needs.check-version.outputs.version }}"
@@ -231,25 +231,25 @@ jobs:
           NEW_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/download/vlc-${VERSION}-tarball/vlc-${VERSION}-linux-x64.tar.gz"
           RELEASE_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/tag/vlc-${VERSION}-tarball"
           # The lead line is reason-aware: a bump PR announces the version move; a self-heal PR
-          # announces the re-publication (same version — the SHA is what moves, the producer is
+          # announces the re-publication (same version - the SHA is what moves, the producer is
           # not byte-reproducible).
           if [ "$REASON" = "self-heal" ]; then
-            LEAD="Re-publishes the pinned Linux VLC runtime tarball **@VERSION@** (the release asset was MISSING on GitHub — self-heal; the version is unchanged, the SHA is what moves: the producer is not byte-reproducible) — the committed scripts/build-vlc-linux-tarball.sh (the official VideoLAN source, the 35-file audio subset including the 3 runtime libs the 24.08 base runtime lacks, the build-time rpath stripped) is the producer; this PR is its catalog-only output."
+            LEAD="Re-publishes the pinned Linux VLC runtime tarball **@VERSION@** (the release asset was MISSING on GitHub - self-heal; the version is unchanged, the SHA is what moves: the producer is not byte-reproducible) - the committed scripts/build-vlc-linux-tarball.sh (the official VideoLAN source, the 35-file audio subset including the 3 runtime libs the 24.08 base runtime lacks, the build-time rpath stripped) is the producer; this PR is its catalog-only output."
           else
-            LEAD="Bumps the pinned Linux VLC runtime tarball **@CATALOG@ -> @VERSION@** — the committed scripts/build-vlc-linux-tarball.sh (the official VideoLAN source, the 35-file audio subset including the 3 runtime libs the 24.08 base runtime lacks, the build-time rpath stripped) is the producer; this PR is its catalog-only output."
+            LEAD="Bumps the pinned Linux VLC runtime tarball **@CATALOG@ -> @VERSION@** - the committed scripts/build-vlc-linux-tarball.sh (the official VideoLAN source, the 35-file audio subset including the 3 runtime libs the 24.08 base runtime lacks, the build-time rpath stripped) is the producer; this PR is its catalog-only output."
           fi
           cat > pr_body.md <<'BODY'
           @LEAD@
 
           - New URL: @URL@
           - New SHA-256: @SHA@
-          - Staging release: @RELEASE@ (prerelease — the vlc-*-tarball namespace never becomes "latest")
+          - Staging release: @RELEASE@ (prerelease - the vlc-*-tarball namespace never becomes "latest")
 
-          **Changed files:** exactly the 2 pin lines of gradle/libs.versions.toml (vlc-linux-tarball-url + vlc-linux-tarball-sha256) — nothing else.
+          **Changed files:** exactly the 2 pin lines of gradle/libs.versions.toml (vlc-linux-tarball-url + vlc-linux-tarball-sha256) - nothing else.
 
           **Optional local verification:** bash scripts/build-vlc-linux-tarball.sh (the same committed script) -> compare the printed SHA-256 with the one above.
 
-          > The bot never merges this PR — the merge is the human verification gate (rules/BUILD.md "VLC Linux tarball pipeline"). The head branch bot/vlc-pin-@VERSION@ is deleted automatically when the PR is merged (the PR is created with delete-on-merge).
+          > The bot never merges this PR - the merge is the human verification gate (rules/BUILD.md "VLC Linux tarball pipeline"). The head branch bot/vlc-pin-@VERSION@ is deleted automatically when the PR is merged (the PR is created with delete-on-merge).
           BODY
           sed -i \
             -e "s|@LEAD@|${LEAD}|g" \
@@ -265,7 +265,7 @@ jobs:
             --title "chore(catalog): pin the Linux VLC tarball to ${VERSION}" \
             --body-file pr_body.md)"
           # Delete the head branch after the human merges: the bot PR is a one-shot verification
-          # artifact — its branch (bot/vlc-pin-<v>) must not survive the merge. gh pr create has
-          # no delete-branch flag — the flag is set on the created PR through the API.
+          # artifact - its branch (bot/vlc-pin-<v>) must not survive the merge. gh pr create has
+          # no delete-branch flag - the flag is set on the created PR through the API.
           PR_NUMBER="${PR_URL##*/}"
           gh api -X PATCH "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}" -f delete_on_merge=true

@@ -1,20 +1,20 @@
 #!/usr/bin/env bash
-# scripts/wsl-verify.sh — the automated WSL verification of the Linux side of the release batch.
+# scripts/wsl-verify.sh - the automated WSL verification of the Linux side of the release batch.
 #
 # Scope (spec `spec-updater` AD-8 + the Linux packaging specs):
-#   1. the full JVM test suite on a Linux host (after clean — the build dir is shared with the
-#      Windows host under /mnt/c: the Kotlin incremental cache is NOT cross-OS readable — the
+#   1. the full JVM test suite on a Linux host (after clean - the build dir is shared with the
+#      Windows host under /mnt/c: the Kotlin incremental cache is NOT cross-OS readable - the
 #      Windows build fails on a Linux-written cache ("\mnt\c\…") and the Linux build fails on a
 #      Windows-written cache ("C:\…", "Expected absolute path but found relative path").
 #      Whichever OS builds second must run clean.)
-#   2. the per-channel Linux artifact naming contract — stable + dev (ALL channels share the
-#      package base `n-zik-desktop-compagnon` — the 2026-10-15 naming decision: the dev marker is
+#   2. the per-channel Linux artifact naming contract - stable + dev (ALL channels share the
+#      package base `n-zik-desktop-compagnon` - the 2026-10-15 naming decision: the dev marker is
 #      the dated `-dev-<yyyyMMdd>` version suffix only; stable names stay byte-identical to the
 #      no-channel convention, so the AUR release entry stays valid)
-#   3. the .deb builds (Ubuntu host) — stable + dev; the .rpm is built when rpmbuild is present
-#   4. the stable portable-tarball launch smoke test (needs a display — WSLg; skipped headless)
+#   3. the .deb builds (Ubuntu host) - stable + dev; the .rpm is built when rpmbuild is present
+#   4. the stable portable-tarball launch smoke test (needs a display - WSLg; skipped headless)
 #
-# Out of scope: the Windows/NSIS installer + the in-app updater install flow (Windows-only —
+# Out of scope: the Windows/NSIS installer + the in-app updater install flow (Windows-only -
 # verified on the Windows host; see the TODO.txt verification gate).
 #
 # Usage (from the Windows side, the repo checked out under the Windows tree):
@@ -24,7 +24,7 @@
 #
 # Exit code: 0 = every executed check passed (skips are allowed), 1 = at least one FAIL.
 #
-# NOTE: jpackage wipes its output dir on every run — each channel's artifact is therefore
+# NOTE: jpackage wipes its output dir on every run - each channel's artifact is therefore
 # verified IMMEDIATELY after its own build (a later channel build deletes the earlier one).
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -48,7 +48,7 @@ pkgDev=n-zik-desktop-compagnon
 echo "== [1/4] full test suite (Linux, after clean) =="
 if ./gradlew clean build --console=plain -q; then ok "gradlew clean build (full suite, Linux host)"; else bad "gradlew clean build failed"; fi
 
-echo "== [2/4] channel artifact naming — portable tarball (stable + dev) =="
+echo "== [2/4] channel artifact naming - portable tarball (stable + dev) =="
 if ./gradlew :ComposeN-Zik:packageLinuxPortable -Pchannel=stable --console=plain -q; then
   if [ -n "$(find_artifact "${pkgStable}-${baseVersion}-linux-portable.tar.gz")" ]; then
     ok "stable tarball: ${pkgStable}-${baseVersion}-linux-portable.tar.gz"
@@ -90,7 +90,7 @@ if command -v dpkg >/dev/null 2>&1; then
     bad "packageDeb (dev) failed"
   fi
 else
-  skip "dpkg not present — .deb builds skipped"
+  skip "dpkg not present - .deb builds skipped"
 fi
 if command -v rpmbuild >/dev/null 2>&1; then
   if ./gradlew :ComposeN-Zik:packageRpm -Pchannel=stable --console=plain -q; then
@@ -103,17 +103,17 @@ if command -v rpmbuild >/dev/null 2>&1; then
     bad "packageRpm (stable) failed"
   fi
 else
-  skip "rpmbuild not present — .rpm build skipped"
+  skip "rpmbuild not present - .rpm build skipped"
 fi
 
 echo "== [4/4] stable portable-tarball launch smoke test (display required) =="
 stableTar=$(find_artifact "${pkgStable}-${baseVersion}-linux-portable.tar.gz")
 if [ -z "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ]; then
-  skip "no display (headless WSL session) — launch smoke test skipped"
+  skip "no display (headless WSL session) - launch smoke test skipped"
 elif [ -z "$stableTar" ]; then
-  skip "stable tarball not present — launch smoke test skipped"
+  skip "stable tarball not present - launch smoke test skipped"
 elif ! command -v tar >/dev/null 2>&1; then
-  skip "tar not present — launch smoke test skipped"
+  skip "tar not present - launch smoke test skipped"
 else
   tmp=$(mktemp -d)
   tar -xzf "$stableTar" -C "$tmp"

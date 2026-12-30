@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# build.sh — build N-Zik Desktop Compagnon locally on Linux (also works on macOS).
+# build.sh - build N-Zik Desktop Compagnon locally on Linux (also works on macOS).
 #
 # Windows users: use gradlew.bat directly from the repo root (no script needed).
 #
@@ -11,7 +11,7 @@
 #   ./build.sh package <channel>   run the tests, then build the Linux .deb + .rpm + portable tarball +
 #                                  Flatpak + Arch binary package (.pkg.tar.zst) for the
 #                                  channel (Linux/WSL host only).
-#                                  The channel is REQUIRED: stable | beta | dev (spec `spec-updater` —
+#                                  The channel is REQUIRED: stable | beta | dev (spec `spec-updater` -
 #                                  a packaging build never runs without an explicit channel)
 #
 # Requirements:
@@ -21,14 +21,14 @@
 #   - for `package`: the jpackage tooling must be able to build a .deb and a .rpm on this host
 #     (see rules/BUILD.md "Linux packaging")
 #   - for `package`: the Flatpak task additionally needs the host's flatpak tools
-#     (`sudo apt install flatpak-builder` + one flatpak remote, once — see
+#     (`sudo apt install flatpak-builder` + one flatpak remote, once - see
 #     rules/BUILD.md "Flatpak (the 4th Linux path)")
 #   - for `package`: the Arch binary package task additionally needs the host's `zstd`
-#     (`sudo apt install zstd` — the .pkg.tar.zst compressor; the task fails loud without it)
+#     (`sudo apt install zstd` - the .pkg.tar.zst compressor; the task fails loud without it)
 #
 # Note: the app also runs on Linux (`./gradlew :ComposeN-Zik:run`), pairing included
 # (keyring, or in-memory for the session when no keyring daemon is running).
-# "Sound on the PC" uses the system libvlc — install VLC first (e.g.
+# "Sound on the PC" uses the system libvlc - install VLC first (e.g.
 # `sudo apt install vlc`); the app shows the install command when it is missing.
 
 set -euo pipefail
@@ -62,7 +62,7 @@ case "${1:-build}" in
     ;;
   package)
     # The build channel (spec `spec-updater` AD-1): a packaging build never runs without an
-    # explicit channel — the Gradle tasks fail loud anyway, the script fails it earlier with
+    # explicit channel - the Gradle tasks fail loud anyway, the script fails it earlier with
     # the exact usage.
     channel="${2:-}"
     if [[ "$channel" != "stable" && "$channel" != "beta" && "$channel" != "dev" ]]; then

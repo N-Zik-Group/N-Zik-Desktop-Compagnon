@@ -100,7 +100,7 @@ jobs:
         # Flatpak resolves these libraries from its base runtime; retain the host packages for staging.
         run: |
           sudo apt-get update
-          # zstd: the .pkg.tar.zst compressor of :ComposeN-Zik:packageArch (the Arch binary package – one of
+          # zstd: the .pkg.tar.zst compressor of :ComposeN-Zik:packageArch (the Arch binary package - one of
           # the five Linux paths; the task fails loud without it)
           sudo apt-get install -y fakeroot rpm flatpak flatpak-builder libebml5 libmatroska7 libfaad2 libasound2t64 zstd
 
@@ -169,36 +169,36 @@ jobs:
           key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: gradle-${{ runner.os }}-
 
-      - name: Prepare the embedded NSIS (tools/nsis — SHA-verified, extracted for $NSIS_DIR)
+      - name: Prepare the embedded NSIS (tools/nsis - SHA-verified, extracted for $NSIS_DIR)
         # Windows Server 2025 runners omit NSIS; use the embedded toolchain after SHA-256 verification.
         run: |
           $ErrorActionPreference = 'Stop'
           if (-not (Test-Path 'tools\nsis')) {
-            Write-Error "ERROR: tools\nsis is missing from the checkout — failing loud."
+            Write-Error "ERROR: tools\nsis is missing from the checkout - failing loud."
             exit 1
           }
           $zips = Get-ChildItem -Path 'tools\nsis' -Filter 'nsis-*.zip' -File
           if ($zips.Count -ne 1) {
-            Write-Error "ERROR: expected exactly one embedded NSIS zip in tools\nsis (found $($zips.Count)) — failing loud."
+            Write-Error "ERROR: expected exactly one embedded NSIS zip in tools\nsis (found $($zips.Count)) - failing loud."
             exit 1
           }
           $zip = $zips[0]
           $shaFile = Join-Path $zip.DirectoryName ($zip.Name + '.sha256')
           if (-not (Test-Path $shaFile)) {
-            Write-Error "ERROR: no $($zip.Name).sha256 next to the embedded NSIS zip — failing loud."
+            Write-Error "ERROR: no $($zip.Name).sha256 next to the embedded NSIS zip - failing loud."
             exit 1
           }
           # The .sha256 file holds the bare SHA-256 hex (one line, no file name).
           $expected = (Get-Content $shaFile -Raw).Trim().ToLowerInvariant()
           $actual = (Get-FileHash -Algorithm SHA256 -Path $zip.FullName).Hash.ToLowerInvariant()
           if ($actual -ne $expected) {
-            Write-Error "ERROR: embedded NSIS zip SHA-256 mismatch (expected $expected, got $actual) — the tools\nsis copy is corrupt or was replaced without its .sha256 — failing loud."
+            Write-Error "ERROR: embedded NSIS zip SHA-256 mismatch (expected $expected, got $actual) - the tools\nsis copy is corrupt or was replaced without its .sha256 - failing loud."
             exit 1
           }
           Expand-Archive -Path $zip.FullName -DestinationPath "$env:RUNNER_TEMP\nsis-extract" -Force
           $tops = Get-ChildItem "$env:RUNNER_TEMP\nsis-extract" -Directory
           if ($tops.Count -ne 1) {
-            Write-Error "ERROR: the embedded NSIS zip must contain exactly one top-level folder (found $($tops.Count)) — failing loud."
+            Write-Error "ERROR: the embedded NSIS zip must contain exactly one top-level folder (found $($tops.Count)) - failing loud."
             exit 1
           }
           $top = $tops[0]
@@ -209,12 +209,12 @@ jobs:
           Move-Item -Path $top.FullName -Destination $dest
           $makensis = Join-Path $dest 'makensis.exe'
           if (-not (Test-Path $makensis)) {
-            Write-Error "ERROR: makensis.exe missing from the extracted NSIS — failing loud."
+            Write-Error "ERROR: makensis.exe missing from the extracted NSIS - failing loud."
             exit 1
           }
           & $makensis /VERSION
           if ($LASTEXITCODE -ne 0) {
-            Write-Error "ERROR: makensis /VERSION failed (exit $LASTEXITCODE) — failing loud."
+            Write-Error "ERROR: makensis /VERSION failed (exit $LASTEXITCODE) - failing loud."
             exit 1
           }
 
@@ -223,7 +223,7 @@ jobs:
         env:
           NSIS_DIR: ${{ runner.temp }}\nsis
         # PowerShell (the default run shell on Windows) does not resolve executables
-        # from the current directory — the .\ prefix is required.
+        # from the current directory - the .\ prefix is required.
         run: .\gradlew.bat :ComposeN-Zik:packageInstaller :ComposeN-Zik:packageWindowsPortable -Pchannel=dev
 
       - name: Upload the Windows artifact
@@ -282,7 +282,7 @@ jobs:
           sha256sum "${EXE}" "${DEB}" "${RPM}" "${WINZIP}" "${TAR}" "${FLATPAK}" "${ARCH}" > ../SHA256SUMS.txt
           cd ..
 
-          # The markdown SHA-256 table (the artifacts are unsigned — this is
+          # The markdown SHA-256 table (the artifacts are unsigned - this is
           # the desktop equivalent of the mobile signature-hash section).
           {
             echo "| Artifact | SHA-256 |"
@@ -332,13 +332,13 @@ jobs:
 
           ## 📦 Available Builds
 
-          - **Windows installer** (.exe) – Complete build with all components (x86_64, 64-bit only).
-          - **Debian / Ubuntu** (.deb) – Complete build for Debian-based distros (x86_64, 64-bit only).
-          - **Fedora / openSUSE / Rocky** (.rpm) – Complete build for RPM-based distros (x86_64, 64-bit only).
-          - **Arch / Manjaro / CachyOS** (.pkg.tar.zst) – Prebuilt pacman binary package, installable with `sudo pacman -U` (x86_64, 64-bit only).
-          - **Windows Portable** (.zip) – Uncompressed build, no installation needed (x86_64, 64-bit only).
-          - **Linux Portable** (.tar.gz) – Compressed build, extract and run (x86_64, 64-bit only).
-          - **Flatpak** – Flatpak build (x86_64, 64-bit only).
+          - **Windows installer** (.exe) - Complete build with all components (x86_64, 64-bit only).
+          - **Debian / Ubuntu** (.deb) - Complete build for Debian-based distros (x86_64, 64-bit only).
+          - **Fedora / openSUSE / Rocky** (.rpm) - Complete build for RPM-based distros (x86_64, 64-bit only).
+          - **Arch / Manjaro / CachyOS** (.pkg.tar.zst) - Prebuilt pacman binary package, installable with `sudo pacman -U` (x86_64, 64-bit only).
+          - **Windows Portable** (.zip) - Uncompressed build, no installation needed (x86_64, 64-bit only).
+          - **Linux Portable** (.tar.gz) - Compressed build, extract and run (x86_64, 64-bit only).
+          - **Flatpak** - Flatpak build (x86_64, 64-bit only).
 
           > ℹ️ All 7 artifacts are 64-bit only (x86_64).
 
@@ -352,7 +352,7 @@ jobs:
           ## 🔄 Update Policy
 
           - 🔴 **Dev Build**
-            - **Dev channel:** on Windows every channel is its own installation (its own folder + registry key, so dev lives beside Stable/Beta); on Linux the dev package shares the `n-zik-desktop-compagnon` package name with Stable — it REPLACES the Stable install in place, not alongside (the Flatpak keeps its own app-id, so the Flatpak dev still coexists).
+            - **Dev channel:** on Windows every channel is its own installation (its own folder + registry key, so dev lives beside Stable/Beta); on Linux the dev package shares the `n-zik-desktop-compagnon` package name with Stable - it REPLACES the Stable install in place, not alongside (the Flatpak keeps its own app-id, so the Flatpak dev still coexists).
             - **Default:** Auto-update is **enabled by default**.
             - **User options:**
               - You can **disable auto update** in **Settings > About > the update card**.
@@ -528,13 +528,13 @@ jobs:
 
             ## 📦 Available Builds
 
-            - **Windows installer** (.exe) – Complete build with all components (x86_64, 64-bit only).
-            - **Debian / Ubuntu** (.deb) – Complete build for Debian-based distros (x86_64, 64-bit only).
-            - **Fedora / openSUSE / Rocky** (.rpm) – Complete build for RPM-based distros (x86_64, 64-bit only).
-            - **Arch / Manjaro / CachyOS** (.pkg.tar.zst) – Prebuilt pacman binary package, installable with `sudo pacman -U` (x86_64, 64-bit only).
-            - **Windows Portable** (.zip) – Uncompressed build, no installation needed (x86_64, 64-bit only).
-            - **Linux Portable** (.tar.gz) – Compressed build, extract and run (x86_64, 64-bit only).
-            - **Flatpak** – Flatpak build (x86_64, 64-bit only).
+            - **Windows installer** (.exe) - Complete build with all components (x86_64, 64-bit only).
+            - **Debian / Ubuntu** (.deb) - Complete build for Debian-based distros (x86_64, 64-bit only).
+            - **Fedora / openSUSE / Rocky** (.rpm) - Complete build for RPM-based distros (x86_64, 64-bit only).
+            - **Arch / Manjaro / CachyOS** (.pkg.tar.zst) - Prebuilt pacman binary package, installable with `sudo pacman -U` (x86_64, 64-bit only).
+            - **Windows Portable** (.zip) - Uncompressed build, no installation needed (x86_64, 64-bit only).
+            - **Linux Portable** (.tar.gz) - Compressed build, extract and run (x86_64, 64-bit only).
+            - **Flatpak** - Flatpak build (x86_64, 64-bit only).
 
             > ℹ️ All 7 artifacts are 64-bit only (x86_64).
 
@@ -548,7 +548,7 @@ jobs:
             ## 🔄 Update Policy
 
             - 🔴 **Dev Build**
-              - **Dev channel:** on Windows every channel is its own installation (its own folder + registry key, so dev lives beside Stable/Beta); on Linux the dev package shares the `n-zik-desktop-compagnon` package name with Stable — it REPLACES the Stable install in place, not alongside (the Flatpak keeps its own app-id, so the Flatpak dev still coexists).
+              - **Dev channel:** on Windows every channel is its own installation (its own folder + registry key, so dev lives beside Stable/Beta); on Linux the dev package shares the `n-zik-desktop-compagnon` package name with Stable - it REPLACES the Stable install in place, not alongside (the Flatpak keeps its own app-id, so the Flatpak dev still coexists).
               - **Default:** Auto-update is **enabled by default**.
               - **User options:**
                 - You can **disable auto update** in **Settings > About > the update card**.
@@ -570,7 +570,7 @@ jobs:
             - 🚀 **Release page:** <https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon/releases/tag/v${{ needs.versioning.outputs.downstream }}-dev-${{ needs.build_time.outputs.date }}>
         run: |
           if [ -z "$WEBHOOK_URL" ]; then
-            echo "❌ The DISCORD_WEBHOOK_URL secret is not set on this repo — the release was published, the Discord notification is skipped."
+            echo "❌ The DISCORD_WEBHOOK_URL secret is not set on this repo - the release was published, the Discord notification is skipped."
             exit 1
           fi
           jq -n \

@@ -1,10 +1,10 @@
 # Maintainer: N-Zik Group
 #
-# N-Zik Desktop Compagnon — `-git` AUR entry.
+# N-Zik Desktop Compagnon - `-git` AUR entry.
 #
 # Tracks the `main` branch: clones the repository and builds the portable app-image with Gradle
 # (`:ComposeN-Zik:createDistributable`), then installs it to /opt with the .desktop menu entry ("raccourci")
-# and the icon. Always the latest state of main — no release chore needed (unlike the release-tarball
+# and the icon. Always the latest state of main - no release chore needed (unlike the release-tarball
 # entry, whose `pkgver` + `sha256sums` are bumped on every release).
 #
 # Build requirements: JDK 21 (makedepends) and network access. The first build downloads the Gradle
@@ -35,7 +35,7 @@ makedepends=(jdk21-openjdk)
 # The `${_pkgname}::` prefix pins the git clone dir: without it makepkg uses the URL basename (the
 # mixed-case GitHub repo name "N-Zik-Desktop-Compagnon"), while pkgver() and package() cd into
 # the lowercase ${_pkgname} (which would fail on a case-sensitive filesystem). Note the makepkg
-# source syntax is "name::url" — the custom name comes BEFORE the "::" separator.
+# source syntax is "name::url" - the custom name comes BEFORE the "::" separator.
 source=("${_pkgname}::git+${url}#branch=main")
 # A git source always needs an integrity entry; the tracked branch moves, so the checksum is SKIP.
 sha256sums=('SKIP')
@@ -58,7 +58,7 @@ package() {
   export GRADLE_USER_HOME="${srcdir}/.gradle-user-home"
 
   # Build the portable app-image (the Gradle wrapper auto-downloads itself + dependencies).
-  # The -git channel (spec `spec-updater` AD-1): an explicit source build — the in-app updater is
+  # The -git channel (spec `spec-updater` AD-1): an explicit source build - the in-app updater is
   # off by build (anti-downgrade: a main-branch build never offers itself a "release" update),
   # the header shows the Git badge, and the short hash (git rev-parse --short=8 HEAD) goes into
   # the version string. Outside a git checkout the build fails explicitly.
@@ -82,7 +82,7 @@ package() {
   install -Dm755 -d "${pkgdir}/usr/bin"
   ln -sf "${launcher}" "${pkgdir}/usr/bin/${pkgname}"
 
-  # Install the application icon (read straight from the repo checkout — the -git entry has source).
+  # Install the application icon (read straight from the repo checkout - the -git entry has source).
   install -Dm644 "assets/design/icon-linux.png" \
     "${pkgdir}/usr/share/icons/hicolor/256x256/apps/${_pkgname}.png"
 
