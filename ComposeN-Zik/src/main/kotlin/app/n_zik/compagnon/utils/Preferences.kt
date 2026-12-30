@@ -38,7 +38,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /*
- * The phone's preference keys (`app/it/fast4x/rimusic/utils/Preferences.kt`), same names, same defaults —
+ * The phone's preference keys (`app/it/fast4x/rimusic/utils/Preferences.kt`), same names, same defaults -
  * except the `chipSorts` / `itemSizes` maps, which are Compagnon-local: the phone keeps one preference per
  * tab (its `Preference.kt`), the PC bundles them in two maps.
  * The Compagnon keeps them in `settings.json`, next to `pairing.json` (contract §12: user settings only).
@@ -113,7 +113,7 @@ data class ChipSort(
     /**
      * The local sort of a local playlist's tracks: the phone's `PlaylistSongSortBy` names (its 14 wire
      * names) plus the phone's rewind-only `RewindTop`, which the contract serves as the phone's position
-     * order (`Custom` — the rewind playlists keep their top order in the database, so a live sort never
+     * order (`Custom` - the rewind playlists keep their top order in the database, so a live sort never
      * rewrites it).
      */
     val playlistSongSort: PlaylistSongSort
@@ -128,7 +128,7 @@ data class UserSettings(
     @SerialName(exoPlayerDiskCacheMaxSizeKey) val exoPlayerDiskCacheMaxSize: ExoPlayerDiskCacheMaxSize = ExoPlayerDiskCacheMaxSize.`2GB`,
     @SerialName(exoPlayerCustomCacheKey) val exoPlayerCustomCache: Int = 32,
     @SerialName(audioQualityFormatKey) val audioQualityFormat: AudioQualityFormat = AudioQualityFormat.Auto,
-    /** 0–1, local only (contract §8.5). */
+    /** 0-1, local only (contract §8.5). */
     @SerialName(playbackVolumeKey) val playbackVolume: Float = 1f,
     /** The per-chip sort of the library pages, keyed `page:chip` (the phone keeps one sort per tab). */
     @SerialName(chipSortsKey) val chipSorts: Map<String, ChipSort> = emptyMap(),
@@ -141,19 +141,19 @@ data class UserSettings(
     /** The PC's own "Disable scrolling text" (the phone's `disableScrollingTextKey` name is kept): stops the marquees of every text surface. */
     @SerialName(disableScrollingTextKey) val disableScrollingText: Boolean = false,
     /**
-     * The PC's own "App language": the sentinel [AppLanguage.SYSTEM] (the PC's OS locale — the
+     * The PC's own "App language": the sentinel [AppLanguage.SYSTEM] (the PC's OS locale - the
      * default) or a BCP-47 code of the phone's list; an unknown code falls back to the PC's
      * `values/` (English), never a crash.
      */
     @SerialName(languageKey) val language: String = AppLanguage.SYSTEM,
     /**
      * The phone's "Show playlist indicator" (its `playlistindicatorKey`): the song rows' "in a playlist"
-     * badge (contract 1.12.0 `Track.inPlaylist`), off by default — the phone's own default (the PC keeps
+     * badge (contract 1.12.0 `Track.inPlaylist`), off by default - the phone's own default (the PC keeps
      * the phone's defaults, user decision 2026-10-12).
      */
     @SerialName(playlistindicatorKey) val playlistIndicator: Boolean = false,
     /**
-     * The in-app updater's three-state check choice (spec `spec-updater`, AD-9, loop 2 — the
+     * The in-app updater's three-state check choice (spec `spec-updater`, AD-9, loop 2 - the
      * phone's `checkUpdateState`, replacing the v1 boolean): the wire value "on" (automatic
      * check at startup), "ask" (ask the user at startup before checking) or "off" (no startup
      * check); an unknown value reads as "on" (the default, [CheckUpdateState.fromWire]). The
@@ -171,7 +171,7 @@ data class UserSettings(
     @SerialName(changelogCacheVersionKey) val changelogCacheVersion: Int = -1,
     /** The changelog's translation language (the phone's `otherLanguageAppUpdate`): an `UpdateLanguage` BCP-47 code, "system" for the app language; an unknown code reads as "system" at the read site. */
     @SerialName(otherLanguageAppUpdateKey) val otherLanguageAppUpdate: String = "system",
-    /** The changelog translation toggle (the phone's `updateTranslationActive`); `null` = never set, and its default is the phone's — active when the app language is not English (decided at the read site). */
+    /** The changelog translation toggle (the phone's `updateTranslationActive`); `null` = never set, and its default is the phone's - active when the app language is not English (decided at the read site). */
     @SerialName(updateTranslationActiveKey) val updateTranslationActive: Boolean? = null,
     /** The phone's "Rotating album cover" (its `rotatingAlbumCoverKey`): the blurred cover background turns in 30 s. */
     @SerialName(rotatingAlbumCoverKey) val rotatingAlbumCover: Boolean = false,
@@ -189,9 +189,9 @@ data class UserSettings(
     @SerialName(swipeAnimationsNoThumbnailKey) val swipeAnimationsNoThumbnail: String = SwipeAnimationNoThumbnail.Sliding.name,
     /** The phone's cover swipe sensitivity name (its `playerSwipeSensitivityKey`); an unknown name reads as [PlayerSwipeSensitivity.Medium]. */
     @SerialName(playerSwipeSensitivityKey) val playerSwipeSensitivity: String = PlayerSwipeSensitivity.Medium.name,
-    /** The phone's mini-player "Discover" button (its `showMiniPlayerDiscoverKey`, off by default on the phone; off on the PC too — user decision 2026-10-11: the default mini-player row is the transport controls plus the audio output only). */
+    /** The phone's mini-player "Discover" button (its `showMiniPlayerDiscoverKey`, off by default on the phone; off on the PC too - user decision 2026-10-11: the default mini-player row is the transport controls plus the audio output only). */
     @SerialName(showMiniPlayerDiscoverKey) val showMiniPlayerDiscover: Boolean = false,
-    /** The phone's mini-player "Visualizer" button (its `showMiniPlayerVisualizerKey`, off by default on the phone; off on the PC too — user decision 2026-10-11). */
+    /** The phone's mini-player "Visualizer" button (its `showMiniPlayerVisualizerKey`, off by default on the phone; off on the PC too - user decision 2026-10-11). */
     @SerialName(showMiniPlayerVisualizerKey) val showMiniPlayerVisualizer: Boolean = false,
     /** The queue rows' left swipe action (the phone's `queueSwipeLeftActionKey`); an unknown name reads as [QueueSwipeAction.RemoveFromQueue]. */
     @SerialName(queueSwipeLeftActionKey) val queueSwipeLeftAction: String = QueueSwipeAction.RemoveFromQueue.name,
@@ -212,7 +212,7 @@ data class UserSettings(
     /**
      * The last home tab used, persisted on tab change (the phone's `homeScreenTabIndexKey`): `null` =
      * never written, so the [indexNavigationTab] start tab applies; any value (including 0) then takes
-     * precedence over it, as on the phone. `null` — not `0` — is the default: a persisted 0 is a valid
+     * precedence over it, as on the phone. `null` - not `0` - is the default: a persisted 0 is a valid
      * tab index and would otherwise hide the start tab on the first launch.
      */
     @SerialName(homeScreenTabIndexKey) val homeScreenTabIndex: Int? = null,
@@ -226,7 +226,7 @@ data class UserSettings(
     @SerialName(albumSwipeRightActionKey) val albumSwipeRightAction: String = AlbumSwipeAction.Bookmark.name,
     /**
      * The home's floating actions container toggle (the phone's `showFloatingIconKey`, off by default on
-     * the phone; off on the PC too — user decision 2026-10-11).
+     * the phone; off on the PC too - user decision 2026-10-11).
      */
     @SerialName(showFloatingIconKey) val showFloatingIcon: Boolean = false,
     /** The FAB's drag-repositioning x offset in px, persisted on long-press drag (the phone's `multiFloatActionIconOffsetXKey`). */
@@ -235,9 +235,9 @@ data class UserSettings(
     @SerialName(multiFloatActionIconOffsetYKey) val multiFloatActionIconOffsetY: Float = 0f,
     /**
      * The window's close button (X) behavior (spec `spec-tray-taskbar-media-controls`): the [CloseBehavior]
-     * wire string — "minimize_to_tray" (the default) hides the window to the system tray, "quit" closes
+     * wire string - "minimize_to_tray" (the default) hides the window to the system tray, "quit" closes
      * the app; an unknown value reads as the default. Only meaningful where a tray exists (Wayland hides
-     * the setting — there the X quits regardless).
+     * the setting - there the X quits regardless).
      */
     @SerialName(closeBehaviorKey) val closeBehavior: String = CloseBehavior.MinimizeToTray.wire,
     /** The app shortcuts' order, the phone's comma-separated ids (`null` = the default order). */
@@ -338,7 +338,7 @@ class Preferences(private val file: Path = CredentialStore.appDirectory().resolv
 
     init {
         // One-time migration (spec `spec-remove-ui-sync`): the old phone-mirroring sentinels are
-        // gone — `auto_pc` and `auto_tel` both resolve to the PC's OS locale, now the `system`
+        // gone - `auto_pc` and `auto_tel` both resolve to the PC's OS locale, now the `system`
 
         // sentinel. Idempotent: a fresh install or an already-migrated file decodes `system`
         // directly, and nothing is written. A pre-spec file's orphaned `lastPhoneLanguage` key is

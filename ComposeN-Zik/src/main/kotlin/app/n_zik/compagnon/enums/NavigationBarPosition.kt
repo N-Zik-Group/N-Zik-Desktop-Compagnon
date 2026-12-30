@@ -6,7 +6,7 @@ import org.jetbrains.compose.resources.StringResource
 /**
  * Port of the phone's `app/it/fast4x/rimusic/enums/NavigationBarPosition.kt` (the position of the
  * home's navigation bar), in the phone's declaration order, with its properties: [isHorizontal] is
- * the phone's — the bar is horizontal in [Top], [Bottom], [BottomFloating]; [isBottomType] /
+ * the phone's - the bar is horizontal in [Top], [Bottom], [BottomFloating]; [isBottomType] /
  * [isFloating] select the bottom positions (the phone's `Skeleton.Draw` and the FAB's extra bottom
  * space both key on them).
  */

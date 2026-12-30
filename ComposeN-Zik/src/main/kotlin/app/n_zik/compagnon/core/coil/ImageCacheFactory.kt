@@ -110,15 +110,15 @@ object ImageCacheFactory {
     }
 
     /**
-     * The external-URL avatar painter (spec `spec-updater` AD-10 — the About page's contributors'
+     * The external-URL avatar painter (spec `spec-updater` AD-10 - the About page's contributors'
      * avatars, `avatars.githubusercontent.com`): unlike [Thumbnail] / [Painter] (the phone's bridge
      * artwork), this loads a PUBLIC HTTP URL. Ktor CIO GET → `ImageIO.read` → `ImageBitmap`, a small
      * in-memory cache shared by all the cards (one fetch per avatar, process lifetime).
      *
      * The fallbacks are the phone's Coil `error` / `fallback` defaults, de-Androided to the desktop's
      * own [Thumbnail] convention: [ic_launcher_box] IMMEDIATELY for a null/blank URL (no loader
-     * delay — the desktop's thumbnail rule), the [loader] while loading, and [ic_launcher_box] on
-     * failure (one attempt per URL — no retry, the card keeps its name, the avatar is never a hole).
+     * delay - the desktop's thumbnail rule), the [loader] while loading, and [ic_launcher_box] on
+     * failure (one attempt per URL - no retry, the card keeps its name, the avatar is never a hole).
      */
     @Composable
     fun ExternalAvatarPainter(url: String?): Painter {
@@ -126,7 +126,7 @@ object ImageCacheFactory {
         val fallback = painterResource(Res.drawable.ic_launcher_box)
         if (url.isNullOrBlank()) return fallback
         var bitmap by remember(url) { mutableStateOf<ImageBitmap?>(AVATAR_CACHE[url]) }
-        // `finished` — a failed fetch must not retry on recomposition (the fallback sticks)
+        // `finished` - a failed fetch must not retry on recomposition (the fallback sticks)
         var finished by remember(url) { mutableStateOf(bitmap != null) }
         LaunchedEffect(url) {
             if (!finished) {
@@ -134,7 +134,7 @@ object ImageCacheFactory {
                 finished = true
             }
         }
-        // A local capture — a smart cast on the delegated `bitmap` property is not allowed in
+        // A local capture - a smart cast on the delegated `bitmap` property is not allowed in
         // the `remember` lambda
         val current = bitmap
         val loading = painterResource(Res.drawable.loader)
@@ -150,7 +150,7 @@ object ImageCacheFactory {
     /** The avatar cache: one `ImageBitmap` per URL, never evicted (a few dozen avatars at most). */
     private val AVATAR_CACHE = HashMap<String, ImageBitmap>()
 
-    /** The avatars' HTTP client (process lifetime, bounded timeouts — the avatars are small). */
+    /** The avatars' HTTP client (process lifetime, bounded timeouts - the avatars are small). */
     private val avatarClient: HttpClient by lazy {
         HttpClient(CIO.create {
             requestTimeout = 30_000L

@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test
 /**
  * The update-dialogs pairing gate (user request 2026-10-16): [updateDialogsVisible] shows the two
  * root update dialogs only AFTER the pairing screen, and the shared-source pin keeps the gate
- * around BOTH dialogs in `Main.kt` — dropping it for one of them, or reordering a render before
+ * around BOTH dialogs in `Main.kt` - dropping it for one of them, or reordering a render before
  * the gate, would let an update pop on top of the pairing UI again with every behavior test green.
  * The source-text idiom is `ChannelLabelSharedSourceTest`'s (the tests' working dir is the
  * `ComposeN-Zik/` module dir, so the file is read relative to it).
@@ -58,7 +58,7 @@ class UpdateDialogsPairingGateTest {
     @Test
     fun `main gates both dialogs behind the pairing state`() {
         // Shared-source pin: the gate is referenced in Main.kt and BOTH dialogs are composed
-        // after it (inside it) — a dropped gate or a render moved before the gate fails here
+        // after it (inside it) - a dropped gate or a render moved before the gate fails here
 
         // while the behavior tests alone could not catch it
         val source = File("src/main/kotlin/app/n_zik/compagnon/Main.kt").readText()

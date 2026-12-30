@@ -50,11 +50,11 @@ const val DURATION_INDICATOR_HEIGHT = 20
  * [app.n_zik.compagnon.components.player.timeline.SeekBarThin] (ThinBar),
  * [app.n_zik.compagnon.components.player.timeline.SeekBarColored] (ColoredBar),
  * [app.n_zik.compagnon.components.player.timeline.SeekBarStaticAudioWaves] (AudioWaves, the
- * deterministic per-track bars — the phone's waveform extraction is dropped: no waveform
+ * deterministic per-track bars - the phone's waveform extraction is dropped: no waveform
  * computation on the PC) and
  * [app.n_zik.compagnon.components.player.timeline.SeekBarVisualizer] (VisualizerBar, the static
- * pill waves — the phone's mic FFT is dropped). While the duration is unknown, a progress line
- * (indeterminate while the phone should be playing — the phone's `shouldBePlaying`,
+ * pill waves - the phone's mic FFT is dropped). While the duration is unknown, a progress line
+ * (indeterminate while the phone should be playing - the phone's `shouldBePlaying`,
  * `playWhenReady && state != ENDED`, phone's `utils/Player.kt` 69, true while buffering; derived from
  * the wire as `PlayerState.shouldBePlaying`: contract 1.4 `isBuffering`, 1.10.0 `playWhenReady`). The
  * wave bar's `isActive` stays the phone's `binder.player.isPlaying` (phone's 374): the wire's
@@ -66,9 +66,9 @@ const val DURATION_INDICATOR_HEIGHT = 20
  * position while the command and its delta travel. Then 8 dp and the [DurationIndicator].
  *
  * The phone's `SeekBarCustom` guard only admits `PinBar` (its exclusion list forgets nothing else,
- * so the phone's `BodiedBar` renders an empty row — a phone-side gap); per the spec the PC routes
+ * so the phone's `BodiedBar` renders an empty row - a phone-side gap); per the spec the PC routes
  * both `PinBar` and `BodiedBar` into `SeekBarCustom`, whose own BodiedBar branch is ported.
- * Dropped: the Listen Together guest lock (there is no session lock on the PC — [live] `false`
+ * Dropped: the Listen Together guest lock (there is no session lock on the PC - [live] `false`
  * makes every bar inert instead, no session to receive the seek).
  */
 @Composable

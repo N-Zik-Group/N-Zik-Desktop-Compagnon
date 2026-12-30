@@ -28,7 +28,7 @@ class AppInfoTest {
         // THIS mapping (not the install identity): stable and beta share the base (the beta
 
         // tests against the stable user's real data), dev / debug / git are isolated. The
-        // mapping is the storage contract — a drift forces re-pairings or strands data
+        // mapping is the storage contract - a drift forces re-pairings or strands data
         assertEquals("N-Zik Desktop Compagnon", AppInfo.dataName("stable"))
         assertEquals("N-Zik Desktop Compagnon", AppInfo.dataName("beta"))
         assertEquals("N-Zik Desktop Compagnon DEV", AppInfo.dataName("dev"))

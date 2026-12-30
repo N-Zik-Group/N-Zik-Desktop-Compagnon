@@ -20,12 +20,12 @@ import kotlinx.coroutines.asCoroutineDispatcher
  * Single source of truth for every named thread/dispatcher in the app (issue #606).
  *
  * Ported in full from the phone app's `app.n_zik.android.utils.coroutines.NzikDispatchers`: same
- * names, same shape. `VISUALIZER` and the Room executors are ported as well — reserved for later
+ * names, same shape. `VISUALIZER` and the Room executors are ported as well - reserved for later
  * use on the PC (no visualizer, no database yet); lazy + daemon, no thread until first access.
  * `UI` is `Dispatchers.Main`, resolved to the Swing EDT by kotlinx-coroutines-swing.
  *
  * Process-lifetime singleton: threads are daemon and never explicitly closed here or by any
- * caller — closing a process-lifetime executor from a scope/cleanup path kills it for the rest
+ * caller - closing a process-lifetime executor from a scope/cleanup path kills it for the rest
  * of the process (the phone's `Threads.close()`-in-`onDestroy` bug this design avoids).
  *
  * Deliberate deviation from the phone: the exception handlers log the exception's simple name
@@ -34,10 +34,10 @@ import kotlinx.coroutines.asCoroutineDispatcher
  */
 object NzikDispatchers {
 
-    /** Thread 1 — UI & gestures. Always Dispatchers.Main. */
+    /** Thread 1 - UI & gestures. Always Dispatchers.Main. */
     val UI: CoroutineDispatcher = Dispatchers.Main
 
-    /** Thread 2 — Audio & playback. Single thread: guarantees ordering. Absorbs the former
+    /** Thread 2 - Audio & playback. Single thread: guarantees ordering. Absorbs the former
      *  `PlaybackDispatchers.STREAM_RESOLVER`. The libvlc `player.*` calls go through vlcj's
      *  `player.submit`, on vlcj's own thread; the `timeMs()` status probe runs on this
      *  playback thread.
@@ -48,26 +48,26 @@ object NzikDispatchers {
         Executors.newSingleThreadExecutor(namedThreadFactory("nzik-playback")).asCoroutineDispatcher()
     }
 
-    /** Thread 3a — Visualizer FFT capture. Single thread: serializes access to the native
+    /** Thread 3a - Visualizer FFT capture. Single thread: serializes access to the native
      *  `Visualizer` shared per sessionId (thread-safe by construction, not by locking).
      *  Reserved: the PC has no visualizer yet. */
     val VISUALIZER: CoroutineDispatcher by lazy {
         Executors.newSingleThreadExecutor(namedThreadFactory("nzik-visualizer")).asCoroutineDispatcher()
     }
 
-    /** Thread 3b — CPU-bound media work: cover palette extraction, morphing-shape math,
+    /** Thread 3b - CPU-bound media work: cover palette extraction, morphing-shape math,
      *  bitmap work, seek-bar wave sampling. Isolated from VISUALIZER's continuous loop and
      *  from DATA. */
     val MEDIA: CoroutineDispatcher by lazy {
         Executors.newFixedThreadPool(2, indexedThreadFactory("nzik-media")).asCoroutineDispatcher()
     }
 
-    /** Thread 5 — Network & disk IO: album art, song info, downloads, `pairing.json` / `settings.json`. */
+    /** Thread 5 - Network & disk IO: album art, song info, downloads, `pairing.json` / `settings.json`. */
     val DATA: CoroutineDispatcher = Dispatchers.IO
 
-    /** Named, bounded Room query executor — same off-main behavior as Room's internal default,
+    /** Named, bounded Room query executor - same off-main behavior as Room's internal default,
      *  just visible by name in the profiler traces. Wrapped in a plain `Executor` SAM (not exposed
-     *  as the underlying `ExecutorService`) so a caller cannot cast it to call `.shutdown()` —
+     *  as the underlying `ExecutorService`) so a caller cannot cast it to call `.shutdown()` -
      *  this object is process-lifetime and must never be closed.
      *  Reserved: the PC has no database yet. */
     val ROOM_QUERY_EXECUTOR: Executor by lazy {
@@ -75,7 +75,7 @@ object NzikDispatchers {
         Executor { runnable -> pool.execute(runnable) }
     }
 
-    /** Named, bounded Room transaction executor — see [ROOM_QUERY_EXECUTOR]. */
+    /** Named, bounded Room transaction executor - see [ROOM_QUERY_EXECUTOR]. */
     val ROOM_TX_EXECUTOR: Executor by lazy {
         val pool = Executors.newFixedThreadPool(4, indexedThreadFactory("nzik-room-tx"))
         Executor { runnable -> pool.execute(runnable) }
@@ -89,7 +89,7 @@ object NzikDispatchers {
      * its siblings) and a [CoroutineExceptionHandler] that turns an otherwise unhandled
      * exception (which on the JVM kills the pool thread or silently ends sibling coroutines)
      * into a `java.util.logging` entry. The scope itself is still never cancelled by this
-     * helper — callers that used to cancel their scope keep doing so on the returned
+     * helper - callers that used to cancel their scope keep doing so on the returned
      * [CoroutineScope].
      *
      * @param dispatcher the exact dispatcher this scope must run on (never changed by this helper)

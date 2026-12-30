@@ -152,7 +152,7 @@ class AppearanceState(initial: Appearance) {
     /**
      * Port of `setDynamicPalette` (`MainActivity.kt` 1170-1300): with the phone's `Dynamic` palette, the
      * palette of the current track's cover ([bitmap], read through the phone), or the dynamic palette of
-     * N-Zik's violet when there is no cover, in the phone's mode — dark for `Dark` / `PitchBlack` / a dark
+     * N-Zik's violet when there is no cover, in the phone's mode - dark for `Dark` / `PitchBlack` / a dark
      * `System`, with the `PitchBlack` black backgrounds. Since contract 1.10.0 the palette name and mode
      * are the phone's ([settings], `ui.settings`); another palette name keeps the static palette of
      * [computeAppearance] (the phone returns early). The global palette changes in one step; the player's
@@ -209,7 +209,7 @@ class AppearanceState(initial: Appearance) {
  * accent) and `CustomColor` (its custom colour, not in the contract) take N-Zik's violet dynamic palette in
  * the phone's dark / light mode; `Customized` (its custom colour set, not in the contract) falls back to
  * the default palette (`colorPaletteOf`). In `PitchBlack` the phone's preference listener blackens the
- * static palette (`MainActivity.kt` 1517-1525: black backgrounds, white text) — the PC mirrors the
+ * static palette (`MainActivity.kt` 1517-1525: black backgrounds, white text) - the PC mirrors the
  * phone's changes, so it applies the same.
  */
 fun staticColorPaletteOf(settings: UiSettings, isSystemInDarkTheme: Boolean): ColorPalette {
@@ -236,7 +236,7 @@ private fun staticColorPaletteBase(name: ColorPaletteName, mode: ColorPaletteMod
 
 /**
  * Port of `computeAppearance` (`MainActivity.kt` 1085-1125): the phone's palette name and mode ([settings],
- * contract 1.10.0 `ui.settings`; the phone's defaults `Dynamic` / `Dark` without it — its static start,
+ * contract 1.10.0 `ui.settings`; the phone's defaults `Dynamic` / `Dark` without it - its static start,
  * `DefaultDarkColorPalette`, until the first cover), Rubik without font padding, thumbnails at 12 dp (at
  * most 25 %), artists in a circle (48 dp), UI at 25 dp (at most 40 %).
  */
@@ -259,7 +259,7 @@ fun computeAppearance(fontFamily: FontFamily, settings: UiSettings = UiSettings(
 /**
  * The state of the window's navigation pages (spec `spec-settings-navigation` NAV-2 / NAV-4 / NAV-7 /
  * NAV-10): the settings page (with its sub-tab), the update sub-page of it, the "Serveur PC" page. The
- * pages replace the home content, one at a time — opening one closes the other and resets the settings
+ * pages replace the home content, one at a time - opening one closes the other and resets the settings
  * tab to Général (the phone's destination recreation); the update page stacks over the settings page and
  * back lands on its About tab (the settings page stays open). Pure and [internal] so it is testable;
  * [MainActivity] owns the instance.
@@ -274,7 +274,7 @@ internal data class NavPageState(
         /** All the pages closed (the home). */
         val closed = NavPageState()
 
-        /** The About sub-tab, the last one (NAV-3) — the 7-tab bar (spec
+        /** The About sub-tab, the last one (NAV-3) - the 7-tab bar (spec
          * `spec-fill-pc-ui-gaps-settings` inserted User Interface / Player appearance after Général). */
         const val ABOUT_TAB = 6
     }
@@ -306,7 +306,7 @@ internal data class NavPageState(
     /**
      * The window's back (NAV-7): the update sub-page first, then the settings page (the tab reset to
      * Général) or the Serveur PC page; `null` when no page is open (the caller goes on to the queue,
-     * the player or the detail page — [backStep]).
+     * the player or the detail page - [backStep]).
      */
     fun back(): NavPageState? =
         when {
@@ -322,13 +322,13 @@ internal data class NavPageState(
  * [AppHeader], the home ([HomeScreen]: library tabs and floating navigation bar), the player sheet in its
  * palette fade (the [MiniPlayer] floating above the navigation bar, the full [Player] opened from it), the
  * mini-player's queue overlay, the menu sheet, the toasts. PC only: the connection banners, the
- * navigation pages — the "Serveur PC" page ([PhonePanel]) and the settings page ([SettingsScreen], its
- * About tab and its update sub-page [UpdateScreen]), opened from the header — and the toasts of the
+ * navigation pages - the "Serveur PC" page ([PhonePanel]) and the settings page ([SettingsScreen], its
+ * About tab and its update sub-page [UpdateScreen]), opened from the header - and the toasts of the
  * PC's own player ([localPlayback], story 12).
  *
  * The dynamic palette follows the current track's cover (`setDynamicPalette` on each track change).
  * The open page ([CollectionHeader], the phone's album / artist / playlist route) lives here so the header
- * shows its back button; a navigation page does too (its [NavPageState] here) — the header's back arrow
+ * shows its back button; a navigation page does too (its [NavPageState] here) - the header's back arrow
  * closes the innermost page. The back (story 11c): the window's Escape key ([LocalBackDispatcher]) and
  * the mouse's back button close, in order, the menu, the navigation pages (the update page, then the
  * settings or the Serveur PC page), the queue, the player, the page ([backStep]).
@@ -337,7 +337,7 @@ internal data class NavPageState(
  * ([LocalBottomBarOffset]); on release they snap in 150 ms to shown or hidden. Off while the player or the
  * queue is open; opening the player brings them back in 800 ms.
  * Since contract 1.10.0 (`ui.settings`): the phone's UI settings are read at session start and on each
- * `libraryChanged`; the PC consumes only `topN` from that read — its palette, page / tab transitions and
+ * `libraryChanged`; the PC consumes only `topN` from that read - its palette, page / tab transitions and
  * every other appearance setting stay the PC's coded defaults. The PC's own navigation bar stays the
  * phone's default floating bar (so the toasts, loader and mini-player shadow keep its offsets), and the
  * phone's `disableNavigationBackStack` is not mirrored (the PC's back always walks its page stack).
@@ -361,7 +361,7 @@ fun MainActivity(
     var showPlayer by remember { mutableStateOf(false) }
     var showQueueOverlay by remember { mutableStateOf(false) }
     // The navigation pages (spec `spec-settings-navigation` NAV-2 / NAV-4 / NAV-7): the settings page
-    // (with its sub-tab), the update sub-page, the Serveur PC page — they replace the home content
+    // (with its sub-tab), the update sub-page, the Serveur PC page - they replace the home content
     var pages by remember { mutableStateOf(NavPageState.closed) }
     var detail by remember { mutableStateOf<CollectionHeader?>(null) }
     val preferences = LocalPreferences.current
@@ -406,7 +406,7 @@ fun MainActivity(
     }
     val systemDark = isSystemInDarkTheme()
 
-    // Since 1.7.3 (feature `library.live`): the phone's library moved — the loaded lists of the
+    // Since 1.7.3 (feature `library.live`): the phone's library moved - the loaded lists of the
     // invalidated family re-read (coalesced in the lists)
     LaunchedEffect(repository, lists) {
         if (SessionContract.FEATURE_LIBRARY_LIVE in repository.features) {
@@ -462,9 +462,9 @@ fun MainActivity(
     // sheet subtree stays composed until the animated leave has settled (its `shouldComposePlayerSheet`)
 
     // Each presentation fades in with the 300 ms appear fade (its `appearAlpha`, the 2 heavy frames
-    // skipped first — the mini-player keeps its last track so the whole slide + fade stays visible)
+    // skipped first - the mini-player keeps its last track so the whole slide + fade stays visible)
 
-    // The leave is the phone's animated `dismiss()` — the sheet slides below the screen while the
+    // The leave is the phone's animated `dismiss()` - the sheet slides below the screen while the
     // dismissed-zone alpha fades it (its `miniPlayerDismissAlpha`, linear across the travel)
 
     // It never vanishes in place; a presentation after an in-flight leave resumes the pop from
@@ -493,7 +493,7 @@ fun MainActivity(
         if (mediaPresent) {
             sheetComposed = true
         } else {
-            // The leave: the phone's animated `dismiss()` (its default spring) — the sheet slides
+            // The leave: the phone's animated `dismiss()` (its default spring) - the sheet slides
             // below the screen while the alpha fades it; the subtree is removed once settled
             sheetDismiss.animateTo(1f, spring())
             sheetComposed = false
@@ -526,8 +526,8 @@ fun MainActivity(
         pages = pages.closeAll()
     }
 
-    // A tray app shortcut (Home / Songs / Albums / Artists / Playlists): back home — the player and
-    // the queue closed — then the shortcut's tab, if any, handed to the home screen
+    // A tray app shortcut (Home / Songs / Albums / Artists / Playlists): back home - the player and
+    // the queue closed - then the shortcut's tab, if any, handed to the home screen
 
     // The shortcuts without a PC destination only re-showed the window (the tray did that) and are
     // dropped here
@@ -554,7 +554,7 @@ fun MainActivity(
     val playerQueueState = remember { mutableStateOf(false) }
     LaunchedEffect(showPlayer) { if (!showPlayer) playerQueueState.value = false }
 
-    // Back: one step per press — the menu, the overlays drawn over the pages (queue, player's queue, player),
+    // Back: one step per press - the menu, the overlays drawn over the pages (queue, player's queue, player),
     // then the navigation pages, then the open page
     val onBackPress: () -> Boolean = {
         val step = backStep(
@@ -711,7 +711,7 @@ fun MainActivity(
                     )
                 }
                 // The navigation pages replace the home (the connection banner and the lists are
-                // hidden with it — like the phone's destinations replacing the home content)
+                // hidden with it - like the phone's destinations replacing the home content)
 
                 // The phone's page transition (its `transitionEffect`, `ui.settings` since 1.10.0) between
                 // the home and the navigation pages, keyed on which page shows
@@ -784,7 +784,7 @@ fun MainActivity(
             }
 
             // The mini-player's bottom padding (the phone's `Skeleton.kt` 317-332): above the bar when it
-            // is shown — the home's navigation bar (reported by [HomeScreen]) or the settings page's
+            // is shown - the home's navigation bar (reported by [HomeScreen]) or the settings page's
 
             // sub-tab bar (the Serveur PC page and the update page have none)
 
@@ -816,7 +816,7 @@ fun MainActivity(
                             .fillMaxSize()
                             .graphicsLayer {
                                 // The phone's sheet alpha (its commit 765d811): the 300 ms appear fade x
-                                // the dismissed-zone fade — the linear fade across the dismissed travel
+                                // the dismissed-zone fade - the linear fade across the dismissed travel
 
                                 // Its `miniPlayerDismissAlpha` follows the leave's spring and the pop's tween
                                 alpha = appearAlpha.value * (1f - sheetDismiss.value)
@@ -859,7 +859,7 @@ fun MainActivity(
 
 /**
  * The PC's effective UI settings of the `GET /ui/settings` wire read (spec `spec-remove-ui-sync`): each
- * fetch applies [UiSettings.toPcEffective] — only the phone's `topN` carries over, every other field
+ * fetch applies [UiSettings.toPcEffective] - only the phone's `topN` carries over, every other field
  * stays the coded PC default (the wire's appearance fields are decoded but never mirrored). Fetched at
  * session start and on each `libraryChanged` (contract §10.5); a failed read (or a phone without the
  * feature) keeps the last value, the coded defaults until the first successful read.

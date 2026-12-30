@@ -44,7 +44,7 @@ sealed interface LibraryResult<out T> {
 
 /**
  * Outcome of a library write (contract §10.2, since 1.7), decided from the status and error `code`.
- * The `200` answers carry the resulting state — the source of truth of the UI's optimistic update.
+ * The `200` answers carry the resulting state - the source of truth of the UI's optimistic update.
  */
 sealed interface WriteResult {
     /** `200` of `POST /library/songs/{id}/like`. */
@@ -162,7 +162,7 @@ interface LibraryApi {
 
     /**
      * `GET /library/cache` (contract §10, since 1.7.1): the phone's disk caches, used vs configured
-     * cap. `null` on any non-`200` answer (unreachable, error, revocation) — the UI hides its bar;
+     * cap. `null` on any non-`200` answer (unreachable, error, revocation) - the UI hides its bar;
      * the §6.2 revocation confirmation rides on the main library reads.
      */
     suspend fun cacheSpace(address: ServerAddress, deviceToken: String): LibraryCache?
@@ -170,13 +170,13 @@ interface LibraryApi {
     /**
      * `GET /library/rewind` (contract §10, since 1.7.2, feature `library.rewind`): the phone's Month /
      * Year / All row state. `null` on any non-`200` answer (unreachable, error, revocation, a phone
-     * before 1.7.2) — the UI hides its row.
+     * before 1.7.2) - the UI hides its row.
      */
     suspend fun rewindState(address: ServerAddress, deviceToken: String): RewindState?
 
     /**
      * `GET /library/dislikeMode` (contract §10, since 1.7.2, feature `library.dislikeMode`): the
-     * phone's "disliked" mode per collection. `null` on any non-`200` answer — the UI keeps its
+     * phone's "disliked" mode per collection. `null` on any non-`200` answer - the UI keeps its
      * pre-1.7.2 display (its default: the mode enabled, its chips shown).
      */
     suspend fun dislikeMode(address: ServerAddress, deviceToken: String): DislikeMode?
@@ -186,7 +186,7 @@ interface LibraryApi {
 
     /**
      * `GET /ui/settings` (contract §10.5, since 1.10.0, feature `ui.settings`): the phone's UI settings.
-     * `null` on any non-`200` answer — the PC keeps the phone's defaults.
+     * `null` on any non-`200` answer - the PC keeps the phone's defaults.
      */
     suspend fun uiSettings(address: ServerAddress, deviceToken: String): UiSettings? = null
 

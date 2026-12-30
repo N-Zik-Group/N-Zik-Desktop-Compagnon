@@ -37,7 +37,7 @@ import kotlinx.serialization.Serializable
 import org.jetbrains.compose.resources.painterResource
 
 /**
- * A contributor of the N-Zik project (spec `spec-updater` AD-10 — port of the phone's
+ * A contributor of the N-Zik project (spec `spec-updater` AD-10 - port of the phone's
  * `Developer` model, its Gson `@SerializedName` swapped for kotlinx.serialization's
  * `@SerialName`, the same JSON field names: the embedded `contributors.json`).
  */
@@ -117,7 +117,7 @@ fun DeveloperCard(developer: Developer) {
                     )
 
                     if (developer.contributions != null) {
-                        // The phone's `favoritesIcon` (a secondary decorative colour) — the desktop
+                        // The phone's `favoritesIcon` (a secondary decorative colour) - the desktop
                         // palette's closest member is the accent
                         val color = colorPalette().accent.copy(alpha = 0.8f)
 

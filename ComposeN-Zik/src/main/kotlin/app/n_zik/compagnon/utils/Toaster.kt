@@ -43,7 +43,7 @@ import org.jetbrains.compose.resources.painterResource
 /**
  * Port of the phone's `Toaster` (`app/kreate/android/me/knighthat/utils/Toaster.kt`): the short messages of
  * the app, typed ([Type]: colours and icon) and shown one after the other at the bottom centre, 109 dp up
- * as with the phone's floating navigation bar — the bar the PC always draws (adaptation).
+ * as with the phone's floating navigation bar - the bar the PC always draws (adaptation).
  *
  * The phone draws them with the `Toasty` library (`toast_layout.xml`, `toast_frame.9.png`): a pill tinted
  * with the type's colour at 90 % (the frame's alpha), 25 × 11 dp of padding, a 24 dp icon tinted with the
@@ -131,7 +131,7 @@ object Toaster {
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 // Adaptation: the phone's `isFloatingBarActive()` (`Toaster.kt` 99-106) raises the toasts 109 dp only
-                // with a floating bar; the PC always draws that bar (frozen on the phone's defaults), so always 109 dp —
+                // with a floating bar; the PC always draws that bar (frozen on the phone's defaults), so always 109 dp -
 
                 // the phone's own `navigationBarPosition` would put the toasts over the PC's bar
                 .padding(bottom = toastBottomPaddingDp(floatingBar = true).dp),
@@ -196,7 +196,7 @@ object Toaster {
  * does. This compose version applies them in neither its non-composable `getString` nor its composable
  * `stringResource` without format arguments, so they are applied
  * at the call site. An argument that does not match (wrong count / type) leaves the raw message, which
- * is what the phone's own `String.format` would not do either — a visible, unformatted line is safer
+ * is what the phone's own `String.format` would not do either - a visible, unformatted line is safer
  * than a crash.
  */
 internal fun formatText(message: String, vararg formatArgs: Any): String =

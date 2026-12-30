@@ -137,7 +137,7 @@ class MessageFormatTest {
     @Test
     fun `formatMessage applies the args to a real resource`() = runBlocking {
         // The phone's `added_to_dislikes` is "Disliked %s" in English; with the l10n strings the
-        // resolved language depends on the JVM locale — locale-agnostic: the argument must be
+        // resolved language depends on the JVM locale - locale-agnostic: the argument must be
 
         // applied (no raw `%s` left) whatever the resolved language is.
         val result = formatMessage(Res.string.library_dislikes_added, "«X»")

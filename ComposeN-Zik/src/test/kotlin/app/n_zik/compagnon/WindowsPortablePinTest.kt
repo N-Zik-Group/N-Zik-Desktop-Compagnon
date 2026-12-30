@@ -8,12 +8,12 @@ import org.junit.jupiter.api.Test
 /**
  * The Windows portable zip contract (spec `spec-windows-portable-zip`) lives in build config that
  * no other test path touches: a renamed `linuxPackageName` (the zip reuses the channel's package
- * base — the dev channel keeps its own `-dev` base, AD-8) would desynchronize the zip name from
+ * base - the dev channel keeps its own `-dev` base, AD-8) would desynchronize the zip name from
  * the other six app assets of the channel, and a helper drift in the channel rename would
- * corrupt the name — all with a green build. The build exposes the effective archive name
+ * corrupt the name - all with a green build. The build exposes the effective archive name
  * (`windows.portable.zipName` in `ComposeN-Zik/build.gradle.kts`, same pattern as `linux.portable.zipName`)
  * so this test pins it. Channel-aware: stable/debug keep the catalog base byte-identical, beta /
- * dev / git carry the channel suffix right after the base version — `build.sh package beta|dev`
+ * dev / git carry the channel suffix right after the base version - `build.sh package beta|dev`
  * runs `:ComposeN-Zik:test -Pchannel=…`, so a channel-blind pin reds those builds. (The zip ITSELF is
  * Windows-host only; the NAME is channel-derived and pinned on every host.)
  */
@@ -36,7 +36,7 @@ class WindowsPortablePinTest {
     }
 
     // The test-side copy of the build's single rename helper (the [ChannelArtifactNameTest]
-    // idiom — the copy pins the documented semantics, the build's own values pin its implementation)
+    // idiom - the copy pins the documented semantics, the build's own values pin its implementation)
 
     private fun versionBoundaryIndex(fileName: String, base: String): Int {
         var from = 0
@@ -66,14 +66,14 @@ class WindowsPortablePinTest {
 
     @Test
     fun `the zip name is the frozen package base with the windows portable suffix`() {
-        // The dev channel keeps its OWN package base (AD-8 — a parallel product): the frozen
+        // The dev channel keeps its OWN package base (AD-8 - a parallel product): the frozen
         // install identity is the base name, dev adds its -dev suffix
         assertEquals(
             "n-zik-desktop-compagnon",
             pkgName().removeSuffix("-dev"),
             "the catalog-derived linux.packageName base is the frozen install identity (dev adds its -dev suffix)",
         )
-        // The zip reuses the channel's package base — the same base the other app assets of the
+        // The zip reuses the channel's package base - the same base the other app assets of the
         // channel share (the Linux portable zip, the installer and the packages all derive from it)
         assertTrue(zipName.startsWith("${pkgName()}-"), "the windows portable zip base name must be the channel-aware package name: $zipName")
         assertTrue(zipName.endsWith("-windows-portable.zip"), "the windows portable zip keeps its -windows-portable.zip suffix: $zipName")
@@ -88,7 +88,7 @@ class WindowsPortablePinTest {
             zipName,
             "the windows portable zip name is <package base>-<version>[channel suffix]-windows-portable.zip",
         )
-        // Stable / debug: no channel suffix — the name is the package base + catalog base version
+        // Stable / debug: no channel suffix - the name is the package base + catalog base version
         if (channelSuffix.isEmpty()) {
             assertEquals("${pkgName()}-$baseVersion-windows-portable.zip", zipName, "stable/debug: the zip name is byte-identical (no channel suffix)")
         }

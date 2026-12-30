@@ -28,7 +28,7 @@ import org.junit.jupiter.api.Test
 /**
  * The PC's effective UI settings fetch-and-apply (spec `spec-remove-ui-sync`): each read of
  * `GET /ui/settings` (session start, then per `libraryChanged`) applies [UiSettings.toPcEffective]
- * — only the phone's `topN` carries over, the wire's appearance fields stay at the coded defaults,
+ * - only the phone's `topN` carries over, the wire's appearance fields stay at the coded defaults,
  * and a failed read keeps the last value.
  */
 class UiSettingsHolderTest {

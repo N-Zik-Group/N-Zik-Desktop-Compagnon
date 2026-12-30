@@ -8,10 +8,10 @@ import org.jetbrains.compose.resources.StringResource
 
 /**
  * Port of `OnDeviceSongSortBy` (phone's `app/it/fast4x/rimusic/enums/OnDeviceSongSortBy.kt` 10-26):
- * the five sort options of the phone's "On device" songs tab, in the phone's order — Title
+ * the five sort options of the phone's "On device" songs tab, in the phone's order - Title
  * (`sort_title`, `text`), Date Added (`sort_date_added`, `calendar`), Artist (`sort_artist`,
  * `artist`), Duration (`sort_duration`, `time`), Album (`sort_album`, `album`). Each maps to the
- * existing [SongSort] wire value it sorts by ([songSort]) — spec `spec-fill-pc-ui-gaps-menus`
+ * existing [SongSort] wire value it sorts by ([songSort]) - spec `spec-fill-pc-ui-gaps-menus`
  * écart 1 (the "On device" chip offers these five, not the twelve `SongSortBy`).
  */
 enum class OnDeviceSongSortBy(

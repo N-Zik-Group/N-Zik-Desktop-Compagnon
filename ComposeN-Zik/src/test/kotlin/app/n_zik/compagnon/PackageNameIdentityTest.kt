@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test
 /**
  * The installer name, install directory, Start-menu entry and Control-Panel (uninstall) entry all
  * come from the version catalog's `nzikPackageName`; the app's own identity is `AppInfo.NAME`
- * (window title, `%APPDATA%` data directory, Credential Manager target). They must stay aligned — a
+ * (window title, `%APPDATA%` data directory, Credential Manager target). They must stay aligned - a
  * silent divergence would ship an installation named differently from the running app.
  */
 class PackageNameIdentityTest {

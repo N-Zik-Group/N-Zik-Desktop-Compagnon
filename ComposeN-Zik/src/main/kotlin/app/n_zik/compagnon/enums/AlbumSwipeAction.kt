@@ -7,7 +7,7 @@ import org.jetbrains.compose.resources.StringResource
 /**
  * Port of the phone's `app/it/fast4x/rimusic/enums/AlbumSwipeAction.kt` (the swipe actions of the
  * Albums cards, spec `spec-fill-pc-ui-gaps-home` #61), in the phone's declaration order.
- * [getStateIcon] is the phone's revealed-background icon — the [Bookmark] heart fills with the
+ * [getStateIcon] is the phone's revealed-background icon - the [Bookmark] heart fills with the
  * bookmarked state, [NoAction] reveals nothing. (The phone passes a nullable bookmark timestamp;
  * the PC's contract carries the boolean [bookmarkedState].)
  */

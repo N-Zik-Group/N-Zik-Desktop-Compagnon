@@ -5,7 +5,7 @@ import org.jetbrains.compose.resources.StringResource
 
 /**
  * Port of the phone's `app/n_zik/android/enums/PlayerSwipeSensitivity.kt`: the horizontal swipe
- * sensitivity on the player's cover, the accumulated drag distance (px) before the action fires —
+ * sensitivity on the player's cover, the accumulated drag distance (px) before the action fires -
  * the phone's `Player.kt` 1218-1241: right = previous, left = next. [textId] is the phone's
  * settings-entry label of the level (the player-swipe-sensitivity selector of the PC's
  * Player-appearance tab).

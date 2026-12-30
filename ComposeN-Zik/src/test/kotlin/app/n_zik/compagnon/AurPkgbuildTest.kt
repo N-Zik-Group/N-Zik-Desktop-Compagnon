@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test
 
 /**
  * The two AUR packages (the release-tarball entry and the `-git` entry) are the Arch/Manjaro/CachyOS
- * install path. They live in the repo (under `packaging/`) and are NOT built by Gradle — an AUR
+ * install path. They live in the repo (under `packaging/`) and are NOT built by Gradle - an AUR
  * build fetches them. This test pins the identity of both so a silent drift (a renamed package, a
  * dropped `vlc` dependency, a broken source URL) fails the build instead of shipping a broken AUR
  * entry. It also pins that the shared Linux icon is committed (jpackage needs it for the .deb/.rpm).
@@ -75,13 +75,13 @@ class AurPkgbuildTest {
             "git entry must clone the main branch into the pinned ${'$'}{_pkgname} dir (name::url order)"
         )
         assertTrue(text.contains(":ComposeN-Zik:createDistributable"), "git entry must build the app-image with Gradle")
-        // The module rename moved the jpackage output dir — pin the _appimage line too, so a
+        // The module rename moved the jpackage output dir - pin the _appimage line too, so a
         // silent layout drift fails the build instead of shipping a broken -git package.
         assertTrue(
             text.contains("_appimage=\"ComposeN-Zik/build/compose/binaries/main/app/\${_appdir}\""),
             "git entry must consume the app-image at the pinned jpackage path"
         )
-        // Loop 2 (spec `spec-updater` AD-1): the -git entry builds the -git channel explicitly —
+        // Loop 2 (spec `spec-updater` AD-1): the -git entry builds the -git channel explicitly -
         // the in-app version then carries the commit hash and the badge is "Git"
         assertTrue(text.contains("-Pchannel=git"), "git entry must build with -Pchannel=git (the explicit-channel discipline)")
         assertTrue(text.contains("jdk21-openjdk"), "git entry must require JDK 21 (jdk21-openjdk) as a makedep")
@@ -128,8 +128,8 @@ class AurPkgbuildTest {
                 text.contains("ln -sf") && text.contains("usr/bin/\${pkgname}"),
                 "$label: must create the /usr/bin/<pkgname> launcher symlink"
             )
-            // The /opt install dir must be the lowercase package name — the same location the .deb/.rpm
-            // use (jpackage --linux-package-name) — so all four Linux install paths agree.
+            // The /opt install dir must be the lowercase package name - the same location the .deb/.rpm
+            // use (jpackage --linux-package-name) - so all four Linux install paths agree.
             val optDir = if (file == releasePkgbuild) "\${pkgdir}/opt/\${pkgname}" else "\${pkgdir}/opt/\${_pkgname}"
             assertTrue(text.contains(optDir), "$label: must install under /opt/<package name> (the .deb/.rpm /opt dir)")
             // The menu category must stay Audio (matching the .deb/.rpm .desktop, fed by jpackage --linux-menu-group).

@@ -13,7 +13,7 @@ private val log = Logger.getLogger("PeriodicRunner")
  * coroutine is cancelled.
  *
  * Ported from the phone app's `app.n_zik.android.utils.coroutines.runPeriodically`: it replaces
- * a dedicated `ScheduledThreadPool` — the loop is bound to the caller's scope, so cancelling
+ * a dedicated `ScheduledThreadPool` - the loop is bound to the caller's scope, so cancelling
  * that scope (the owner's teardown) stops it and leaves no thread behind. An exception thrown
  * by [action] is logged and does not stop the loop.
  *

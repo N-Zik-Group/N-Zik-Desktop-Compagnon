@@ -5,7 +5,7 @@ import org.jetbrains.compose.resources.StringResource
 
 /**
  * Port of the phone's `app/it/fast4x/rimusic/enums/PlayerTimelineType.kt`: the player's timeline styles,
- * in the phone's declaration order ([Wavy] is the phone's default — the one the PC renders today).
+ * in the phone's declaration order ([Wavy] is the phone's default - the one the PC renders today).
  * [textId] is the phone's settings-entry label of the style (the Timeline selector of the PC's
  * Player-appearance tab).
  */

@@ -10,10 +10,10 @@ import androidx.compose.ui.input.key.type
 /**
  * The PC's back (story 11c): the phone's system back, as the window's Escape key and the mouse's back
  * button. Each press closes one thing, in the phone's order: the menu sheet, then the sheets drawn over the
- * pages — the queue overlay, the full player's inline queue, the full player (the phone's sheets handle
- * the back above its NavHost) — then the navigation page (spec `spec-settings-navigation` NAV-7: the
+ * pages - the queue overlay, the full player's inline queue, the full player (the phone's sheets handle
+ * the back above its NavHost) - then the navigation page (spec `spec-settings-navigation` NAV-7: the
  * update sub-page, then the settings or the Serveur PC page), then the open page (album, artist, playlist),
- * then — after a title / logo click, which pushes the phone's home route — the page that click left
+ * then - after a title / logo click, which pushes the phone's home route - the page that click left
  * ([BackStep.HomeReturn], one level).
  * Open (pass 5, not verified at runtime): Escape while the header's DropdownMenu or a dialog is open is
  * consumed by them first only when they hold the focus; the window handler does not know of them.

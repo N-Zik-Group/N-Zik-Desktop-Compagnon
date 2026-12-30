@@ -17,7 +17,7 @@ const val TIME_UNSET: Long = Long.MIN_VALUE + 1
  * position and duration, polled once per frame while [active]. The phone reads its player; here the position
  * is extrapolated from the last WS anchor (contract §7), never sent anywhere, and frozen while the session is
  * not live ([live]: the phone's state is then unknown). The duration is the phone's player's live duration
- * (contract 1.5, [PlayerState.playerDurationMs]) — [TIME_UNSET] while the player does not know it yet, so the
+ * (contract 1.5, [PlayerState.playerDurationMs]) - [TIME_UNSET] while the player does not know it yet, so the
  * bar and the time labels show `--:--` exactly like the phone until the stream is loaded.
  */
 @Composable

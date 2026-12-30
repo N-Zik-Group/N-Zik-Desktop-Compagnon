@@ -21,7 +21,7 @@ import app.n_zik.compagnon.components.theme.shimmer
 
 /**
  * Port of the phone's `shimmerEffect` (`app/it/fast4x/rimusic/utils/Modifier.kt` 25-56): a loading
- * effect that goes from top left to bottom right in 2000 ms — a diagonal [Brush.linearGradient]
+ * effect that goes from top left to bottom right in 2000 ms - a diagonal [Brush.linearGradient]
  * (`background1` → `shimmer` at 30 % alpha → `background1`) translating with an animated offset, the
  * phone's `FastOutLinearInEasing` (the `initialValue` is captured before the first layout, while the
  * size is still zero: the first sweep starts at 0, as on the phone). The phone's radio-loading

@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 /**
- * The home's navigation bar positions ([NavigationBarPosition]) — the phone's `isHorizontal` (the
+ * The home's navigation bar positions ([NavigationBarPosition]) - the phone's `isHorizontal` (the
  * bar is horizontal in Top, Bottom, BottomFloating), `isBottomType` (the bottom positions, which
  * slide with the home's bottom bar offset) and `isFloating` (the floating bar only).
  */

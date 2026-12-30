@@ -33,7 +33,7 @@ enum class ArtworkKind {
 
 /**
  * Cache key of an artwork: the same id under two kinds is two different images, and so is the same image
- * asked at two sizes. [size] is the side asked for (`size` of contract §10.1), bounded to 64–1200 px.
+ * asked at two sizes. [size] is the side asked for (`size` of contract §10.1), bounded to 64-1200 px.
  */
 data class ArtworkKey(val kind: ArtworkKind, val id: String, val size: Int = LibraryContract.ARTWORK_SIZE_PX) {
     companion object {
@@ -42,7 +42,7 @@ data class ArtworkKey(val kind: ArtworkKind, val id: String, val size: Int = Lib
         fun artist(artistId: String, size: Int = LibraryContract.ARTWORK_SIZE_PX) = ArtworkKey(ArtworkKind.Artist, artistId, bounded(size))
         fun playlist(playlistId: String, size: Int = LibraryContract.ARTWORK_SIZE_PX) = ArtworkKey(ArtworkKind.Playlist, playlistId, bounded(size))
 
-        /** Contract §10.1: 64–1200 px. */
+        /** Contract §10.1: 64-1200 px. */
         fun bounded(size: Int): Int = size.coerceIn(LibraryContract.ARTWORK_SIZE_MIN_PX, LibraryContract.ARTWORK_SIZE_MAX_PX)
     }
 }

@@ -90,7 +90,7 @@ fun main() {
 
     // A parallel player would play the phone's track twice (SingleInstance)
     if (SingleInstance.isDuplicate()) return
-    // The tray/menu icon's session tint (one small dconf read — the startup thread is free for it,
+    // The tray/menu icon's session tint (one small dconf read - the startup thread is free for it,
     // the composition is not; Linux-only, a no-op on Windows)
     primeMenuTint()
     runApplication()
@@ -107,9 +107,9 @@ private fun runApplication() = application {
     val windowController = remember { WindowController() }
     val taskbar = remember { createTaskbarMediaControls(windowController, ::exitApplication) }
     // The frozen matrix's WIN_NO_SESSION / MPRIS Stopped rows: the media surface exists (disabled)
-    // from start-up, before any session starts — a first-session attach then reuses it
+    // from start-up, before any session starts - a first-session attach then reuses it
     remember { taskbar.setupPlatform() }
-    // The taskbar's thumbnail toolbar must be (re)added BEFORE the window's re-show — the taskbar's
+    // The taskbar's thumbnail toolbar must be (re)added BEFORE the window's re-show - the taskbar's
     // thumbnail button reads the stored toolbar only when it (re)creates itself on the show
 
     // (live-verified 2026-10-11); showAndFocus invokes this right before setVisible(true)
@@ -118,7 +118,7 @@ private fun runApplication() = application {
     // after the window's first frame
 
     // Compose's Tray turns its Painter icon into an AWT image, and that conversion needs the
-    // Compose graphics implementation — the window's scene registers it on its first frame
+    // Compose graphics implementation - the window's scene registers it on its first frame
 
     // Composing it at the application's first composition (before any frame) dies with
     // "No Compose UI graphics implementation is registered" (observed live on Windows)
@@ -149,7 +149,7 @@ private fun runApplication() = application {
         // The desktop layout's floor (Spotify's), capped to the screen the window opens on
         remember(window) { applyWindowMinimumSize(window) }
         // The window's first frame registers the Compose graphics implementation the tray's icon
-        // conversion needs (see trayReady) — the tray composes only once a frame has been drawn
+        // conversion needs (see trayReady) - the tray composes only once a frame has been drawn
         LaunchedEffect(window) {
             withFrameNanos { }
             trayReady = true
@@ -159,12 +159,12 @@ private fun runApplication() = application {
             // background color
 
             // A resize then never exposes the layer defaults (black canvas clear, light Swing
-            // "Panel.background" — the black / white flash)
+            // "Panel.background" - the black / white flash)
             App(awtWindow = window, preferences = preferences, taskbar = taskbar)
         }
     }
     // The system tray, application level (not window content); a no-op where the platform has no
-    // tray (Wayland) — composed once the first frame has registered the graphics implementation
+    // tray (Wayland) - composed once the first frame has registered the graphics implementation
     if (trayReady) {
         TraySetup(windowController = windowController, preferences = preferences, onQuit = ::exitApplication)
     }
@@ -173,7 +173,7 @@ private fun runApplication() = application {
 @Composable
 fun App(
     awtWindow: AwtWindow,
-    // Hoisted to the application scope (the tray and the close-button decision share it — see runApplication)
+    // Hoisted to the application scope (the tray and the close-button decision share it - see runApplication)
     preferences: Preferences,
     // The system media surface (frozen spec): one per process, attached to each session repository
     taskbar: TaskbarMediaControls,
@@ -187,12 +187,12 @@ fun App(
     val client = remember { BridgeClient() }
     val wsClient = remember { BridgeSession.httpClient() }
     // The updater's settings binding (spec `spec-updater` AD-6): its state lives in `settings.json`
-    // — the desktop equivalent of the phone's global `appContext().preferences` (attached once)
+    // - the desktop equivalent of the phone's global `appContext().preferences` (attached once)
     remember { Updater.attach(preferences) }
     // The dialog's cancelled flag is re-armed to its default on every launch (the phone's
-    // `NewUpdateAvailableDialog.kt` L105 — `!IS_AUTOUPDATE`, here `!updaterEnabled`)
+    // `NewUpdateAvailableDialog.kt` L105 - `!IS_AUTOUPDATE`, here `!updaterEnabled`)
 
-    // The persisted `updateCancelled` setting is WRITE-ONLY, like on the phone — it is never read
+    // The persisted `updateCancelled` setting is WRITE-ONLY, like on the phone - it is never read
     // back, so a dismissal only cancels the dialog for THIS run, not across launches
     remember { NewUpdateAvailableDialog.isCancelled = !AppVersion.updaterEnabled }
     val audioCache = remember { AudioCache(maxBytes = { preferences.settings.value.songCacheMaxBytes }) }
@@ -225,7 +225,7 @@ fun App(
     // it, an unknown one falls back to the PC's `values/`
     val settings by preferences.settings.collectAsState()
     // The pairing state drives the update-dialogs gate (the root update dialogs wait for the
-    // pairing screen to be over — user request 2026-10-16, see [updateDialogsVisible])
+    // pairing screen to be over - user request 2026-10-16, see [updateDialogsVisible])
     val pairingState by controller.state.collectAsState()
     // Synchronous first apply during the root's first composition, before [BridgeScreen] reads the
     // tag: no startup null → tag re-key.
@@ -242,11 +242,11 @@ fun App(
     // channels (not debug / -git)
 
     // - On: the non-forced check, unless the dialog was cancelled during THIS run (the
-    //   in-memory flag only — the phone's rule; the persisted setting is write-only and never
+    //   in-memory flag only - the phone's rule; the persisted setting is write-only and never
 
     //   suppresses the startup check across launches)
 
-    // - Ask: the phone's full `CheckForUpdateDialog` (its `Skeleton.kt` call site, ported 1:1 —
+    // - Ask: the phone's full `CheckForUpdateDialog` (its `Skeleton.kt` call site, ported 1:1 -
     //   the loop-2 closure replaced the v1 themed confirmation with the phone's own dialog:
 
     //   info card + Check / Cancel / Turn off)
@@ -254,12 +254,12 @@ fun App(
     // - Off: nothing.
 
     // The provenance block (spec `spec-arch-binary-package-release`): a pacman /opt install
-    // without the release marker is an AUR install — the AUR entry owns the update, so no
+    // without the release marker is an AUR install - the AUR entry owns the update, so no
 
     // startup check at all (same treatment as the git channel)
 
     // The block composition (it may spawn the package-manager probes) never runs on the
-    // composition thread — off to the DATA thread
+    // composition thread - off to the DATA thread
 
     // And it is short-circuited before the probe when the build is not updater-enabled or the
     // mode is not package-managed (loop 2 G13)
@@ -320,7 +320,7 @@ fun App(
             // The AWT window background follows the same animated color as the root Box below: the
             // pixels the OS erases while the window is resized then match the app, including
 
-            // during a palette fade — instead of flashing until the next frame. The apply runs
+            // during a palette fade - instead of flashing until the next frame. The apply runs
             // only when the color actually changed: the palette fade repaints every frame, and the AWT
 
             // tree walk behind applyWindowBackground (idempotent, set up once in main) is not
@@ -371,9 +371,9 @@ fun App(
                     // settings (PitchBlack) reach them through the appearance state
                     CompositionLocalProvider(app.n_zik.compagnon.bridge.state.LocalUiSettings provides appearanceState.uiSettings) {
                         // The update dialogs wait for the pairing screen to be over (user request
-                        // 2026-10-16): while the state is not [PairingState.Paired] — the pairing
+                        // 2026-10-16): while the state is not [PairingState.Paired] - the pairing
 
-                        // screen (Unpaired / Validating / Revoked) or the startup Starting phase —
+                        // screen (Unpaired / Validating / Revoked) or the startup Starting phase -
                         // they are not composed
 
                         // Their own state (the object-level isActive / isCancelled) survives the
@@ -382,7 +382,7 @@ fun App(
                         // on the paired screen, never on top of the pairing UI
                         if (updateDialogsVisible(pairingState)) {
                             NewUpdateAvailableDialog.Render()
-                            // The "ask" startup dialog (spec AD-9, the phone's `CheckForUpdateDialog` —
+                            // The "ask" startup dialog (spec AD-9, the phone's `CheckForUpdateDialog` -
                             // the v1 confirmation is gone)
 
                             // The phone's info card + Check / Cancel / Turn off, active once at startup
@@ -403,7 +403,7 @@ fun App(
  * screen is over. While the app is on the pairing UI ([PairingState.Unpaired] /
  * [PairingState.Validating] / [PairingState.Revoked]) or still settling ([PairingState.Starting]),
  * an update detected at startup waits in the dialogs' own (object-level) state and pops as soon
- * as the state reaches [PairingState.Paired] — any status: the paired screen, not the pairing one.
+ * as the state reaches [PairingState.Paired] - any status: the paired screen, not the pairing one.
  */
 internal fun updateDialogsVisible(state: PairingState): Boolean = state is PairingState.Paired
 

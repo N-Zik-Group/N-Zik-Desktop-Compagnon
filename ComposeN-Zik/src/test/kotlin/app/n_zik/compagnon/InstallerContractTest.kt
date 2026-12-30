@@ -10,24 +10,24 @@ import org.junit.jupiter.api.Test
  * The Windows installer contract is pure NSIS text + a PowerShell one-liner: a makensis script
  * that changes the registry identity, drops an exit code, or stops relaying the elevated child's
  * code would desync the in-app updater helper (which interprets exactly those codes) with a green
- * build — and no other test path reads the .nsi. This test parses the script (and the helper's
+ * build - and no other test path reads the .nsi. This test parses the script (and the helper's
  * source) directly, the same idiom as [LinuxPackagePinTest] (the tests' working dir is the
  * `ComposeN-Zik/` module dir, so the files are read relative to it).
  *
  * Contract (the NSIS header documents it): the registry product-info key is
- * `Software\N-Zik\DesktopCompagnon\${CHANNEL}` (per-user under HKCU, global under HKLM — the
+ * `Software\N-Zik\DesktopCompagnon\${CHANNEL}` (per-user under HKCU, global under HKLM - the
  * identity is per channel x per scope); the emitted exit codes are
  *   0 = success; 1 = user cancelled / not done yet (incl. the running-app guard); 2 = remove
  *   chosen (the install is gone by design); 3 = install failure; 4 = elevated child vanished
  *   (death detected via the PID file + OpenProcess + GetExitCodeProcess, or no PID file within
  *   the grace); 1223 = UAC declined.
  * The helper in `UpdateDownloadManager.windowsInstallScript` names 0 / 1 / 2 / 1223 explicitly
- * and writes the failure marker for ANY other code — so the pins are: the emitted set is exactly
+ * and writes the failure marker for ANY other code - so the pins are: the emitted set is exactly
  * the documented set, every code the helper names is emittable, and the only unnamed emitted
  * codes are the documented install-failure (3) and vanished-child (4) codes.
  *
  * The in-app install detection (spec `spec-windows-portable-zip` D1) discriminates the NSIS
- * install from the portable extract on the uninstaller marker — so the marker write side is
+ * install from the portable extract on the uninstaller marker - so the marker write side is
  * contract too: the uninstaller is ALWAYS written at the exact path the detection reads
  * (`$INSTDIR\Uninstall <product>.exe`), the per-scope registry `InstallDir` is recorded, and
  * the scope defaults place the install in the product-named dir.
@@ -55,7 +55,7 @@ class InstallerContractTest {
 
     /**
      * The body of a named NSIS function (between `Function <name>` and its `FunctionEnd`).
-     * The word boundary after the name anchors the match to an EXACT name — a bare
+     * The word boundary after the name anchors the match to an EXACT name - a bare
      * indexOf("Function $name") would let a future `Function Shortcuts` resolve into
      * `Function ShortcutsShow`'s body (or vice versa).
      */
@@ -78,7 +78,7 @@ class InstallerContractTest {
     /**
      * The codes the ELEVATED CHILD writes to the propagation files (`$EXITCODE_OUT` for the
      * installer + the uninstaller's direct `FileWrite`). The non-elevated parent relays them
-     * (`SetErrorLevel $R2` after `FileRead`ing the file — the relay is pinned in the exit-code
+     * (`SetErrorLevel $R2` after `FileRead`ing the file - the relay is pinned in the exit-code
      * test), so these are emitted exit codes too.
      */
     private val propagationWrites: Set<Int> by lazy {
@@ -144,8 +144,8 @@ class InstallerContractTest {
 
     @Test
     fun `the uninstaller marker contract the in-app detection relies on is pinned`() {
-        // spec `spec-windows-portable-zip` D1 (review 2 — VG2-1): the in-app detection
-        // discriminates the NSIS install from the portable extract on the uninstaller marker —
+        // spec `spec-windows-portable-zip` D1 (review 2 - VG2-1): the in-app detection
+        // discriminates the NSIS install from the portable extract on the uninstaller marker -
 
         // if the installer stops writing it at the exact path the detection reads, every real
         // install would misdetect as portable with a green build. The write side is the
@@ -188,17 +188,17 @@ class InstallerContractTest {
         )
         assertTrue(
             nsiText.contains("!insertmacro MUI_PAGE_DIRECTORY"),
-            "the directory page is offered (editable) — the custom-dir installs the registry cross-check covers"
+            "the directory page is offered (editable) - the custom-dir installs the registry cross-check covers"
         )
     }
 
     /**
-     * The shortcuts page (spec `spec-installer-shortcuts-launch` D1/D4/D5): ONE checkbox —
-     * "Create shortcuts (Start Menu and Desktop)" — ON by default, between the directory page
+     * The shortcuts page (spec `spec-installer-shortcuts-launch` D1/D4/D5): ONE checkbox -
+     * "Create shortcuts (Start Menu and Desktop)" - ON by default, between the directory page
      * and the install-files page; the install section creates the shortcuts only under the
      * `SHORTCUTS` gate, and the OFF branch DELETES the existing Desktop + Start Menu shortcuts
      * (the upgrade path: an install with shortcuts, upgraded with the box off, must not keep
-     * the old `.lnk` files). The checkbox is read in the page's LEAVE callback (distro quirk —
+     * the old `.lnk` files). The checkbox is read in the page's LEAVE callback (distro quirk -
      * the leave fires on the Next click while the dialog still exists), and the silent path
      * defaults `SHORTCUTS="1"` in `.onInit` (`/S` skips the pages).
      */
@@ -217,18 +217,18 @@ class InstallerContractTest {
         )
         assertTrue(
             nsiText.contains("StrCpy \$SHORTCUTS \"1\""),
-            "the silent install path keeps shortcuts ON by default (SHORTCUTS = \"1\" in .onInit — /S skips the pages)"
+            "the silent install path keeps shortcuts ON by default (SHORTCUTS = \"1\" in .onInit - /S skips the pages)"
         )
         assertTrue(
             nsisFunction("ShortcutsShow").contains("\${NSD_SetState} \$R4 \${BST_CHECKED}"),
-            "the shortcut checkbox is created CHECKED by default (NSD_SetState to BST_CHECKED in ShortcutsShow — the leave alone cannot prove the default)"
+            "the shortcut checkbox is created CHECKED by default (NSD_SetState to BST_CHECKED in ShortcutsShow - the leave alone cannot prove the default)"
         )
         assertTrue(
             nsisFunction("ShortcutsLeave").contains("NSD_GetState"),
-            "the shortcut checkbox must be read in the page's LEAVE callback (distro quirk — a GetState after the show reads a destroyed dialog)"
+            "the shortcut checkbox must be read in the page's LEAVE callback (distro quirk - a GetState after the show reads a destroyed dialog)"
         )
         // The ON branch creates both shortcuts; the OFF branch deletes the existing ones
-        // Pattern: \$\{If\} \$SHORTCUTS == "1"(.*?)\$\{EndIf\} — a raw string interpolates
+        // Pattern: \$\{If\} \$SHORTCUTS == "1"(.*?)\$\{EndIf\} - a raw string interpolates
 
         // $identifiers, so the literal \$ before the var name is written as \ + ${'$'}
         val block = Regex("""\$\{If\} \${'$'}SHORTCUTS == "1"(.*?)\$\{EndIf\}""", RegexOption.DOT_MATCHES_ALL)
@@ -261,24 +261,24 @@ class InstallerContractTest {
             offBranch.contains("RMDir \"\$SMPROGRAMS\\N-Zik\""),
             "the OFF branch also removes the (now empty) Start Menu group directory (the same operations the uninstaller does)"
         )
-        // The elevated child RE-SHOWS the page (D5 — consistent with the scope / directory
+        // The elevated child RE-SHOWS the page (D5 - consistent with the scope / directory
         // re-show, no state propagation): the show function must not branch on the elevation
 
         // flag to skip it (a skip here would silently drop the user's choice on a global install)
         assertTrue(
             !nsisFunction("ShortcutsShow").contains("ELEVATED"),
-            "the shortcuts page must re-show in the elevated child (no ELEVATED branch that skips it — the user re-confirms after the UAC relaunch, same pattern as \$INSTDIR)"
+            "the shortcuts page must re-show in the elevated child (no ELEVATED branch that skips it - the user re-confirms after the UAC relaunch, same pattern as \$INSTDIR)"
         )
-        // UPDATE_FLOW (spec edge-case matrix): the page is STILL OFFERED on /UPDATE — only the
+        // UPDATE_FLOW (spec edge-case matrix): the page is STILL OFFERED on /UPDATE - only the
         // finish page branches on IS_UPDATE, never the shortcuts page
         assertTrue(
             !nsisFunction("ShortcutsShow").contains("IS_UPDATE"),
-            "the shortcuts page is still offered on /UPDATE (no IS_UPDATE branch that skips it — the updater flow keeps the user's shortcut choice)"
+            "the shortcuts page is still offered on /UPDATE (no IS_UPDATE branch that skips it - the updater flow keeps the user's shortcut choice)"
         )
-        // The UNINSTALL row (unchanged by this feature — the pin guards the regression): the
+        // The UNINSTALL row (unchanged by this feature - the pin guards the regression): the
         // uninstaller deletes both shortcuts if present (Delete is a no-op when absent). Scoped
 
-        // to the uninstall section — a whole-file contains would be satisfied by the
+        // to the uninstall section - a whole-file contains would be satisfied by the
         // install-side OFF-branch Deletes above
         val uninstallSection = nsisSection("Uninstall")
         assertTrue(
@@ -293,10 +293,10 @@ class InstallerContractTest {
 
     /**
      * The finish page (spec `spec-installer-shortcuts-launch` D2/D3): a custom nsDialogs page
-     * replacing the MUI finish page — the "Launch <product>" checkbox is ON by default and
+     * replacing the MUI finish page - the "Launch <product>" checkbox is ON by default and
      * offered OUTSIDE the `/UPDATE` flow only (the updater helper relaunches the app after
-     * exit 0 — its own running-guard; a visible checkbox would add a redundant relaunch
-     * race). The launch is an async `Exec` of `$INSTDIR\${LAUNCHER_NAME}` (NOT `ExecWait` —
+     * exit 0 - its own running-guard; a visible checkbox would add a redundant relaunch
+     * race). The launch is an async `Exec` of `$INSTDIR\${LAUNCHER_NAME}` (NOT `ExecWait` -
      * the installer must return exit 0 to the helper immediately) and the exit-0 write to the
      * propagation file stays in the leave.
      */
@@ -304,30 +304,30 @@ class InstallerContractTest {
     fun `the finish page is custom and offers the launch checkbox only outside the updater flow`() {
         assertFalse(
             nsiText.contains("MUI_PAGE_FINISH"),
-            "the MUI finish page is replaced by the custom page — MUI_FINISHPAGE_RUN's checkbox is a compile-time define and cannot be conditionally hidden at runtime for /UPDATE"
+            "the MUI finish page is replaced by the custom page - MUI_FINISHPAGE_RUN's checkbox is a compile-time define and cannot be conditionally hidden at runtime for /UPDATE"
         )
         assertTrue(
             nsiText.contains("Page custom FinishShow FinishLeave"),
-            "the finish page must be a custom nsDialogs page (FinishShow/FinishLeave — the checkbox is read in the leave)"
+            "the finish page must be a custom nsDialogs page (FinishShow/FinishLeave - the checkbox is read in the leave)"
         )
-        // It must be the LAST page — the wizard frame shows the Finish button only on the final
+        // It must be the LAST page - the wizard frame shows the Finish button only on the final
         // page (no button handling in the custom finish page)
         val finishPagePos = nsiText.indexOf("Page custom FinishShow FinishLeave")
         val instfilesPos = nsiText.indexOf("!insertmacro MUI_PAGE_INSTFILES")
         assertTrue(
             instfilesPos in 0 until finishPagePos,
-            "the finish page must come AFTER the install-files page (it is the last page — the Finish button depends on it)"
+            "the finish page must come AFTER the install-files page (it is the last page - the Finish button depends on it)"
         )
         val show = nsisFunction("FinishShow")
         // The /UPDATE branch: informational labels only, NO launch checkbox
         val updateBranch = show.substringAfter("\${If} \$IS_UPDATE == \"1\"").substringBefore("\${Else}")
         assertFalse(
             updateBranch.contains("NSD_CreateCheckBox"),
-            "on /UPDATE the finish page must show NO launch checkbox (the updater helper relaunches the app after exit 0 — its own running-guard)"
+            "on /UPDATE the finish page must show NO launch checkbox (the updater helper relaunches the app after exit 0 - its own running-guard)"
         )
         assertTrue(
             updateBranch.contains("NSD_CreateLabel"),
-            "on /UPDATE the finish page is an informational label only (the page still shows — it is the finish)"
+            "on /UPDATE the finish page is an informational label only (the page still shows - it is the finish)"
         )
         // The non-/UPDATE branch: the launch checkbox, ON by default
         val offUpdateBranch = show.substringAfter("\${Else}")
@@ -338,20 +338,20 @@ class InstallerContractTest {
         assertTrue(
             offUpdateBranch.contains("NSD_CreateCheckBox") &&
                 offUpdateBranch.contains("\${NSD_SetState} \$R4 \${BST_CHECKED}"),
-            "the launch checkbox is created and CHECKED by default (NSD_SetState to BST_CHECKED — not merely present)"
+            "the launch checkbox is created and CHECKED by default (NSD_SetState to BST_CHECKED - not merely present)"
         )
         // The leave: the launch gated on the checkbox + the exit-0 write
         val leave = nsisFunction("FinishLeave")
         assertTrue(
             leave.contains("\${If} \$IS_UPDATE != \"1\""),
-            "the finish leave never reads the launch checkbox on /UPDATE (the IS_UPDATE guard — paired with the show's LAUNCH_APP reset, the never-launch guarantee cannot be dropped by removing one side alone)"
+            "the finish leave never reads the launch checkbox on /UPDATE (the IS_UPDATE guard - paired with the show's LAUNCH_APP reset, the never-launch guarantee cannot be dropped by removing one side alone)"
         )
         val gate = "\${If} \$LAUNCH_APP == \"1\""
         assertTrue(
             leave.contains(gate),
             "the launch must run only when the launch checkbox was checked (the LAUNCH_APP gate)"
         )
-        // The launch line as PLAIN TEXT (the same idiom as the registry pins above — a regex on
+        // The launch line as PLAIN TEXT (the same idiom as the registry pins above - a regex on
         // the \$-carrying path is escape-fragile): Exec '"$INSTDIR\${LAUNCHER_NAME}"'
         val execLine = "Exec '\"${'$'}INSTDIR\\${'$'}{LAUNCHER_NAME}\"'"
         assertTrue(
@@ -364,11 +364,11 @@ class InstallerContractTest {
         )
         assertTrue(
             !leave.contains("ExecWait"),
-            "the launch must be async (Exec) — the installer returns exit 0 to the updater helper immediately"
+            "the launch must be async (Exec) - the installer returns exit 0 to the updater helper immediately"
         )
         assertTrue(
             leave.contains("StrCpy \$EXITCODE_OUT \"0\"") && leave.contains("Call WriteExitCode"),
-            "the exit-0 write to the propagation file stays in the finish leave (the updater helper consumes exit 0 — the elevated child's primary channel)"
+            "the exit-0 write to the propagation file stays in the finish leave (the updater helper consumes exit 0 - the elevated child's primary channel)"
         )
     }
 }

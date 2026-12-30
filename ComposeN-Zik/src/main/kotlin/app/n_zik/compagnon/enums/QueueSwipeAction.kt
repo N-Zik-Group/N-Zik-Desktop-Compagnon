@@ -10,10 +10,10 @@ import org.jetbrains.compose.resources.StringResource
 
 /**
  * Port of the phone's `app/it/fast4x/rimusic/enums/QueueSwipeAction.kt`: the swipe action of the queue
- * rows, in the phone's declaration order. [getStateIcon] is the phone's icon of the revealed background —
+ * rows, in the phone's declaration order. [getStateIcon] is the phone's icon of the revealed background -
  * its `SwipeableQueueItem` passes the track's tri-state like and download state (its
  * `DownloadedStateMedia`): an active download shows the progress, a downloaded track the `downloaded`
- * icon, and the [Favourite] heart follows the tri-state (its `showDisliked` flag is always on here —
+ * icon, and the [Favourite] heart follows the tri-state (its `showDisliked` flag is always on here -
  * with the phone's "disliked" mode off the wire never carries a disliked track). [textId] is the phone's
  * settings-entry label of the action (the swipe-action selectors of the PC's User-interface tab).
  */

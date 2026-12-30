@@ -70,7 +70,7 @@ class PeriodicRunnerTest {
         // The KDoc pins `scheduleWithFixedDelay` semantics: the next tick starts only when the
         // action finishes. A slow action (20 virtual seconds) with a 10 s interval must delay
 
-        // the next call by the action's duration — nothing would catch that if the loop were
+        // the next call by the action's duration - nothing would catch that if the loop were
         // `scheduleAtFixedRate`.
         val callTimes = mutableListOf<Long>()
         var slowAction = true

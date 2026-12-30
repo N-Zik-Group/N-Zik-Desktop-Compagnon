@@ -15,7 +15,7 @@ private val log = Logger.getLogger("WindowBackground")
  * AWT system property (Windows toolkit) that makes AWT erase the pixels exposed by a window
  * resize natively, with each component's background color, as soon as the OS reports the new
  * size. Without it, Windows shows the window class's white brush and the compositor's black
- * fill on the new area until the next Compose frame (the white / black resize flash — known
+ * fill on the new area until the next Compose frame (the white / black resize flash - known
  * Compose Desktop behaviour, JetBrains issues CMP-3420 / CMP-7700). Read once when the AWT
  * toolkit loads, so it must be set before the first window is created.
  */

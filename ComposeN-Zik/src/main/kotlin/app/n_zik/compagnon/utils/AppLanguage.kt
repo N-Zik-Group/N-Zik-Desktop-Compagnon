@@ -8,12 +8,12 @@ import kotlinx.coroutines.flow.asStateFlow
 /**
  * The single locale authority of the Compagnon.
  *
- * The PC's own "App language" setting — [SYSTEM] (the PC's OS locale, the default) or a BCP-47 code
- * of the phone's list — is resolved into ONE locale tag ([resolveLanguageTag]) and applied at
+ * The PC's own "App language" setting - [SYSTEM] (the PC's OS locale, the default) or a BCP-47 code
+ * of the phone's list - is resolved into ONE locale tag ([resolveLanguageTag]) and applied at
  * runtime ([applyTag]): `Locale.setDefault` plus a bump of [appliedTag], the composition root's
  * recomposition key (`stringResource` is not locale-state-tracked on desktop). Nothing ever
  * requires an app restart; an absent or unparseable tag keeps the OS locale, and an unknown code
- * falls back to the PC's `values/` (English) through the resource lookup — never a crash.
+ * falls back to the PC's `values/` (English) through the resource lookup - never a crash.
  */
 object AppLanguage {
 
@@ -93,7 +93,7 @@ object AppLanguage {
      * The phone's 48 languages as picker entries (code → endonym). The codes are the phone's
      * `Languages.code` verbatim (`iw`, `in`, `sr-CS`…): the JVM normalizes the legacy ones
      * (`iw` → `he`, `in` → `id`) through [Locale.forLanguageTag]. The endonyms are each
-     * language's own standard name — static on the PC (no per-locale strings, no wire); the
+     * language's own standard name - static on the PC (no per-locale strings, no wire); the
      * phone's `System` entry is covered by [SYSTEM] and stays out of the list.
      */
     val LANGUAGES: List<Pair<String, String>> = listOf(
