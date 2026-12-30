@@ -1,39 +1,42 @@
 name: 💡 Feature request
-description: Suggest an idea to help us improve N-Zik Desktop Compagnon
+description: Suggest an improvement to pairing, browsing or playback on Windows or Linux.
 title: "[Feature]: "
 labels: ["enhancement"]
 assignees:
   - NEVARLeVrai
+
 body:
   - type: markdown
     attributes:
       value: |
-        ****
-        ### 💡 READ BEFORE SUBMITTING 💡
+        ### 💡 Feature request
 
-        Thanks for taking the time to suggest an idea for N-Zik Desktop Compagnon!
-        In-depth details will help us understand your vision and implement it better.
+        📝 [Issue guide](https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon/issues/28) · 🔎 [Search open and closed issues](https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon/issues?q=is%3Aissue) · 📋 [Browse issue views](https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon/issues/views)
 
-        **Remember: the phone stays the source of truth.** If your idea needs the phone app to expose something new (a new API endpoint, a new field, a new phone-side feature), it must first land in the [N-Zik phone repo](https://github.com/N-Zik-Group/N-Zik) — check there before submitting here.
-        ****
+        Explain what you want to do, who would benefit and why.
+
+        The phone manages the library and playback. If your idea needs a new phone feature, API route or field, request it first in [N-Zik Mobile](https://github.com/N-Zik-Group/N-Zik/issues/new/choose).
+
+        > **This issue is public.** Never share pairing codes, QR codes or device tokens. Remove personal data, credentials, device identifiers and network addresses from logs and screenshots.
+        > [Report security vulnerabilities privately](https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon/security/advisories/new).
 
   - type: checkboxes
     id: prerequisites
     attributes:
-      label: 📝 Before submitting
-      description: Please verify the following step before submitting your request.
+      label: ✅ Before you submit
+      description: Use a short, specific title and keep the labels assigned by the form.
       options:
-        - label: I have checked for already existing feature requests.
+        - label: I searched open and closed issues for similar requests.
           required: true
 
   - type: checkboxes
     id: impact-assessment
     attributes:
-      label: 📊 Impact Assessment
-      description: Would this feature benefit many users or is it a niche use case?
+      label: 📊 Who would benefit?
+      description: Choose the option that best describes the audience for this change.
       options:
-        - label: "This would benefit many users"
-        - label: "This is for a specific/niche use case"
+        - label: This would benefit many users
+        - label: This would help people with a specific use case
 
   - type: markdown
     attributes:
@@ -43,50 +46,42 @@ body:
   - type: textarea
     id: app-information
     attributes:
-      label: 🪟 App Information (Optional)
-      description: Companion version, Windows version, and the phone's N-Zik version — if this request is tied to a specific setup or a contract feature.
-      placeholder: |
-        Companion: v0.1.0 (or commit hash)
-        Windows: Windows 11 24H2
-        N-Zik (phone): 5.0.0-f
+      label: 💻 Companion and phone (optional)
+      description: Include the companion version or commit, Windows or Linux version and phone app version if the request depends on a specific setup or Bridge feature.
     validations:
       required: false
 
   - type: textarea
     id: problem-statement
     attributes:
-      label: 🎯 Problem Statement
-      description: What problem does this feature solve? What's your use case?
-      placeholder: |
-        I want to do '...' because '...', and currently I can only do '...'
+      label: 🎯 Problem
+      description: What are you trying to do? Explain what gets in the way and who else is affected.
+      placeholder: I switch between two outputs and need to open the player each time.
     validations:
       required: true
 
   - type: textarea
     id: suggested-solution
     attributes:
-      label: ✨ Description or Suggested Solution
-      description: Describe the feature/solution you'd like. A clear and concise description of what you want to happen.
-      placeholder: |
-        Add a '...' button in the '...' menu to allow users to '...'
+      label: ✨ Suggested solution
+      description: Describe the change and how someone would use it.
+      placeholder: Let me switch outputs from the tray menu.
     validations:
       required: true
 
   - type: textarea
     id: alternatives
     attributes:
-      label: 🔄 Alternatives
-      description: Describe alternatives you've considered. A clear and concise description of any alternative solutions or features you've considered.
-      placeholder: |
-        Currently, I have to '...' which is '...', or use another app to '...'
+      label: 🔄 Alternatives (optional)
+      description: What workarounds or other approaches have you considered? What are their limits?
     validations:
       required: false
 
   - type: textarea
     id: related-links
     attributes:
-      label: 🔗 Related Links & References (Optional)
-      description: Add links to similar features in other apps, mockups, wireframes, or any other references that help understand this feature request.
+      label: 🔗 Related links and examples (optional)
+      description: Link to similar features, public examples, mockups or wireframes.
     validations:
       required: false
 

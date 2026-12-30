@@ -1,5 +1,5 @@
-name: 👾 Bug report
-description: Report a bug found in the stable build of N-Zik Desktop Compagnon
+name: 🐛 Bug report
+description: Report a problem in a stable build of N-Zik Desktop Compagnon.
 title: "[BUG]: "
 labels: ["bug"]
 assignees:
@@ -9,41 +9,39 @@ body:
   - type: markdown
     attributes:
       value: |
-        ****
-        ### ❗ READ BEFORE SUBMITTING ❗
+        ### 🐛 Bug report
 
-        This issue is public. [Report a security vulnerability privately](https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon/security/advisories/new).
-        Remove personal information, device identifiers, network addresses and credentials from logs and screenshots.
+        📝 [Issue guide](https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon/issues/28) · 🔎 [Search open and closed issues](https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon/issues?q=is%3Aissue) · 📋 [Browse issue views](https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon/issues/views)
 
-        This form is for bugs found in the **stable** build of the companion. If you are on the **Beta** or **Dev** build, use the dedicated Beta or Dev Bug report template instead.
+        Use this form for a **stable** build of N-Zik Desktop Compagnon. For another build, choose [Beta bug report](https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon/issues/new?template=bug_report_beta.yaml) or [Dev bug report](https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon/issues/new?template=bug_report_dev.yaml).
 
-        **Remember: the phone stays the source of truth.** This app only talks to the phone over Wi-Fi. If the problem is on the phone itself (library, downloads, streams), open the report on the [N-Zik phone repo](https://github.com/N-Zik-Group/N-Zik) instead.
+        - For **pairing problems**, check that the phone and computer share a local network and the N-Zik server is running on the phone. On Windows, check firewall access on private networks.
+        - For **computer audio problems**, try switching playback back to the phone or clearing the local audio cache in Settings.
 
-        * **Connection / pairing issues:**
-        Make sure the phone and the PC are on the same Wi-Fi network, that the phone's N-Zik server is running, and that Windows allows the app through the firewall on **private** networks (see the README, "Pairing, Windows Firewall and manual mode").
-        * **Audio issues on the PC?**
-        Try switching the audio output back to the phone, or clearing the local audio cache (Settings), before opening a ticket.
-        ****
+        For general Android app issues, use the [N-Zik Mobile forms](https://github.com/N-Zik-Group/N-Zik/issues/new/choose).
+
+        > **This issue is public.** Never share pairing codes, QR codes or device tokens. Remove personal data, credentials, device identifiers and network addresses from logs and screenshots.
+        > [Report security vulnerabilities privately](https://github.com/N-Zik-Group/N-Zik-Desktop-Compagnon/security/advisories/new).
 
   - type: checkboxes
     id: prerequisites
     attributes:
-      label: 📝 Before submitting
-      description: Please verify the following steps before submitting your issue. Completing these steps may fix problems!
+      label: ✅ Before you submit
+      description: Use a short, specific title and keep the labels assigned by the form. If you need to pair again, use **Forget this phone** in the companion.
       options:
-        - label: I am using the latest stable version of the companion.
+        - label: I tested the latest stable build of the companion.
           required: true
-        - label: I have checked for already existing issues.
+        - label: I searched open and closed issues for this problem.
           required: true
-        - label: I have tried restarting the app, and re-pairing if relevant (or a full reset, "Forget this phone" from the app, deleting `%APPDATA%\N-Zik Desktop Compagnon`, and removing the "N-Zik Desktop Compagnon" entry from the Windows Credential Manager if needed).
+        - label: I restarted the companion and tried pairing again if relevant, or performed a full reset.
           required: true
 
   - type: input
     id: companion-version
     attributes:
-      label: 🏷️ Companion Version
-      description: The exact version of the stable build (the GitHub release name, or the commit hash if built from source).
-      placeholder: e.g. v0.1.0, or 9f35d2c8
+      label: 🏷️ Companion version
+      description: Enter the exact stable release or the commit hash if you built it from source.
+      placeholder: Release tag or commit hash
     validations:
       required: true
 
@@ -51,7 +49,7 @@ body:
     id: platform
     attributes:
       label: 🖥️ Platform
-      description: On which operating system does the issue occur?
+      description: Which operating system is running the companion?
       options:
         - Windows
         - Linux
@@ -61,9 +59,9 @@ body:
   - type: input
     id: phone-version
     attributes:
-      label: 📱 N-Zik (phone) Version
-      description: The companion mirrors the phone, the phone's version matters too.
-      placeholder: 5.0.0-f
+      label: 📱 N-Zik version on the phone
+      description: Enter the exact version on the paired phone, including any suffix.
+      placeholder: Version shown in N-Zik Mobile
     validations:
       required: true
 
@@ -71,7 +69,7 @@ body:
     id: phone-build-type
     attributes:
       label: 📱 N-Zik (phone) Build Type
-      description: Which build of the phone app are you running (the phone stays the source of truth)?
+      description: Choose the phone build. Use Full for Release64 and Full32 for Release32. For Dev64, Beta64 and Minified64, choose Dev, Beta and Minified respectively.
       options:
         - Dev
         - Dev32
@@ -88,9 +86,9 @@ body:
   - type: input
     id: os-version
     attributes:
-      label: 📟 OS Version
-      description: "The exact version of your operating system (Windows: Settings > System > About; Linux: the distro name and version)."
-      placeholder: Windows 11 24H2, or Ubuntu 24.04
+      label: 💻 Operating system version
+      description: On Windows, check Settings > System > About. On Linux, include the distribution and version.
+      placeholder: Windows version and build, or Linux distribution and version
     validations:
       required: true
 
@@ -102,41 +100,38 @@ body:
   - type: textarea
     id: description
     attributes:
-      label: 👾 Bug description
-      description: Clearly describe the bug you are experiencing.
-      placeholder: |
-        I want to use the '...' feature but '...'
+      label: 🐛 Bug description
+      description: Did pairing, browsing or playback fail? Say whether both devices were on the same local network.
+      placeholder: Both devices are on the same Wi-Fi network. The library loads, but playback on This PC is silent.
     validations:
       required: true
 
   - type: textarea
     id: reproduction
     attributes:
-      label: 🔄 How to reproduce
-      description: Provide step-by-step instructions on how to trigger the bug.
+      label: 🔄 Steps to reproduce
+      description: List the steps on the phone and computer, including the selected audio output.
       placeholder: |
-        1. Open N-Zik Desktop Compagnon
-        2. Click on '...'
-        3. Scroll down to '...'
-        4. Boom! Error happens
+        1. Pair the phone and computer.
+        2. Play a track on the phone.
+        3. Switch the output to This PC.
     validations:
       required: true
 
   - type: textarea
     id: expected-behavior
     attributes:
-      label: ✨ Expected Behavior
-      description: What do you expect to happen instead?
-      placeholder: |
-        I expected that the '...' feature would '...'
+      label: ✨ Expected behavior
+      description: What did you expect to happen?
+      placeholder: Audio moves from the phone to the computer.
     validations:
       required: true
 
   - type: textarea
     id: media
     attributes:
-      label: 📸 Media (Optional)
-      description: Add screenshots or screen recordings to help us see the bug in action.
+      label: 📸 Screenshots or recordings (optional)
+      description: Hide QR codes, pairing codes, network addresses and device names before sharing a screenshot or recording.
     validations:
       required: false
 
@@ -149,7 +144,7 @@ body:
     id: crash-occurred
     attributes:
       label: 💥 Did the app crash?
-      description: Select "Yes" if the app crashed or closed unexpectedly. If so, please provide logs below if you can obtain them (source builds only, see the Logs section).
+      description: Choose "Yes" if the app closed unexpectedly. For a source build, include the relevant console output if available.
       options:
         - "No"
         - "Yes"
@@ -164,13 +159,12 @@ body:
   - type: textarea
     id: logs
     attributes:
-      label: 📜 Logs
+      label: 📜 Console logs (optional)
       description: |
-        The app logs to its console (java.util.logging). If you build the app from source, launch it from a terminal with `gradlew.bat :ComposeN-Zik:run`, reproduce the issue, and copy the relevant lines from that terminal window.
-        Installed releases do not expose the console. In that case, skip this field and mention it in the bug description.
-        Share only the relevant lines after removing sensitive information.
-      placeholder: |
-        Paste a redacted excerpt here
+        For a source build, run `gradlew.bat :ComposeN-Zik:run` on Windows or `./gradlew :ComposeN-Zik:run` on Linux from a terminal. Reproduce the problem and copy only the relevant lines.
+
+        Installed releases do not expose this console. Leave this blank and mention the installation type in the bug description.
+      placeholder: Remove tokens, codes, device names, network addresses and personal information.
     validations:
       required: false
 
@@ -182,12 +176,9 @@ body:
   - type: textarea
     id: settings-export
     attributes:
-      label: 🗄️ Settings and pairing details (Optional)
-      description: |
-        Describe only the settings involved and the pairing step that failed.
-        Keep full configuration files private. They can identify your phone or local network.
-      placeholder: |
-        Describe the relevant settings without addresses, device names or tokens
+      label: 🗄️ Settings and pairing details (optional)
+      description: Describe the relevant settings and the pairing step that failed. Keep configuration files private. They can identify your phone or local network.
+      placeholder: Describe the step without addresses, device names, codes or tokens.
     validations:
       required: false
 
