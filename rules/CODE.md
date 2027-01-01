@@ -1,6 +1,6 @@
 # Code Quality Rules - N-Zik Desktop Compagnon
 
-**Version:** 1.0.2 | **Last updated:** 2026-12-30
+**Version:** 1.0.3 | **Last updated:** 2027-01-01
 
 ## Naming Conventions
 
@@ -12,16 +12,16 @@
 
 ## Wire Contract (MANDATORY - the domain of this app)
 
-The PC speaks a versioned wire contract with the phone's local server (contract 1.x - current: **1.12.0**, `{project-root}/_bmad-output/specs/spec-n-zik-pc-bridge/contract/CONTRACT-v1.md`). The phone is the source of truth for library, queue and player state.
+Pairing requires an exact match with `BridgeContract.SUPPORTED_CONTRACT_VERSION` (see `bridge/pairing/PairingModels.kt`). The phone is the source of truth for library, queue and player state.
 
 - **Features gate the UI:** a screen/action exists only while its `SessionContract` feature is present (`queue`, `playback`, `artwork`, `library.*` …). Without the feature, hide or disable - do not fake it.
 - **Inert, never fake:** a button/menu entry without a contract route is an `InertButton`/`InertMenuItem` (or inert placeholder) carrying **the phone's own title**. It is shown so the screen stays faithful to the phone; it performs no action and its KDoc documents why.
 - **Decisions from the error `code` only** (`404` not found, `401 DEVICE_REVOKED` revoked, `409 CONFLICT_ACTIVE_CLIENT` other PC, …) - never from the HTTP status alone, never by guessing.
-- **Older phones must keep working:** the PC reads the served features and fields and falls back (e.g. absent `sortMenu` → static menus; ≤ 1.7.2 phone → binary bookmark). Never assume a field exists because a newer phone has it.
+- **Preserve optional-field fallbacks within compatible sessions.** Check the features and fields the phone actually serves. For example, use static menus when `sortMenu` is absent.
 - **Optimistic UI** exists ONLY for the contract §10.2 writes (like/bookmark/follow/pin/pin-playlist): patch the loaded lists at the click, the confirmed `200` re-patches with the phone's resulting state, a failure re-reads the touched lists. All other commands have no optimistic UI.
 - **PC-local state** (settings, cache, per-chip sorts) is separate from phone state - the PC never stores or re-serves phone data, it re-reads it (`PagedList` lists live in memory only, contract §12).
 
-When in doubt what the PC may do → read the contract spec in `{project-root}/_bmad-output/` and HALT/ask, don't invent.
+Follow `rules/BMAD.md` to locate the shared specification. If the permitted behavior remains unclear, halt and ask before implementing it.
 
 ## Kotlin/Compose Anti-Patterns
 

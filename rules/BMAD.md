@@ -1,6 +1,6 @@
 # BMad Technical Reference - N-Zik Desktop Compagnon
 
-**Version:** 2.0.2 | **Last updated:** 2026-12-30
+**Version:** 2.0.3 | **Last updated:** 2027-01-01
 
 Read this file before executing a BMad skill. Repository code, security, verification and human approval rules remain mandatory, subject to higher-priority instructions.
 
@@ -10,7 +10,7 @@ Read this file before executing a BMad skill. Repository code, security, verific
 
 Before `_bmad/` exists, discover the installed `bmad/SKILL.md` in the active skill roots and run its setup flow. Installed skills alone do not prove that the workspace runtime/configuration is initialized. Do not create `_bmad/` manually.
 
-The installed module records (`bmod.toml`) and `bmad` setup status are the authority for versions and scope. The 2026-12-03 audit found Core Tools, Creative, Founder, Method and Toolsmith 7.1.0, Test Architect 4.10.1 and Loop 0.13.2. These are independently versioned modules, not a single v6 manifest. Recheck after updates; do not require a fixed skill count, legacy YAML module config, `_config/manifest.yaml`, or old `bmm`/`cis`/`bmb` directories.
+Check each independently versioned module in its installed `bmod.toml` and the `bmad` setup status. Discover available skills again after updates.
 
 Skills are discovered from the active host and installed roots, including this workspace's `.agents/skills/`. `_bmad/` holds runtime scripts and configuration, not the canonical installed skills. `bmod-*` skills are metadata and must never be invoked.
 
@@ -41,7 +41,9 @@ Agent skills have their own activation and dispatch. Do not impose a universal v
 
 ## Artifacts and external services
 
-Resolve `core.output_folder`; the proposed shared default is `{project-root}/_bmad-output`. Existing specs remain authoritative, including `specs/spec-n-zik-pc-bridge/contract/CONTRACT-v1.md`. Respect `DONTREAD/` archives; do not delete, reorganize or infer missing history from an empty current folder. New ticket trees and active initiatives follow the installed Method skills; do not migrate existing artifacts without approval.
+Resolve `core.output_folder` (configured here as `{project-root}/_bmad-output`). The expected Bridge specification is `specs/spec-n-zik-pc-bridge/contract/CONTRACT-v1.md` under that folder. If it is missing, report the gap. Check both the phone and Desktop readers, writers and tests to describe implemented behavior. Never infer the specification or claim contract verification from code alone.
+
+Respect `DONTREAD/` archives; do not delete, reorganize or infer missing history from an empty current folder. New ticket trees and active initiatives follow the installed Method skills; do not migrate existing artifacts without approval.
 
 Knowledge sources are read-in; artifact destinations are write-out. Configure only observed/confirmed tools and scopes. Local workspace output remains canonical; external publication defaults to asking. A configured connector does not authorize sending messages or publishing data.
 

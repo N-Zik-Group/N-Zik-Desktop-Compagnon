@@ -1,6 +1,6 @@
 # Workflow Rules - N-Zik Desktop Compagnon
 
-**Version:** 2.0.1 | **Last updated:** 2026-12-30
+**Version:** 2.0.2 | **Last updated:** 2027-01-01
 
 ## Session Startup Sequence
 
@@ -75,7 +75,7 @@ Before triggering the full BMAD workflow, check if the request is **doc-only and
 - Read request carefully
 - Ask clarifying questions: one clear question per decision - unrelated decisions are NEVER bundled into one question; related questions MAY be grouped in a single question tool call
 - Identify scope (packages, files, resources affected)
-- If the request touches what the PC may do with the phone → the phone's wire contract (contract 1.x - current: **1.12.0**, `{project-root}/_bmad-output/specs/spec-n-zik-pc-bridge/contract/CONTRACT-v1.md`) is the reference
+- For Bridge changes, check both phone and Desktop implementations and follow `rules/BMAD.md` to locate the shared specification. Report any missing specification and distinguish observed behavior from verified contract requirements.
 
 ### Step 2: Explore
 
@@ -254,7 +254,7 @@ This repo is a **single Gradle module** (`:ComposeN-Zik`) - there are no submodu
 3. `ComposeN-Zik/src/main/composeResources/` for drawables and fonts, and `src/main/localization/source/strings_*.xml` for English strings (a new string key or a changed one belongs in the same commit as the code that uses it)
 4. `ComposeN-Zik/build.gradle.kts` / `gradle/libs.versions.toml` - build/config (Ask First applies)
 
-When a change also requires the **phone side** to evolve (a new contract route or feature), HALT before Step 6 and say so explicitly: the phone work happens in the `N-Zik/` repo (its own AGENTS.md + rules), and the contract spec in `{project-root}/_bmad-output/` must be updated before either side is finished.
+When a change also requires the **phone side** to evolve (a new contract route or feature), HALT before Step 6 and say so explicitly: the phone work happens in the `N-Zik/` repo (its own AGENTS.md + rules), and the approved shared specification (see `rules/BMAD.md`) must be updated before either side is finished.
 
 ## Announce Steps
 

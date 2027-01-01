@@ -1,10 +1,10 @@
 # AGENTS.md - N-Zik Desktop Compagnon
 
-**Version:** 2.0.2 | **Last updated:** 2026-12-30
+**Version:** 2.0.3 | **Last updated:** 2027-01-01
 
 **MANDATORY: Read this file + rules/*.md before any task.**
 
-> **Project identity:** desktop companion for [N-Zik](https://github.com/N-Zik-Group/N-Zik) on **Windows and Linux**. The **phone is the single source of truth** - it runs a local server on the Wi-Fi network and this app only talks to it (pairing, REST + WebSocket, artwork, streamed audio). **No business logic and no streaming stack live on the PC.** **Transitional product** - it will be replaced by a standalone N-Zik desktop app (see README.md). The wire contract with the phone is versioned (contract 1.x - current: **1.12.0**; the spec is shared at `{project-root}/_bmad-output/specs/spec-n-zik-pc-bridge/contract/CONTRACT-v1.md`).
+> **Project identity:** desktop companion for [N-Zik](https://github.com/N-Zik-Group/N-Zik) on **Windows and Linux**. The **phone is the single source of truth** - it runs a local server on the Wi-Fi network and this app only talks to it (pairing, REST + WebSocket, artwork, streamed audio). **No business logic and no streaming stack live on the PC.** **Transitional product** - it will be replaced by a standalone N-Zik desktop app (see README.md). Desktop requires an exact match with `BridgeContract.SUPPORTED_CONTRACT_VERSION` in `bridge/pairing/PairingModels.kt` (currently **1.12.0**). See `rules/BMAD.md` for the shared specification and how to handle a missing copy.
 
 ## Session Startup
 
